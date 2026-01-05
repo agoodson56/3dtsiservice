@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Technology Services | Team Meeting 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Sora:wght@200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black-deep: #000000;
+            --black-rich: #0a0a0a;
+            --black-soft: #111111;
+            --black-medium: #1a1a1a;
+            --gold-primary: #c9a961;
+            --gold-light: #d4b876;
+            --gold-muted: #a08a4c;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --border-subtle: rgba(201, 168, 97, 0.15);
+            --border-accent: rgba(201, 168, 97, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--black-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(var(--gold-primary) 1px, transparent 1px),
+                linear-gradient(90deg, var(--gold-primary) 1px, transparent 1px);
+            background-size: 80px 80px;
+            opacity: 0.03;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 20% 0%, rgba(201, 168, 97, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(201, 168, 97, 0.04) 0%, transparent 50%);
+        }
+
+        .accent-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            z-index: 100;
+            opacity: 0.6;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(180deg, var(--black-deep) 0%, rgba(0, 0, 0, 0.9) 60%, transparent 100%);
+            backdrop-filter: blur(20px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-container img {
+            height: 38px;
+            filter: brightness(1.1);
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 24px;
+            background: linear-gradient(180deg, transparent, var(--gold-primary), transparent);
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gold-primary);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold-primary);
+        }
+
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 140px 24px 80px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 300;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        h1 span {
+            color: var(--gold-primary);
+        }
+
+        p.subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 48px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .audio-player-container {
+            background: var(--black-soft);
+            border: 1px solid var(--border-subtle);
+            padding: 40px;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .audio-player-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+
+        audio {
+            width: 100%;
+            outline: none;
+            filter: invert(0.9) hue-rotate(180deg);
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: #222;
+        }
+
+        .back-link {
+            margin-top: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--gold-primary);
+            gap: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="bg-gradient"></div>
+    <div class="accent-line"></div>
+
+    <div class="main-container">
+        <header>
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png"
+                        alt="3D Technology Services">
+                </a>
+                <div class="logo-divider"></div>
+                <span class="logo-text">Internal Audio</span>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#servicesGrid">Services</a>
+            </nav>
+        </header>
+
+        <section class="content-section">
+            <h1>Team Meeting <span>2026</span></h1>
+            <p class="subtitle">Internal recording of the 2026 team strategy and kickoff meeting. Please ensure you have
+                your headphones connected for the best playback experience.</p>
+
+            <div class="audio-player-container">
+                <audio controls>
+                    <source src="media/team.m4a" type="audio/mp4">
+                    <source src="media/team.m4a" type="audio/x-m4a">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <a href="index.html" class="back-link">&larr; Return to Dashboard</a>
+        </section>
+    </div>
+</body>
+
+</html>
