@@ -251,103 +251,51 @@
 
         <section class="content-section">
             <h1>Team Meeting <span>2026</span></h1>
-            <p class="subtitle">Internal podcast of the 2026 team strategy and kickoff meeting. Please ensure you have
-                your headphones connected for the best playback experience. <br><span
-                    style="color: var(--gold-light); font-size: 0.8rem;">(Secure Player v5.0 Active)</span></p>
+            <p class="subtitle">Internal podcast of the 2026 team strategy and kickoff meeting.<br>
+                <span style="color: var(--gold-light); font-size: 0.8rem;">(Direct Player v7.0)</span>
+            </p>
 
             <div class="audio-player-container">
-                <audio controls>
-                    <audio controls preload="metadata">
-                        Your browser does not support the audio element.
-                    </audio>
+                <audio controls preload="none">
+                    <source src="strategy.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <div
+                    style="margin-top: 24px; text-align: center; border-top: 1px solid var(--border-subtle); padding-top: 24px;">
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Having playback issues?
+                    </p>
+                    <a href="strategy.mp3" download="3DTSI-Strategy-2026.mp3" style="
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 10px;
+                        background: transparent;
+                        border: 1px solid var(--gold-muted);
+                        color: var(--gold-primary);
+                        padding: 12px 24px;
+                        text-decoration: none;
+                        font-family: 'Sora', sans-serif;
+                        font-size: 0.8rem;
+                        text-transform: uppercase;
+                        letter-spacing: 0.1em;
+                        transition: all 0.3s ease;
+                        border-radius: 4px;
+                    " onmouseover="this.style.background='rgba(201, 168, 97, 0.1)'"
+                        onmouseout="this.style.background='transparent'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 16px; height: 16px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Download MP3 File (12MB)
+                    </a>
+                </div>
             </div>
 
-            <a href="dashboard.html" class="back-link">&larr; Return to Dashboard</a>
+            <a href="index.html" class="back-link">&larr; Return to Dashboard</a>
         </section>
     </div>
-    <script>
-        const audio = document.querySelector('audio');
-        const container = document.querySelector('.audio-player-container');
-
-        // Setup UI
-        const statusDiv = document.createElement('div');
-        statusDiv.style.marginTop = '20px';
-        statusDiv.style.textAlign = 'center';
-        statusDiv.style.fontFamily = 'Sora, sans-serif';
-        statusDiv.style.fontSize = '0.9rem';
-        statusDiv.style.color = 'var(--gold-primary)';
-        statusDiv.textContent = 'Initializing secure audio loader...';
-        container.appendChild(statusDiv);
-
-        const progressBar = document.createElement('div');
-        progressBar.style.width = '100%';
-        progressBar.style.height = '4px';
-        progressBar.style.background = 'var(--black-medium)';
-        progressBar.style.marginTop = '10px';
-        progressBar.style.borderRadius = '2px';
-        progressBar.style.overflow = 'hidden';
-
-        const progressFill = document.createElement('div');
-        progressFill.style.width = '0%';
-        progressFill.style.height = '100%';
-        progressFill.style.background = 'var(--gold-primary)';
-        progressFill.style.transition = 'width 0.1s linear';
-
-        progressBar.appendChild(progressFill);
-        container.appendChild(progressBar);
-
-        // Fetch Blob Strategy
-        async function loadAudio() {
-            try {
-                statusDiv.textContent = 'Downloading safe audio buffer... (12MB) [v5 Secure]';
-
-                const response = await fetch('strategy.mp3');
-
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-                const contentLength = response.headers.get('content-length');
-                const total = parseInt(contentLength, 10);
-                let loaded = 0;
-
-                const reader = response.body.getReader();
-                const chunks = [];
-
-                while (true) {
-                    const { done, value } = await reader.read();
-                    if (done) break;
-
-                    chunks.push(value);
-                    loaded += value.length;
-
-                    if (total) {
-                        const percent = Math.round((loaded / total) * 100);
-                        progressFill.style.width = `${percent}%`;
-                        statusDiv.textContent = `Buffering: ${percent}%`;
-                    }
-                }
-
-                const blob = new Blob(chunks, { type: 'audio/mpeg' });
-                const audioUrl = URL.createObjectURL(blob);
-
-                audio.src = audioUrl;
-                statusDiv.textContent = 'Buffer Complete. Ready to Play.';
-                statusDiv.style.color = 'var(--text-secondary)';
-                progressBar.style.display = 'none'; // Hide when done
-
-                // Add preload="metadata" as suggested
-                audio.preload = "metadata";
-
-            } catch (err) {
-                statusDiv.textContent = `Error: ${err.message}`;
-                statusDiv.style.color = '#ff6b6b';
-                progressFill.style.background = '#ff6b6b';
-                console.error('Blob fetch error:', err);
-            }
-        }
-
-        // Start loading immediately
-        loadAudio();
-    </script>
 </body>
 
 </html>
