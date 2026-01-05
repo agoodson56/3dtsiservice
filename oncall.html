@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>On-Call Schedule - 3D TSI</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;600&display=swap"
+        rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -28,7 +31,7 @@
             left: 5%;
             width: 300px;
             height: 300px;
-            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
             border-radius: 50%;
             animation: float 15s ease-in-out infinite;
             pointer-events: none;
@@ -40,25 +43,46 @@
             right: 5%;
             width: 400px;
             height: 400px;
-            background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
             border-radius: 50%;
             animation: float 20s ease-in-out infinite reverse;
             pointer-events: none;
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-30px); }
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
         }
 
         @keyframes glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(255,215,0,0.3), 0 0 40px rgba(255,215,0,0.2); }
-            50% { box-shadow: 0 0 30px rgba(255,215,0,0.5), 0 0 60px rgba(255,215,0,0.3); }
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.5), 0 0 60px rgba(255, 215, 0, 0.3);
+            }
         }
 
         @keyframes slideIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .container {
@@ -78,20 +102,20 @@
             max-width: 250px;
             height: auto;
             margin-bottom: 1.5rem;
-            filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
         }
 
         h1 {
             font-size: 3.5rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
-            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
             letter-spacing: 2px;
         }
 
         .subtitle {
             font-size: 1.2rem;
-            color: rgba(255,215,0,0.7);
+            color: rgba(255, 215, 0, 0.7);
             font-family: 'Rajdhani', sans-serif;
             letter-spacing: 1px;
         }
@@ -102,7 +126,7 @@
         }
 
         button {
-            background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.1) 100%);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
             border: 2px solid #FFD700;
             color: #FFD700;
             padding: 0.75rem 2rem;
@@ -132,12 +156,12 @@
         }
 
         .panel {
-            background: rgba(0,0,0,0.9);
+            background: rgba(0, 0, 0, 0.9);
             border: 2px solid #FFD700;
             border-radius: 16px;
             padding: 2rem;
             margin-bottom: 2rem;
-            box-shadow: 0 10px 50px rgba(255,215,0,0.3);
+            box-shadow: 0 10px 50px rgba(255, 215, 0, 0.3);
             animation: slideIn 0.5s ease-out;
         }
 
@@ -156,9 +180,10 @@
             font-family: 'Rajdhani', sans-serif;
         }
 
-        input, select {
-            background: rgba(255,215,0,0.05);
-            border: 1px solid rgba(255,215,0,0.3);
+        input,
+        select {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
             color: #FFD700;
             padding: 0.75rem;
             border-radius: 8px;
@@ -167,15 +192,16 @@
             width: 100%;
         }
 
-        input:focus, select:focus {
+        input:focus,
+        select:focus {
             outline: none;
             border-color: #FFD700;
-            box-shadow: 0 0 15px rgba(255,215,0,0.2);
-            background: rgba(255,215,0,0.1);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+            background: rgba(255, 215, 0, 0.1);
         }
 
         input::placeholder {
-            color: rgba(255,215,0,0.5);
+            color: rgba(255, 215, 0, 0.5);
         }
 
         /* Dropdown option styling */
@@ -186,7 +212,7 @@
         }
 
         select option:hover {
-            background: rgba(255,215,0,0.2);
+            background: rgba(255, 215, 0, 0.2);
         }
 
         .input-grid {
@@ -203,16 +229,16 @@
         }
 
         .tech-card {
-            background: rgba(255,215,0,0.05);
+            background: rgba(255, 215, 0, 0.05);
             padding: 1.5rem;
             border-radius: 12px;
-            border: 1px solid rgba(255,215,0,0.3);
+            border: 1px solid rgba(255, 215, 0, 0.3);
             transition: all 0.3s ease;
         }
 
         .tech-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
         }
 
         .schedule-header {
@@ -232,25 +258,25 @@
         }
 
         .schedule-container::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
             border-radius: 10px;
-            border: 1px solid rgba(255,215,0,0.2);
+            border: 1px solid rgba(255, 215, 0, 0.2);
         }
 
         .schedule-container::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, #FFD700 0%, #FFA500 100%);
             border-radius: 10px;
-            border: 2px solid rgba(0,0,0,0.5);
+            border: 2px solid rgba(0, 0, 0, 0.5);
         }
 
         .schedule-container::-webkit-scrollbar-thumb:hover {
             background: linear-gradient(180deg, #FFED4E 0%, #FFB84D 100%);
-            box-shadow: 0 0 10px rgba(255,215,0,0.5);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
         }
 
         .schedule-container {
             scrollbar-width: thin;
-            scrollbar-color: #FFD700 rgba(0,0,0,0.5);
+            scrollbar-color: #FFD700 rgba(0, 0, 0, 0.5);
         }
 
         .schedule-list {
@@ -260,16 +286,16 @@
         }
 
         .week-item {
-            background: rgba(255,215,0,0.05);
-            border: 1px solid rgba(255,215,0,0.2);
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
             border-radius: 12px;
             padding: 1.5rem;
         }
 
         .week-item.current {
-            background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.1) 100%);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
             border: 2px solid #FFD700;
-            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
         }
 
         .week-content {
@@ -299,13 +325,13 @@
         .week-number {
             font-size: 0.9rem;
             font-family: 'Rajdhani', sans-serif;
-            color: rgba(255,215,0,0.7);
+            color: rgba(255, 215, 0, 0.7);
         }
 
         .week-dates {
             font-size: 0.85rem;
             font-family: 'Rajdhani', sans-serif;
-            color: rgba(255,215,0,0.6);
+            color: rgba(255, 215, 0, 0.6);
             margin-top: 0.25rem;
         }
 
@@ -318,17 +344,17 @@
         .tech-phone {
             font-size: 1.1rem;
             font-family: 'Rajdhani', sans-serif;
-            color: rgba(255,215,0,0.9);
+            color: rgba(255, 215, 0, 0.9);
         }
 
         .footer {
             text-align: center;
             margin-top: 3rem;
             padding: 2rem;
-            border-top: 1px solid rgba(255,215,0,0.2);
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
             font-family: 'Rajdhani', sans-serif;
             font-size: 0.9rem;
-            color: rgba(255,215,0,0.6);
+            color: rgba(255, 215, 0, 0.6);
         }
 
         .hidden {
@@ -354,35 +380,54 @@
         }
     </style>
 </head>
+
 <body>
     <div class="bg-orb-1"></div>
     <div class="bg-orb-2"></div>
 
     <!-- Page Login Screen -->
-    <div id="pageLoginScreen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%); z-index: 10000; justify-content: center; align-items: center;">
-        <div style="text-align: center; max-width: 500px; padding: 3rem; background: rgba(0,0,0,0.9); border: 2px solid #FFD700; border-radius: 16px; box-shadow: 0 10px 50px rgba(255,215,0,0.3);">
-            <img src="https://www.3dtsispecials.com/images/logo.png" alt="3D TSI Logo" style="max-width: 200px; height: auto; margin-bottom: 2rem; filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));">
-            <h1 style="font-size: 2.5rem; font-weight: 700; color: #FFD700; margin-bottom: 1rem; text-shadow: 0 0 30px rgba(255,215,0,0.5); letter-spacing: 2px; font-family: 'Cinzel', serif;">ON-CALL SCHEDULE</h1>
-            <p style="font-size: 1rem; color: rgba(255,215,0,0.7); margin-bottom: 2rem; font-family: 'Rajdhani', sans-serif;">Enter password to access schedule</p>
+    <div id="pageLoginScreen"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%); z-index: 10000; justify-content: center; align-items: center;">
+        <div
+            style="text-align: center; max-width: 500px; padding: 3rem; background: rgba(0,0,0,0.9); border: 2px solid #FFD700; border-radius: 16px; box-shadow: 0 10px 50px rgba(255,215,0,0.3);">
+            <div
+                style="font-family: 'Cinzel', serif; font-size: 2.5rem; font-weight: 700; color: #FFD700; letter-spacing: 2px; margin-bottom: 2rem; text-shadow: 0 0 20px rgba(255,215,0,0.3);">
+                3D TSI</div>
+            <a href="index.html"
+                style="color: rgba(255,215,0,0.7); text-decoration: none; font-family: 'Rajdhani', sans-serif; margin-bottom: 2rem; display: block;">&larr;
+                Return to Home</a>
+            <h1
+                style="font-size: 2.5rem; font-weight: 700; color: #FFD700; margin-bottom: 1rem; text-shadow: 0 0 30px rgba(255,215,0,0.5); letter-spacing: 2px; font-family: 'Cinzel', serif;">
+                ON-CALL SCHEDULE</h1>
+            <p
+                style="font-size: 1rem; color: rgba(255,215,0,0.7); margin-bottom: 2rem; font-family: 'Rajdhani', sans-serif;">
+                Enter password to access schedule</p>
             <div style="margin-bottom: 1.5rem;">
-                <input 
-                    type="password" 
-                    id="pagePasswordInput" 
-                    placeholder="Enter access password"
+                <input type="password" id="pagePasswordInput" placeholder="Enter access password"
                     style="width: 100%; padding: 1rem; background: rgba(255,215,0,0.05); border: 2px solid rgba(255,215,0,0.3); color: #FFD700; border-radius: 8px; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; text-align: center;"
                     onkeypress="if(event.key === 'Enter') unlockPage()">
             </div>
-            <button onclick="unlockPage()" style="width: 100%; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border: none; color: #000; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; box-shadow: 0 0 20px rgba(255,215,0,0.3);">
+            <button onclick="unlockPage()"
+                style="width: 100%; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border: none; color: #000; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; box-shadow: 0 0 20px rgba(255,215,0,0.3);">
                 🔓 UNLOCK SCHEDULE
             </button>
-            <p style="font-size: 0.85rem; color: rgba(255,215,0,0.5); margin-top: 2rem; font-family: 'Rajdhani', sans-serif;">Authorized Personnel Only</p>
+            <p
+                style="font-size: 0.85rem; color: rgba(255,215,0,0.5); margin-top: 2rem; font-family: 'Rajdhani', sans-serif;">
+                Authorized Personnel Only</p>
         </div>
     </div>
 
     <div id="mainContent" class="container">
         <!-- Header -->
         <div class="header">
-            <img src="https://www.3dtsispecials.com/images/logo.png" alt="3D TSI Logo" class="logo">
+            <div style="text-align: center; margin-bottom: 1rem;">
+                <div
+                    style="font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 700; color: #FFD700; letter-spacing: 2px; text-shadow: 0 0 20px rgba(255,215,0,0.3);">
+                    3D TSI</div>
+                <a href="index.html"
+                    style="color: rgba(255,215,0,0.5); text-decoration: none; font-family: 'Rajdhani', sans-serif; font-size: 0.9rem;">Return
+                    to Home</a>
+            </div>
             <h1>ON-CALL SCHEDULE</h1>
             <p class="subtitle">Technical Support Rotation</p>
         </div>
@@ -405,9 +450,10 @@
         <!-- Admin Panel -->
         <div id="adminPanel" class="panel hidden">
             <h2>🛡️ ADMIN PANEL</h2>
-            
+
             <!-- Add New Technician -->
-            <div style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
+            <div
+                style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
                 <h3>➕ Add New Technician (<span id="techCount">3</span>/6)</h3>
                 <div class="input-grid">
                     <input type="text" id="newFirstName" placeholder="First Name">
@@ -418,9 +464,11 @@
             </div>
 
             <!-- Change Admin Password -->
-            <div style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
+            <div
+                style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
                 <h3>🔒 Change Admin Password</h3>
-                <div style="margin-bottom: 1rem; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 6px; font-family: 'Rajdhani', sans-serif; font-size: 0.9rem;">
+                <div
+                    style="margin-bottom: 1rem; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 6px; font-family: 'Rajdhani', sans-serif; font-size: 0.9rem;">
                     <span id="passwordStatus"></span>
                 </div>
                 <div class="input-grid">
@@ -429,10 +477,13 @@
                     <input type="password" id="confirmPassword" placeholder="Confirm New Password">
                     <button onclick="changePassword()">🔑 CHANGE PASSWORD</button>
                 </div>
-                <p id="passwordMessage" style="margin-top: 1rem; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif;"></p>
-                <p style="margin-top: 1rem; font-size: 0.85rem; font-family: 'Rajdhani', sans-serif; color: rgba(255,215,0,0.6);">
-                    Password must be at least 6 characters. 
-                    <span style="cursor: pointer; text-decoration: underline; color: #FFD700;" onclick="resetPassword()">Forgot password? Reset to default</span>
+                <p id="passwordMessage"
+                    style="margin-top: 1rem; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif;"></p>
+                <p
+                    style="margin-top: 1rem; font-size: 0.85rem; font-family: 'Rajdhani', sans-serif; color: rgba(255,215,0,0.6);">
+                    Password must be at least 6 characters.
+                    <span style="cursor: pointer; text-decoration: underline; color: #FFD700;"
+                        onclick="resetPassword()">Forgot password? Reset to default</span>
                 </p>
             </div>
 
@@ -446,7 +497,7 @@
         <!-- Calendar Schedule -->
         <div class="panel">
             <h2>📅 ROTATION SCHEDULE - 24 WEEKS</h2>
-            
+
             <div class="schedule-header">
                 <button onclick="printCurrentMonth()">🖨️ PRINT CURRENT MONTH</button>
             </div>
@@ -473,7 +524,7 @@
         // State
         let isAdmin = false;
         const DEFAULT_PASSWORD = 'admin123'; // Default fallback password
-        
+
         // Get current password (from localStorage or default)
         function getCurrentPassword() {
             return localStorage.getItem('adminPassword') || DEFAULT_PASSWORD;
@@ -481,15 +532,15 @@
 
         // Check if page is unlocked on load
         if (!isPageUnlocked) {
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('pageLoginScreen').style.display = 'flex';
                 document.getElementById('mainContent').style.display = 'none';
             });
         } else {
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('pageLoginScreen').style.display = 'none';
                 document.getElementById('mainContent').style.display = 'block';
-                
+
                 // Initialize schedule since page is already unlocked
                 document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
                 generateSchedule();
@@ -506,7 +557,7 @@
                 document.getElementById('pageLoginScreen').style.display = 'none';
                 document.getElementById('mainContent').style.display = 'block';
                 document.getElementById('pagePasswordInput').value = '';
-                
+
                 // Initialize the schedule
                 document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
                 generateSchedule();
@@ -517,7 +568,7 @@
                 document.getElementById('pagePasswordInput').value = '';
             }
         }
-        
+
         let technicians = [
             { id: 1, firstName: 'David', lastName: 'Speck', phone: '(916) 778-7249' },
             { id: 2, firstName: 'Yori', lastName: 'Goldin', phone: '(916) 764-2743' },
@@ -554,7 +605,7 @@
         function updatePasswordStatus() {
             const statusEl = document.getElementById('passwordStatus');
             const hasCustomPassword = localStorage.getItem('adminPassword') !== null;
-            
+
             if (hasCustomPassword) {
                 statusEl.innerHTML = '✅ <span style="color: #00FF00;">Custom password is active</span> - Your system is secured';
             } else {
@@ -589,11 +640,11 @@
                     lastName,
                     phone
                 });
-                
+
                 document.getElementById('newFirstName').value = '';
                 document.getElementById('newLastName').value = '';
                 document.getElementById('newPhone').value = '';
-                
+
                 generateSchedule();
                 renderTechList();
                 renderSchedule();
@@ -635,7 +686,7 @@
 
             // Save new password
             localStorage.setItem('adminPassword', newPwd);
-            
+
             // Clear fields
             document.getElementById('currentPassword').value = '';
             document.getElementById('newPassword').value = '';
@@ -659,7 +710,7 @@
                 const messageEl = document.getElementById('passwordMessage');
                 messageEl.textContent = '✅ Password reset to default: admin123';
                 messageEl.style.color = '#00FF00';
-                
+
                 // Clear all password fields
                 document.getElementById('currentPassword').value = '';
                 document.getElementById('newPassword').value = '';
@@ -679,7 +730,7 @@
                 alert('Must have at least one technician');
                 return;
             }
-            
+
             if (confirm('Are you sure you want to delete this technician?')) {
                 technicians = technicians.filter(tech => tech.id !== id);
                 generateSchedule();
@@ -691,7 +742,7 @@
         function renderTechList() {
             const techList = document.getElementById('techList');
             document.getElementById('techCount').textContent = technicians.length;
-            
+
             techList.innerHTML = technicians.map(tech => `
                 <div class="tech-card">
                     <div class="tech-name">${tech.firstName} ${tech.lastName}</div>
@@ -717,14 +768,14 @@
             for (let week = 0; week < 24; week++) {
                 const weekStart = new Date(startDate);
                 weekStart.setDate(startDate.getDate() + week * 7);
-                
+
                 // Create array of 7 days for this week
                 const days = [];
                 for (let dayOffset = 0; dayOffset < 7; dayOffset++) {
                     const techIndex = week % technicians.length;
                     const date = new Date(weekStart);
                     date.setDate(weekStart.getDate() + dayOffset);
-                    
+
                     days.push({
                         date: date,
                         dayName: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][date.getDay()],
@@ -756,7 +807,7 @@
 
         function renderSchedule() {
             const scheduleList = document.getElementById('scheduleList');
-            
+
             scheduleList.innerHTML = schedule.map((week, index) => {
                 // Check if current date is in this week
                 const now = new Date();
@@ -807,8 +858,8 @@
                     <!-- Daily breakdown -->
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.75rem;">
                         ${week.days.map((day, dayIdx) => {
-                            const isToday = dayIdx === currentDayIndex;
-                            return `
+                    const isToday = dayIdx === currentDayIndex;
+                    return `
                             <div style="
                                 background: ${isToday ? 'rgba(255,215,0,0.15)' : 'rgba(255,215,0,0.03)'};
                                 padding: 0.75rem;
@@ -843,7 +894,7 @@
                                 </div>
                             </div>
                             `;
-                        }).join('')}
+                }).join('')}
                     </div>
                 </div>
                 `;
@@ -882,7 +933,7 @@
         function copyWeekPattern(weekId) {
             window.copiedWeekPattern = schedule[weekId].days.map(day => day.technician.id);
             renderSchedule();
-            
+
             // Show temporary notification
             const messageEl = document.createElement('div');
             messageEl.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,255,0,0.2); border: 2px solid #00FF00; color: #FFD700; padding: 1.5rem 3rem; border-radius: 12px; font-family: Rajdhani, sans-serif; font-size: 1.2rem; z-index: 10000; box-shadow: 0 10px 30px rgba(0,255,0,0.3);';
@@ -893,7 +944,7 @@
 
         function pasteWeekPattern(weekId) {
             if (!window.copiedWeekPattern) return;
-            
+
             schedule[weekId].days.forEach((day, index) => {
                 const techId = window.copiedWeekPattern[index];
                 const tech = technicians.find(t => t.id === techId);
@@ -902,7 +953,7 @@
                 }
             });
             renderSchedule();
-            
+
             // Show temporary notification
             const messageEl = document.createElement('div');
             messageEl.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,255,0,0.2); border: 2px solid #00FF00; color: #FFD700; padding: 1.5rem 3rem; border-radius: 12px; font-family: Rajdhani, sans-serif; font-size: 1.2rem; z-index: 10000; box-shadow: 0 10px 30px rgba(0,255,0,0.3);';
@@ -932,8 +983,8 @@
 
             // Filter weeks that have at least one day in the current month
             const monthWeeks = schedule.filter(week => {
-                return week.days.some(day => 
-                    day.date.getMonth() === currentMonth && 
+                return week.days.some(day =>
+                    day.date.getMonth() === currentMonth &&
                     day.date.getFullYear() === currentYear
                 );
             });
@@ -1051,7 +1102,7 @@
                 week.days.forEach(day => {
                     const isOtherMonth = day.date.getMonth() !== currentMonth;
                     const isToday = day.date.toDateString() === now.toDateString();
-                    
+
                     printContent += `
                         <div class="day-cell ${isOtherMonth ? 'other-month' : ''} ${isToday ? 'today' : ''}">
                             <div class="day-name">${day.dayName}</div>
@@ -1081,7 +1132,7 @@
             printWindow.document.write(printContent);
             printWindow.document.close();
             printWindow.focus();
-            
+
             // Delay print to ensure styles are loaded
             setTimeout(() => {
                 printWindow.print();
@@ -1092,7 +1143,7 @@
         function setupAdminPasswordListener() {
             const passwordInput = document.getElementById('passwordInput');
             if (passwordInput) {
-                passwordInput.addEventListener('keypress', function(e) {
+                passwordInput.addEventListener('keypress', function (e) {
                     if (e.key === 'Enter') {
                         login();
                     }
@@ -1101,4 +1152,5 @@
         }
     </script>
 </body>
+
 </html>

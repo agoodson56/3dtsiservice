@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certification Training Tracker - 3D TSI</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;600&display=swap"
+        rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -28,7 +31,7 @@
             left: 5%;
             width: 300px;
             height: 300px;
-            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
             border-radius: 50%;
             animation: float 15s ease-in-out infinite;
             pointer-events: none;
@@ -40,25 +43,46 @@
             right: 5%;
             width: 400px;
             height: 400px;
-            background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
             border-radius: 50%;
             animation: float 20s ease-in-out infinite reverse;
             pointer-events: none;
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-30px); }
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
         }
 
         @keyframes glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(255,215,0,0.3), 0 0 40px rgba(255,215,0,0.2); }
-            50% { box-shadow: 0 0 30px rgba(255,215,0,0.5), 0 0 60px rgba(255,215,0,0.3); }
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.5), 0 0 60px rgba(255, 215, 0, 0.3);
+            }
         }
 
         @keyframes slideIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .container {
@@ -78,20 +102,20 @@
             max-width: 250px;
             height: auto;
             margin-bottom: 1.5rem;
-            filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
         }
 
         h1 {
             font-size: 3.5rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
-            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
             letter-spacing: 2px;
         }
 
         .subtitle {
             font-size: 1.2rem;
-            color: rgba(255,215,0,0.7);
+            color: rgba(255, 215, 0, 0.7);
             font-family: 'Rajdhani', sans-serif;
             letter-spacing: 1px;
         }
@@ -105,7 +129,7 @@
         }
 
         button {
-            background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.1) 100%);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
             border: 2px solid #FFD700;
             color: #FFD700;
             padding: 0.75rem 2rem;
@@ -129,12 +153,12 @@
         }
 
         .panel {
-            background: rgba(0,0,0,0.9);
+            background: rgba(0, 0, 0, 0.9);
             border: 2px solid #FFD700;
             border-radius: 16px;
             padding: 2rem;
             margin-bottom: 2rem;
-            box-shadow: 0 10px 50px rgba(255,215,0,0.3);
+            box-shadow: 0 10px 50px rgba(255, 215, 0, 0.3);
             animation: slideIn 0.5s ease-out;
         }
 
@@ -153,9 +177,11 @@
             font-family: 'Rajdhani', sans-serif;
         }
 
-        input, select, textarea {
-            background: rgba(255,215,0,0.05);
-            border: 1px solid rgba(255,215,0,0.3);
+        input,
+        select,
+        textarea {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
             color: #FFD700;
             padding: 0.75rem;
             border-radius: 8px;
@@ -169,15 +195,18 @@
             resize: vertical;
         }
 
-        input:focus, select:focus, textarea:focus {
+        input:focus,
+        select:focus,
+        textarea:focus {
             outline: none;
             border-color: #FFD700;
-            box-shadow: 0 0 15px rgba(255,215,0,0.2);
-            background: rgba(255,215,0,0.1);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+            background: rgba(255, 215, 0, 0.1);
         }
 
-        input::placeholder, textarea::placeholder {
-            color: rgba(255,215,0,0.5);
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 215, 0, 0.5);
         }
 
         select option {
@@ -200,32 +229,32 @@
         }
 
         .course-card {
-            background: rgba(255,215,0,0.05);
+            background: rgba(255, 215, 0, 0.05);
             padding: 1.5rem;
             border-radius: 12px;
-            border: 1px solid rgba(255,215,0,0.3);
+            border: 1px solid rgba(255, 215, 0, 0.3);
             transition: all 0.3s ease;
             position: relative;
         }
 
         .course-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
         }
 
         .course-card.upcoming {
             border-color: #00FF00;
-            background: rgba(0,255,0,0.05);
+            background: rgba(0, 255, 0, 0.05);
         }
 
         .course-card.in-progress {
             border-color: #FFA500;
-            background: rgba(255,165,0,0.05);
+            background: rgba(255, 165, 0, 0.05);
         }
 
         .course-card.completed {
             border-color: #666;
-            background: rgba(100,100,100,0.05);
+            background: rgba(100, 100, 100, 0.05);
         }
 
         .status-badge {
@@ -267,7 +296,7 @@
             font-size: 0.9rem;
             margin-bottom: 0.5rem;
             font-family: 'Rajdhani', sans-serif;
-            color: rgba(255,215,0,0.8);
+            color: rgba(255, 215, 0, 0.8);
         }
 
         .tech-list {
@@ -278,12 +307,12 @@
         }
 
         .tech-tag {
-            background: rgba(255,215,0,0.15);
+            background: rgba(255, 215, 0, 0.15);
             padding: 0.25rem 0.75rem;
             border-radius: 15px;
             font-size: 0.85rem;
             font-family: 'Rajdhani', sans-serif;
-            border: 1px solid rgba(255,215,0,0.3);
+            border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
         .view-toggle {
@@ -299,8 +328,8 @@
         }
 
         .calendar-day {
-            background: rgba(255,215,0,0.05);
-            border: 1px solid rgba(255,215,0,0.2);
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
             border-radius: 8px;
             padding: 0.75rem;
             min-height: 120px;
@@ -314,7 +343,7 @@
         }
 
         .calendar-event {
-            background: rgba(255,215,0,0.2);
+            background: rgba(255, 215, 0, 0.2);
             padding: 0.25rem 0.5rem;
             border-radius: 4px;
             font-size: 0.75rem;
@@ -324,17 +353,17 @@
         }
 
         .calendar-event:hover {
-            background: rgba(255,215,0,0.3);
+            background: rgba(255, 215, 0, 0.3);
         }
 
         .footer {
             text-align: center;
             margin-top: 3rem;
             padding: 2rem;
-            border-top: 1px solid rgba(255,215,0,0.2);
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
             font-family: 'Rajdhani', sans-serif;
             font-size: 0.9rem;
-            color: rgba(255,215,0,0.6);
+            color: rgba(255, 215, 0, 0.6);
         }
 
         .hidden {
@@ -361,11 +390,11 @@
         }
 
         .filter-section {
-            background: rgba(255,215,0,0.05);
+            background: rgba(255, 215, 0, 0.05);
             padding: 1rem;
             border-radius: 8px;
             margin-bottom: 1.5rem;
-            border: 1px solid rgba(255,215,0,0.2);
+            border: 1px solid rgba(255, 215, 0, 0.2);
         }
 
         .stats-grid {
@@ -376,10 +405,10 @@
         }
 
         .stat-card {
-            background: rgba(255,215,0,0.1);
+            background: rgba(255, 215, 0, 0.1);
             padding: 1.5rem;
             border-radius: 8px;
-            border: 1px solid rgba(255,215,0,0.3);
+            border: 1px solid rgba(255, 215, 0, 0.3);
             text-align: center;
         }
 
@@ -392,7 +421,7 @@
 
         .stat-label {
             font-size: 0.9rem;
-            color: rgba(255,215,0,0.7);
+            color: rgba(255, 215, 0, 0.7);
             font-family: 'Rajdhani', sans-serif;
             margin-top: 0.5rem;
         }
@@ -418,7 +447,7 @@
         }
 
         .print-btn {
-            background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.1) 100%);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
             border: 2px solid #FFD700;
             color: #FFD700;
             padding: 0.5rem 1.5rem;
@@ -447,13 +476,21 @@
                 print-color-adjust: exact;
             }
 
-            .bg-orb-1, .bg-orb-2 {
+            .bg-orb-1,
+            .bg-orb-2 {
                 display: none !important;
             }
 
-            .admin-controls, .filter-section, .stats-grid, 
-            #adminPanel, #adminLogin, #listView, .footer,
-            .month-nav button, .print-btn, #pageLoginScreen {
+            .admin-controls,
+            .filter-section,
+            .stats-grid,
+            #adminPanel,
+            #adminLogin,
+            #listView,
+            .footer,
+            .month-nav button,
+            .print-btn,
+            #pageLoginScreen {
                 display: none !important;
             }
 
@@ -547,35 +584,54 @@
         }
     </style>
 </head>
+
 <body>
     <div class="bg-orb-1"></div>
     <div class="bg-orb-2"></div>
 
     <!-- Page Login Screen -->
-    <div id="pageLoginScreen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%); z-index: 10000; justify-content: center; align-items: center;">
-        <div style="text-align: center; max-width: 500px; padding: 3rem; background: rgba(0,0,0,0.9); border: 2px solid #FFD700; border-radius: 16px; box-shadow: 0 10px 50px rgba(255,215,0,0.3);">
-            <img src="https://www.3dtsispecials.com/images/logo.png" alt="3D TSI Logo" style="max-width: 200px; height: auto; margin-bottom: 2rem; filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));">
-            <h1 style="font-size: 2.5rem; font-weight: 700; color: #FFD700; margin-bottom: 0.5rem; text-shadow: 0 0 30px rgba(255,215,0,0.5); letter-spacing: 2px; font-family: 'Cinzel', serif;">CERTIFICATION TRACKER</h1>
-            <p style="font-size: 1rem; color: rgba(255,215,0,0.7); margin-bottom: 2rem; font-family: 'Rajdhani', sans-serif;">Enter password to access system</p>
+    <div id="pageLoginScreen"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%); z-index: 10000; justify-content: center; align-items: center;">
+        <div
+            style="text-align: center; max-width: 500px; padding: 3rem; background: rgba(0,0,0,0.9); border: 2px solid #FFD700; border-radius: 16px; box-shadow: 0 10px 50px rgba(255,215,0,0.3);">
+            <div
+                style="font-family: 'Cinzel', serif; font-size: 2.5rem; font-weight: 700; color: #FFD700; letter-spacing: 2px; margin-bottom: 2rem; text-shadow: 0 0 20px rgba(255,215,0,0.3);">
+                3D TSI</div>
+            <a href="index.html"
+                style="color: rgba(255,215,0,0.7); text-decoration: none; font-family: 'Rajdhani', sans-serif; margin-bottom: 2rem; display: block;">&larr;
+                Return to Home</a>
+            <h1
+                style="font-size: 2.5rem; font-weight: 700; color: #FFD700; margin-bottom: 0.5rem; text-shadow: 0 0 30px rgba(255,215,0,0.5); letter-spacing: 2px; font-family: 'Cinzel', serif;">
+                CERTIFICATION TRACKER</h1>
+            <p
+                style="font-size: 1rem; color: rgba(255,215,0,0.7); margin-bottom: 2rem; font-family: 'Rajdhani', sans-serif;">
+                Enter password to access system</p>
             <div style="margin-bottom: 1.5rem;">
-                <input 
-                    type="password" 
-                    id="pagePasswordInput" 
-                    placeholder="Enter access password"
+                <input type="password" id="pagePasswordInput" placeholder="Enter access password"
                     style="width: 100%; padding: 1rem; background: rgba(255,215,0,0.05); border: 2px solid rgba(255,215,0,0.3); color: #FFD700; border-radius: 8px; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; text-align: center;"
                     onkeypress="if(event.key === 'Enter') unlockPage()">
             </div>
-            <button onclick="unlockPage()" style="width: 100%; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border: none; color: #000; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; box-shadow: 0 0 20px rgba(255,215,0,0.3);">
+            <button onclick="unlockPage()"
+                style="width: 100%; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border: none; color: #000; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; box-shadow: 0 0 20px rgba(255,215,0,0.3);">
                 🔓 ACCESS SYSTEM
             </button>
-            <p style="font-size: 0.85rem; color: rgba(255,215,0,0.5); margin-top: 2rem; font-family: 'Rajdhani', sans-serif;">Internal Use Only</p>
+            <p
+                style="font-size: 0.85rem; color: rgba(255,215,0,0.5); margin-top: 2rem; font-family: 'Rajdhani', sans-serif;">
+                Internal Use Only</p>
         </div>
     </div>
 
     <div id="mainContent" class="container">
         <!-- Header -->
         <div class="header">
-            <img src="https://www.3dtsispecials.com/images/logo.png" alt="Company Logo" class="logo">
+            <div style="text-align: center; margin-bottom: 1rem;">
+                <div
+                    style="font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 700; color: #FFD700; letter-spacing: 2px; text-shadow: 0 0 20px rgba(255,215,0,0.3);">
+                    3D TSI</div>
+                <a href="index.html"
+                    style="color: rgba(255,215,0,0.5); text-decoration: none; font-family: 'Rajdhani', sans-serif; font-size: 0.9rem;">Return
+                    to Home</a>
+            </div>
             <h1>CERTIFICATION TRAINING TRACKER</h1>
             <p class="subtitle">Professional Development Management</p>
         </div>
@@ -624,9 +680,10 @@
         <!-- Admin Panel -->
         <div id="adminPanel" class="panel hidden">
             <h2>🛡️ ADMIN PANEL</h2>
-            
+
             <!-- Manage Technicians -->
-            <div style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
+            <div
+                style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
                 <h3>👥 Manage Technicians</h3>
                 <div class="input-grid">
                     <input type="text" id="newTechFirstName" placeholder="First Name">
@@ -637,25 +694,30 @@
             </div>
 
             <!-- Password Management -->
-            <div style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
+            <div
+                style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
                 <h3>🔒 Security & Password Management</h3>
-                
+
                 <!-- Password Status -->
-                <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 8px; font-family: 'Rajdhani', sans-serif;">
-                    <div style="margin-bottom: 0.5rem;"><strong>Page Access Password Status:</strong> <span id="pagePasswordStatus"></span></div>
+                <div
+                    style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 8px; font-family: 'Rajdhani', sans-serif;">
+                    <div style="margin-bottom: 0.5rem;"><strong>Page Access Password Status:</strong> <span
+                            id="pagePasswordStatus"></span></div>
                     <div><strong>Admin Password Status:</strong> <span id="adminPasswordStatus"></span></div>
                 </div>
 
                 <!-- Change Page Access Password -->
                 <div style="margin-bottom: 2rem;">
-                    <h4 style="font-family: 'Rajdhani', sans-serif; margin-bottom: 0.75rem;">Change Page Access Password</h4>
+                    <h4 style="font-family: 'Rajdhani', sans-serif; margin-bottom: 0.75rem;">Change Page Access Password
+                    </h4>
                     <div class="input-grid">
                         <input type="password" id="currentPagePassword" placeholder="Current Page Password">
                         <input type="password" id="newPagePassword" placeholder="New Page Password">
                         <input type="password" id="confirmPagePassword" placeholder="Confirm New Password">
                         <button onclick="changePagePassword()">🔑 CHANGE PAGE PASSWORD</button>
                     </div>
-                    <p id="pagePasswordMessage" style="margin-top: 0.5rem; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif;"></p>
+                    <p id="pagePasswordMessage"
+                        style="margin-top: 0.5rem; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif;"></p>
                 </div>
 
                 <!-- Change Admin Password -->
@@ -667,24 +729,29 @@
                         <input type="password" id="confirmAdminPassword" placeholder="Confirm New Password">
                         <button onclick="changeAdminPassword()">🔑 CHANGE ADMIN PASSWORD</button>
                     </div>
-                    <p id="adminPasswordMessage" style="margin-top: 0.5rem; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif;"></p>
+                    <p id="adminPasswordMessage"
+                        style="margin-top: 0.5rem; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif;"></p>
                 </div>
 
-                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,165,0,0.1); border: 1px solid rgba(255,165,0,0.3); border-radius: 8px; font-family: 'Rajdhani', sans-serif; font-size: 0.9rem;">
+                <div
+                    style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,165,0,0.1); border: 1px solid rgba(255,165,0,0.3); border-radius: 8px; font-family: 'Rajdhani', sans-serif; font-size: 0.9rem;">
                     <strong>⚠️ Security Notes:</strong>
                     <ul style="margin: 0.5rem 0 0 1.5rem; line-height: 1.6;">
                         <li>Passwords must be at least 6 characters</li>
                         <li>Page password controls who can view the system</li>
                         <li>Admin password controls who can edit courses and settings</li>
                         <li>Passwords are stored per-browser (change on each device)</li>
-                        <li><span style="cursor: pointer; text-decoration: underline; color: #FFD700;" onclick="resetAllPasswords()">Reset all passwords to defaults</span></li>
-                        <li><span style="cursor: pointer; text-decoration: underline; color: #FF6B6B;" onclick="resetAllData()">Reset all courses & technicians to defaults</span></li>
+                        <li><span style="cursor: pointer; text-decoration: underline; color: #FFD700;"
+                                onclick="resetAllPasswords()">Reset all passwords to defaults</span></li>
+                        <li><span style="cursor: pointer; text-decoration: underline; color: #FF6B6B;"
+                                onclick="resetAllData()">Reset all courses & technicians to defaults</span></li>
                     </ul>
                 </div>
             </div>
 
             <!-- Add/Edit Course -->
-            <div style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
+            <div
+                style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
                 <h3 id="courseFormTitle">📚 Add New Course</h3>
                 <input type="hidden" id="editCourseId">
                 <div class="input-grid">
@@ -701,12 +768,12 @@
                     </select>
                 </div>
                 <textarea id="courseDescription" placeholder="Course Description" style="margin-top: 1rem;"></textarea>
-                
+
                 <div style="margin-top: 1rem;">
                     <h4 style="font-family: 'Rajdhani', sans-serif; margin-bottom: 0.5rem;">Assign Technicians:</h4>
                     <div id="techCheckboxes" class="checkboxes"></div>
                 </div>
-                
+
                 <div class="btn-group">
                     <button onclick="saveCourse()" class="primary">💾 SAVE COURSE</button>
                     <button onclick="cancelEdit()">❌ CANCEL</button>
@@ -728,7 +795,8 @@
                 <select id="techFilter" onchange="filterCourses()" style="width: auto; min-width: 150px;">
                     <option value="all">All Technicians</option>
                 </select>
-                <input type="text" id="searchInput" placeholder="🔍 Search courses..." oninput="filterCourses()" style="width: auto; flex: 1; min-width: 200px;">
+                <input type="text" id="searchInput" placeholder="🔍 Search courses..." oninput="filterCourses()"
+                    style="width: auto; flex: 1; min-width: 200px;">
             </div>
         </div>
 
@@ -765,15 +833,15 @@
         // Page Access Password
         const DEFAULT_PAGE_PASSWORD = '3Dtsioncall';
         const DEFAULT_ADMIN_PASSWORD = 'admin123';
-        
+
         function getPagePassword() {
             return localStorage.getItem('pagePassword') || DEFAULT_PAGE_PASSWORD;
         }
-        
+
         function getAdminPassword() {
             return localStorage.getItem('adminPassword') || DEFAULT_ADMIN_PASSWORD;
         }
-        
+
         let isPageUnlocked = sessionStorage.getItem('pageUnlocked') === 'true';
 
         // Admin Password
@@ -844,7 +912,7 @@
                 document.getElementById('pageLoginScreen').style.display = 'none';
                 document.getElementById('mainContent').style.display = 'block';
                 document.getElementById('pagePasswordInput').value = '';
-                
+
                 initializeApp();
             } else {
                 alert('Incorrect password');
@@ -889,16 +957,16 @@
         function updatePasswordStatus() {
             const pageStatus = document.getElementById('pagePasswordStatus');
             const adminStatus = document.getElementById('adminPasswordStatus');
-            
+
             const hasCustomPagePassword = localStorage.getItem('pagePassword') !== null;
             const hasCustomAdminPassword = localStorage.getItem('adminPassword') !== null;
-            
+
             if (hasCustomPagePassword) {
                 pageStatus.innerHTML = '<span style="color: #00FF00;">✅ Custom password active</span>';
             } else {
                 pageStatus.innerHTML = '<span style="color: #FFA500;">⚠️ Using default password (3Dtsioncall)</span>';
             }
-            
+
             if (hasCustomAdminPassword) {
                 adminStatus.innerHTML = '<span style="color: #00FF00;">✅ Custom password active</span>';
             } else {
@@ -934,14 +1002,14 @@
             }
 
             localStorage.setItem('pagePassword', newPwd);
-            
+
             document.getElementById('currentPagePassword').value = '';
             document.getElementById('newPagePassword').value = '';
             document.getElementById('confirmPagePassword').value = '';
 
             messageEl.textContent = '✅ Page access password changed successfully!';
             messageEl.style.color = '#00FF00';
-            
+
             updatePasswordStatus();
 
             setTimeout(() => {
@@ -977,14 +1045,14 @@
             }
 
             localStorage.setItem('adminPassword', newPwd);
-            
+
             document.getElementById('currentAdminPassword').value = '';
             document.getElementById('newAdminPassword').value = '';
             document.getElementById('confirmAdminPassword').value = '';
 
             messageEl.textContent = '✅ Admin password changed successfully!';
             messageEl.style.color = '#00FF00';
-            
+
             updatePasswordStatus();
 
             setTimeout(() => {
@@ -996,11 +1064,11 @@
             if (confirm('Reset both passwords to their defaults?\n\nPage Password: 3Dtsioncall\nAdmin Password: admin123\n\nThis action cannot be undone.')) {
                 localStorage.removeItem('pagePassword');
                 localStorage.removeItem('adminPassword');
-                
+
                 alert('✅ All passwords have been reset to defaults.\n\nPage Password: 3Dtsioncall\nAdmin Password: admin123');
-                
+
                 updatePasswordStatus();
-                
+
                 // Clear all password fields
                 document.getElementById('currentPagePassword').value = '';
                 document.getElementById('newPagePassword').value = '';
@@ -1017,19 +1085,19 @@
             if (confirm('⚠️ Reset ALL courses and technicians to original defaults?\n\nThis will DELETE all your changes and cannot be undone!')) {
                 localStorage.removeItem('technicians');
                 localStorage.removeItem('courses');
-                
+
                 // Reload data from defaults
                 const data = loadData();
                 technicians = data.technicians;
                 courses = data.courses;
-                
+
                 // Re-render everything
                 renderCourses();
                 renderTechList();
                 renderTechCheckboxes();
                 updateTechFilter();
                 updateStats();
-                
+
                 alert('✅ All data has been reset to defaults.');
             }
         }
@@ -1045,12 +1113,12 @@
                     firstName,
                     lastName
                 });
-                
+
                 saveData(); // Persist changes
-                
+
                 document.getElementById('newTechFirstName').value = '';
                 document.getElementById('newTechLastName').value = '';
-                
+
                 renderTechList();
                 renderTechCheckboxes();
                 updateTechFilter();
@@ -1067,9 +1135,9 @@
                 courses.forEach(course => {
                     course.assignedTechs = course.assignedTechs.filter(techId => techId !== id);
                 });
-                
+
                 saveData(); // Persist changes
-                
+
                 renderTechList();
                 renderTechCheckboxes();
                 updateTechFilter();
@@ -1143,7 +1211,7 @@
             }
 
             saveData(); // Persist changes
-            
+
             cancelEdit();
             renderCourses();
             updateStats();
@@ -1247,7 +1315,7 @@
 
             const year = currentMonth.getFullYear();
             const month = currentMonth.getMonth();
-            
+
             monthTitle.textContent = currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
             const firstDay = new Date(year, month, 1);
@@ -1256,9 +1324,9 @@
 
             // Calendar days array
             const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-            
+
             let html = '';
-            
+
             // Day headers
             days.forEach(day => {
                 html += `<div class="calendar-day-header" style="text-align: center; font-weight: bold; padding: 0.5rem;">${day}</div>`;
@@ -1273,7 +1341,7 @@
             for (let day = 1; day <= lastDay.getDate(); day++) {
                 const date = new Date(year, month, day);
                 const dateStr = date.toISOString().split('T')[0];
-                
+
                 // Find courses on this day
                 const coursesOnDay = courses.filter(course => {
                     return dateStr >= course.startDate && dateStr <= course.endDate;
@@ -1302,7 +1370,7 @@
         function printCalendar() {
             // Make sure calendar is rendered before printing
             renderCalendar();
-            
+
             // Brief delay to ensure render is complete
             setTimeout(() => {
                 window.print();
@@ -1333,7 +1401,7 @@
             return courses.filter(course => {
                 const matchesStatus = statusFilter === 'all' || course.status === statusFilter;
                 const matchesTech = techFilter === 'all' || course.assignedTechs.includes(parseInt(techFilter));
-                const matchesSearch = !searchTerm || 
+                const matchesSearch = !searchTerm ||
                     course.name.toLowerCase().includes(searchTerm) ||
                     course.location.toLowerCase().includes(searchTerm) ||
                     course.instructor.toLowerCase().includes(searchTerm) ||
@@ -1351,8 +1419,8 @@
 
         function updateTechFilter() {
             const select = document.getElementById('techFilter');
-            select.innerHTML = '<option value="all">All Technicians</option>' + 
-                technicians.map(tech => 
+            select.innerHTML = '<option value="all">All Technicians</option>' +
+                technicians.map(tech =>
                     `<option value="${tech.id}">${tech.firstName} ${tech.lastName}</option>`
                 ).join('');
         }
@@ -1360,7 +1428,7 @@
         // View Management
         function setView(view) {
             currentView = view;
-            
+
             if (view === 'list') {
                 document.getElementById('listView').classList.remove('hidden');
                 document.getElementById('calendarView').classList.add('hidden');
@@ -1401,12 +1469,12 @@
 
         // Page load
         if (!isPageUnlocked) {
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('pageLoginScreen').style.display = 'flex';
                 document.getElementById('mainContent').style.display = 'none';
             });
         } else {
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('pageLoginScreen').style.display = 'none';
                 document.getElementById('mainContent').style.display = 'block';
                 initializeApp();
@@ -1414,4 +1482,5 @@
         }
     </script>
 </body>
+
 </html>
