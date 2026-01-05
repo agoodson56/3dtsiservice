@@ -1216,10 +1216,15 @@
 </head>
 
 <body>
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loader"></div>
-        <div class="loading-text">Loading</div>
+    <div id="loadingScreen" class="loading-screen" style="display: none;">
+        <div class="spinner"></div>
     </div>
+
+    <!-- Temporary Debug Reset -->
+    <button onclick="localStorage.clear(); window.location.reload();"
+        style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: #c9a961; color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; border-radius: 4px;">
+        ⚠️ FORCE RESET DASHBOARD
+    </button>
 
     <div class="bg-pattern"></div>
     <div class="bg-gradient"></div>
