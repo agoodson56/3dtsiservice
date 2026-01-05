@@ -388,7 +388,11 @@
                     body: JSON.stringify(payload)
                 });
 
-                if (!response.ok) throw new Error("API Error");
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    const errMsg = errData.error?.message || response.statusText;
+                    throw new Error(`API Error (${response.status}): ${errMsg}`);
+                }
 
                 const data = await response.json();
                 const aiText = data.candidates[0].content.parts[0].text;
@@ -404,7 +408,8 @@
 
             } catch (error) {
                 console.error(error);
-                statusText.textContent = "Connection Error. Check API Key.";
+                // Show the actual error on screen for debugging
+                statusText.innerHTML = `<span style="color:var(--error)">${error.message || "Connection Failed"}</span>`;
                 micButton.classList.remove('processing');
             }
         }
