@@ -252,7 +252,8 @@
         <section class="content-section">
             <h1>Team Meeting <span>2026</span></h1>
             <p class="subtitle">Internal podcast of the 2026 team strategy and kickoff meeting. Please ensure you have
-                your headphones connected for the best playback experience.</p>
+                your headphones connected for the best playback experience. <br><span
+                    style="color: var(--gold-light); font-size: 0.8rem;">(Secure Player v5.0 Active)</span></p>
 
             <div class="audio-player-container">
                 <audio controls>
@@ -298,9 +299,9 @@
         // Fetch Blob Strategy
         async function loadAudio() {
             try {
-                statusDiv.textContent = 'Downloading safe audio buffer... (12MB)';
+                statusDiv.textContent = 'Downloading safe audio buffer... (12MB) [v5 Secure]';
 
-                const response = await fetch('team.mp3?v=4');
+                const response = await fetch('strategy.mp3');
 
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
