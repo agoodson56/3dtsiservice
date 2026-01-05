@@ -256,10 +256,9 @@
 
             <div class="audio-player-container">
                 <audio controls>
-                    <source src="team.mp3?v=3" type="audio/mpeg">
-                    <source src="team.mp3?v=3" type="audio/mp3">
-                    Your browser does not support the audio element.
-                </audio>
+                    <audio controls preload="metadata">
+                        Your browser does not support the audio element.
+                    </audio>
             </div>
 
             <a href="index.html" class="back-link">&larr; Return to Dashboard</a>
@@ -269,55 +268,84 @@
         const audio = document.querySelector('audio');
         const container = document.querySelector('.audio-player-container');
 
-        // Create Diagnostic Panel
-        const diagPanel = document.createElement('div');
-        diagPanel.style.marginTop = '20px';
-        diagPanel.style.padding = '15px';
-        diagPanel.style.background = 'rgba(0,0,0,0.5)';
-        diagPanel.style.border = '1px solid var(--border-subtle)';
-        diagPanel.style.borderRadius = '4px';
-        diagPanel.style.fontSize = '0.75rem';
-        diagPanel.style.fontFamily = 'monospace';
-        diagPanel.style.color = 'var(--gold-light)';
-        diagPanel.style.textAlign = 'left';
-        diagPanel.innerHTML = '<strong>Diagnostics:</strong><br>';
-        container.appendChild(diagPanel);
+        // Setup UI
+        const statusDiv = document.createElement('div');
+        statusDiv.style.marginTop = '20px';
+        statusDiv.style.textAlign = 'center';
+        statusDiv.style.fontFamily = 'Sora, sans-serif';
+        statusDiv.style.fontSize = '0.9rem';
+        statusDiv.style.color = 'var(--gold-primary)';
+        statusDiv.textContent = 'Initializing secure audio loader...';
+        container.appendChild(statusDiv);
 
-        function log(msg) {
-            const line = document.createElement('div');
-            line.textContent = `> ${msg}`;
-            diagPanel.appendChild(line);
-            console.log(msg);
+        const progressBar = document.createElement('div');
+        progressBar.style.width = '100%';
+        progressBar.style.height = '4px';
+        progressBar.style.background = 'var(--black-medium)';
+        progressBar.style.marginTop = '10px';
+        progressBar.style.borderRadius = '2px';
+        progressBar.style.overflow = 'hidden';
+
+        const progressFill = document.createElement('div');
+        progressFill.style.width = '0%';
+        progressFill.style.height = '100%';
+        progressFill.style.background = 'var(--gold-primary)';
+        progressFill.style.transition = 'width 0.1s linear';
+
+        progressBar.appendChild(progressFill);
+        container.appendChild(progressBar);
+
+        // Fetch Blob Strategy
+        async function loadAudio() {
+            try {
+                statusDiv.textContent = 'Downloading safe audio buffer... (12MB)';
+
+                const response = await fetch('team.mp3?v=4');
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const contentLength = response.headers.get('content-length');
+                const total = parseInt(contentLength, 10);
+                let loaded = 0;
+
+                const reader = response.body.getReader();
+                const chunks = [];
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    chunks.push(value);
+                    loaded += value.length;
+
+                    if (total) {
+                        const percent = Math.round((loaded / total) * 100);
+                        progressFill.style.width = `${percent}%`;
+                        statusDiv.textContent = `Buffering: ${percent}%`;
+                    }
+                }
+
+                const blob = new Blob(chunks, { type: 'audio/mpeg' });
+                const audioUrl = URL.createObjectURL(blob);
+
+                audio.src = audioUrl;
+                statusDiv.textContent = 'Buffer Complete. Ready to Play.';
+                statusDiv.style.color = 'var(--text-secondary)';
+                progressBar.style.display = 'none'; // Hide when done
+
+                // Add preload="metadata" as suggested
+                audio.preload = "metadata";
+
+            } catch (err) {
+                statusDiv.textContent = `Error: ${err.message}`;
+                statusDiv.style.color = '#ff6b6b';
+                progressFill.style.background = '#ff6b6b';
+                console.error('Blob fetch error:', err);
+            }
         }
 
-        log('Initializing player...');
-        log(`Source: ${audio.currentSrc || 'Not set'}`);
-        log(`Network State: ${audio.networkState}`);
-        log(`Ready State: ${audio.readyState}`);
-
-        audio.addEventListener('loadstart', () => log('Event: loadstart'));
-        audio.addEventListener('durationchange', () => log(`Event: durationchange (${audio.duration}s)`));
-        audio.addEventListener('loadedmetadata', () => log('Event: loadedmetadata'));
-        audio.addEventListener('loadeddata', () => log('Event: loadeddata'));
-        audio.addEventListener('progress', () => log(`Event: progress (Buffered: ${audio.buffered.length})`));
-        audio.addEventListener('canplay', () => log('Event: canplay'));
-        audio.addEventListener('canplaythrough', () => log('Event: canplaythrough'));
-
-        audio.addEventListener('error', (e) => {
-            log(`ERROR: ${audio.error ? audio.error.code : 'Unknown'} - ${audio.error ? audio.error.message : ''}`);
-            const errorMsg = document.createElement('div');
-            errorMsg.style.color = '#ff6b6b';
-            errorMsg.style.marginTop = '10px';
-            errorMsg.style.fontWeight = 'bold';
-            errorMsg.textContent = 'Playback Failed. Please check the diagnostics above.';
-            container.appendChild(errorMsg);
-        });
-
-        // Force reload if stuck
-        if (audio.networkState === 3) { // NETWORK_NO_SOURCE
-            log('Initial state is NO_SOURCE, attempting load()');
-            audio.load();
-        }
+        // Start loading immediately
+        loadAudio();
     </script>
 </body>
 
