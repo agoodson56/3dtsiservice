@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Technology Services | Specials & Promotions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Sora:wght@200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black-deep: #000000;
+            --black-rich: #0a0a0a;
+            --black-soft: #111111;
+            --black-medium: #1a1a1a;
+            --gold-primary: #c9a961;
+            --gold-light: #d4b876;
+            --gold-muted: #a08a4c;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --border-subtle: rgba(201, 168, 97, 0.15);
+            --border-accent: rgba(201, 168, 97, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--black-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-weight: 300;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(var(--gold-primary) 1px, transparent 1px),
+                linear-gradient(90deg, var(--gold-primary) 1px, transparent 1px);
+            background-size: 80px 80px;
+            opacity: 0.03;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 20% 0%, rgba(201, 168, 97, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(201, 168, 97, 0.04) 0%, transparent 50%);
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, var(--black-deep) 0%, rgba(0, 0, 0, 0.9) 60%, transparent 100%);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-container img {
+            height: 38px;
+            filter: brightness(1.1);
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 24px;
+            background: linear-gradient(180deg, transparent, var(--gold-primary), transparent);
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gold-primary);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold-primary);
+        }
+
+        .content-section {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            border: 1px solid var(--gold-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            background: rgba(201, 168, 97, 0.05);
+        }
+
+        .icon-container svg {
+            width: 32px;
+            height: 32px;
+            color: var(--gold-primary);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        h1 span {
+            color: var(--gold-primary);
+            font-style: italic;
+        }
+
+        p.message {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 48px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: transparent;
+            border: 1px solid var(--border-accent);
+            color: var(--gold-primary);
+            padding: 16px 32px;
+            text-decoration: none;
+            font-family: 'Sora', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .back-link:hover {
+            background: rgba(201, 168, 97, 0.1);
+            border-color: var(--gold-primary);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            .logo-divider {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="bg-gradient"></div>
+
+    <div class="main-container">
+        <header>
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png"
+                        alt="3D Technology Services">
+                </a>
+                <div class="logo-divider"></div>
+                <span class="logo-text">Promotions</span>
+            </div>
+            <nav>
+                <a href="index.html">Dashboard</a>
+            </nav>
+        </header>
+
+        <section class="content-section">
+            <div class="icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                    </polygon>
+                </svg>
+            </div>
+
+            <h1>Specials & <span>Promotions</span></h1>
+
+            <p class="message">
+                There are currently no specials or promotions available at this time.
+                <br>Please check back later for exclusive offers on security systems, cabling, and technology solutions.
+            </p>
+
+            <a href="index.html" class="back-link">
+                &larr; Return to Dashboard
+            </a>
+        </section>
+    </div>
+</body>
+
+</html>
