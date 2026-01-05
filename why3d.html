@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D TSI Services | Enterprise Technology Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #d4af37;
+      --gold-light: #e5c349;
+      --black: #0a0a0a;
+      --black-light: #111111;
+      --gray-dark: #555;
+      --gray: #666;
+      --gray-light: #777;
+      --gray-lighter: #888;
+      --white: #ffffff;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--black) 0%, var(--black-light) 50%, #0d0d0d 100%);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Grid Pattern Overlay */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Gold Line */
+    .top-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      z-index: 100;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0) 100%);
+      z-index: 50;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .logo img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--gray-lighter);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Helvetica Neue', sans-serif;
+      transition: color 0.3s ease;
+      font-weight: 400;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 12px 28px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Helvetica Neue', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .corner-tl {
+      position: absolute;
+      top: 100px;
+      left: 40px;
+      width: 80px;
+      height: 80px;
+      border-left: 1px solid rgba(212, 175, 55, 0.3);
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .corner-br {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      width: 80px;
+      height: 80px;
+      border-right: 1px solid rgba(212, 175, 55, 0.3);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 1000px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 6px;
+      color: var(--gold);
+      margin-bottom: 32px;
+      font-family: 'Helvetica Neue', sans-serif;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 32px;
+      letter-spacing: -1px;
+    }
+
+    h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-text {
+      font-size: 18px;
+      color: var(--gray-light);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      line-height: 1.8;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: 300;
+    }
+
+    /* Metrics */
+    .metrics {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      text-align: center;
+      opacity: 0.4;
+      transition: opacity 0.5s ease;
+    }
+
+    .metric.active {
+      opacity: 1;
+    }
+
+    .metric-value {
+      font-size: 36px;
+      color: var(--gold);
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gray);
+      text-transform: uppercase;
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .scroll-indicator span {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--gray-dark);
+      text-transform: uppercase;
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+
+    .scroll-indicator .line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+    }
+
+    /* Video Section */
+    .video-section {
+      padding: 120px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .video-content h2 {
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .video-content h2 span {
+      color: var(--gold);
+    }
+
+    .video-content p {
+      font-size: 16px;
+      color: var(--gray-light);
+      line-height: 1.9;
+      margin-bottom: 40px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: 300;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding: 32px 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .stat-value {
+      font-size: 28px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 1px;
+      font-family: 'Helvetica Neue', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .video-wrapper {
+      position: relative;
+    }
+
+    .video-corner-tl {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 60px;
+      height: 60px;
+      border-left: 2px solid var(--gold);
+      border-top: 2px solid var(--gold);
+      z-index: 2;
+    }
+
+    .video-corner-br {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 60px;
+      height: 60px;
+      border-right: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      z-index: 2;
+    }
+
+    .video-frame {
+      background: #000;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 60px rgba(212, 175, 55, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .video-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-family: 'Helvetica Neue', sans-serif;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 120px 60px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.02) 0%, transparent 100%);
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-header h2 {
+      font-size: 48px;
+      font-weight: 300;
+      line-height: 1.2;
+    }
+
+    .section-header h2 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .services-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .service-card {
+      padding: 48px 40px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      background: rgba(0,0,0,0.3);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      background: rgba(212, 175, 55, 0.05);
+      transform: translateY(-8px);
+    }
+
+    .service-icon {
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0.8;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--gray-light);
+      line-height: 1.8;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: 300;
+    }
+
+    .service-link {
+      margin-top: 32px;
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+
+    /* Testimonials */
+    .testimonials-section {
+      padding: 120px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonials-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .testimonial {
+      padding: 40px;
+      border-left: 2px solid var(--gold);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.03) 0%, transparent 100%);
+    }
+
+    .testimonial-quote {
+      font-size: 36px;
+      color: var(--gold);
+      opacity: 0.3;
+      margin-bottom: 16px;
+      font-family: Georgia, serif;
+    }
+
+    .testimonial p {
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      color: #ccc;
+    }
+
+    .testimonial-role {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--gray);
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+
+    /* Trust Section */
+    .trust-section {
+      padding: 80px 60px;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .trust-items {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--gray-dark);
+      text-transform: uppercase;
+      font-family: 'Helvetica Neue', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .trust-item span {
+      color: var(--gold);
+      font-size: 8px;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 160px 60px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta-content h2 {
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .cta-content h2 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .cta-content p {
+      font-size: 16px;
+      color: var(--gray-light);
+      margin-bottom: 48px;
+      line-height: 1.8;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: 300;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border: none;
+      color: var(--black);
+      padding: 18px 48px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold);
+      padding: 18px 48px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Helvetica Neue', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.8;
+    }
+
+    .footer-copyright {
+      font-size: 11px;
+      color: var(--gray-dark);
+      letter-spacing: 1px;
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      color: var(--gray);
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-family: 'Helvetica Neue', sans-serif;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .video-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        padding: 20px 30px;
+      }
+
+      .nav-links {
+        gap: 24px;
+      }
+
+      .hero,
+      .video-section,
+      .services-section,
+      .testimonials-section,
+      .cta-section {
+        padding: 80px 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links a {
+        display: none;
+      }
+
+      .metrics {
+        gap: 30px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+      }
+
+      .trust-items {
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-overlay"></div>
+  <div class="top-line"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">
+      <img src="https://www.3dtsispecials.com/images/logo.png" alt="3D TSI Services">
+    </div>
+    <div class="nav-links">
+      <a href="#">Solutions</a>
+      <a href="#">Case Studies</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <button class="btn-outline">Schedule Consultation</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="corner-tl"></div>
+    <div class="corner-br"></div>
+    
+    <div class="hero-content">
+      <div class="eyebrow">Enterprise Technology Services</div>
+      <h1>
+        Precision Engineering for<br>
+        <span>Enterprise Excellence</span>
+      </h1>
+      <p class="hero-text">
+        Delivering transformative technology solutions to the world's most 
+        demanding organizations. Where operational efficiency meets strategic innovation.
+      </p>
+
+      <div class="metrics">
+        <div class="metric active" data-index="0">
+          <div class="metric-value">97%</div>
+          <div class="metric-label">Client Retention Rate</div>
+        </div>
+        <div class="metric" data-index="1">
+          <div class="metric-value">$2.4M</div>
+          <div class="metric-label">Average Annual Savings</div>
+        </div>
+        <div class="metric" data-index="2">
+          <div class="metric-value">48hr</div>
+          <div class="metric-label">Implementation Time</div>
+        </div>
+        <div class="metric" data-index="3">
+          <div class="metric-value">340+</div>
+          <div class="metric-label">Enterprise Deployments</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section class="video-section">
+    <div class="video-container">
+      <div class="video-content">
+        <div class="eyebrow">Featured Case Study</div>
+        <h2>
+          Results That Define<br>
+          <span>Industry Standards</span>
+        </h2>
+        <p>
+          Witness the strategic methodologies and technical precision that drive 
+          measurable outcomes for enterprise leaders. This comprehensive case study 
+          demonstrates our commitment to excellence and ROI-focused delivery.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-value">68%</div>
+            <div class="stat-label">Cost Reduction</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">3.2x</div>
+            <div class="stat-label">Efficiency Gain</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">12mo</div>
+            <div class="stat-label">ROI Timeline</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">99.9%</div>
+            <div class="stat-label">Uptime SLA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-wrapper">
+        <div class="video-corner-tl"></div>
+        <div class="video-corner-br"></div>
+        <div class="video-frame">
+          <video controls>
+            <source src="https://www.3dtsispecials.com/3dservice/3D_Tech_Service_Case_Study.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-label">▶ Watch Case Study</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <div class="section-header">
+      <div class="eyebrow">Our Expertise</div>
+      <h2>Enterprise-Grade <span>Solutions</span></h2>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">◆</div>
+        <h3>Strategic IT Consulting</h3>
+        <p>Transform your technology infrastructure with executive-level guidance and proven methodologies.</p>
+        <div class="service-link">Learn More →</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◈</div>
+        <h3>Enterprise Solutions</h3>
+        <p>Scalable systems architecture designed for Fortune 500 operational demands.</p>
+        <div class="service-link">Learn More →</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◇</div>
+        <h3>Digital Transformation</h3>
+        <p>Accelerate innovation with comprehensive modernization strategies.</p>
+        <div class="service-link">Learn More →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="section-header">
+      <div class="eyebrow">Executive Testimonials</div>
+      <h2>Trusted by <span>Industry Leaders</span></h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <p>Delivered $4.2M in operational savings within the first year.</p>
+        <div class="testimonial-role">CFO, Fortune 100 Manufacturing</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <p>The strategic partnership that redefined our technology roadmap.</p>
+        <div class="testimonial-role">CTO, Global Financial Services</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <p>Exceptional execution. On time, under budget, above expectations.</p>
+        <div class="testimonial-role">CEO, Healthcare Systems Inc.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Section -->
+  <section class="trust-section">
+    <div class="trust-items">
+      <div class="trust-item"><span>◆</span> SOC 2 Certified</div>
+      <div class="trust-item"><span>◆</span> ISO 27001</div>
+      <div class="trust-item"><span>◆</span> GDPR Compliant</div>
+      <div class="trust-item"><span>◆</span> AWS Partner</div>
+      <div class="trust-item"><span>◆</span> Microsoft Gold</div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>
+        Ready to Transform Your<br>
+        <span>Technology Strategy?</span>
+      </h2>
+      <p>
+        Schedule a confidential consultation with our executive team to explore 
+        how we can drive measurable value for your organization.
+      </p>
+      <div class="cta-buttons">
+        <button class="btn-gold">Request Executive Briefing</button>
+        <button class="btn-ghost">Download Capabilities Deck</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="https://www.3dtsispecials.com/images/logo.png" alt="3D TSI Services">
+      </div>
+      <div class="footer-copyright">
+        © 2025 3D Technology Services Inc. All Rights Reserved.
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Metrics rotation animation
+    const metrics = document.querySelectorAll('.metric');
+    let activeIndex = 0;
+
+    setInterval(() => {
+      metrics.forEach(m => m.classList.remove('active'));
+      activeIndex = (activeIndex + 1) % metrics.length;
+      metrics[activeIndex].classList.add('active');
+    }, 3000);
+  </script>
+</body>
+</html>

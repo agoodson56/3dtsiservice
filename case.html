@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies | 3D Technology Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --gold: #D4AF37;
+            --gold-light: #F4D03F;
+            --gold-dark: #B8942C;
+            --gray: #2a2a2a;
+            --gray-light: #404040;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--black);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            padding: 12px 0;
+            background: rgba(10, 10, 10, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--text-primary);
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            padding: 160px 0 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            font-size: 0.875rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 32px;
+            letter-spacing: -2px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+        }
+
+        .hero-title strong {
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 60px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.8s forwards;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--gold);
+            opacity: 0.3;
+        }
+
+        .stat-item:first-child::before {
+            display: none;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            position: sticky;
+            top: 60px;
+            background: var(--black);
+            z-index: 50;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 28px;
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .filter-btn.active {
+            border-color: var(--gold);
+            color: var(--black);
+        }
+
+        .filter-btn.active::before {
+            left: 0;
+        }
+
+        .filter-count {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            margin-left: 8px;
+        }
+
+        .filter-btn.active .filter-count {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Case Studies Grid */
+        .case-studies {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 0.875rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .results-count {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 0.938rem;
+        }
+
+        .cases-grid {
+            display: grid;
+            gap: 40px;
+        }
+
+        .case-card {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.4) 0%, rgba(20, 20, 20, 0.6) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .case-card.hidden {
+            display: none;
+        }
+
+        .case-card.filtering-out {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.3s ease;
+        }
+
+        .case-card:hover::before {
+            height: 100%;
+        }
+
+        .case-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .case-card-expand {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .case-card:hover .case-card-expand {
+            border-color: var(--gold);
+            background: var(--gold);
+        }
+
+        .case-card-expand svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .case-card:hover .case-card-expand svg {
+            stroke: var(--black);
+        }
+
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-right: 60px;
+        }
+
+        .case-meta {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .case-industry {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            padding: 6px 16px;
+            border: 1px solid var(--gold);
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .case-industry:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .case-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .case-client {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .case-location {
+            font-size: 0.875rem;
+            color: var(--gold);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .case-location svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .case-year {
+            font-size: 0.875rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .case-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .case-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 30px;
+            padding: 30px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+
+        .case-solutions {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .solution-tag {
+            font-size: 0.813rem;
+            padding: 8px 20px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .solution-tag:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        .case-card-footer {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-details-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.813rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .view-details-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .view-details-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .view-details-btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            border-color: var(--gold);
+            background: var(--gold);
+        }
+
+        .modal-close svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--gold);
+            transition: stroke 0.3s ease;
+        }
+
+        .modal-close:hover svg {
+            stroke: var(--black);
+        }
+
+        .modal-header {
+            padding: 50px 50px 30px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .modal-industry {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            padding: 6px 16px;
+            border: 1px solid var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .modal-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .modal-location {
+            font-size: 0.938rem;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-body {
+            padding: 40px 50px;
+        }
+
+        .modal-section {
+            margin-bottom: 40px;
+        }
+
+        .modal-section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-section-title::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .modal-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+
+        .modal-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+        }
+
+        .modal-metric {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-metric:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .modal-metric-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .modal-metric-label {
+            font-size: 0.813rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-solutions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .modal-solution {
+            font-size: 0.875rem;
+            padding: 10px 24px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .modal-footer {
+            padding: 30px 50px 50px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-btn {
+            padding: 16px 40px;
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+            border: 1px solid var(--gold);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-btn.primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .modal-btn.primary:hover {
+            background: var(--gold-light);
+        }
+
+        .modal-btn.secondary {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .modal-btn.secondary:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 80px 40px;
+            display: none;
+        }
+
+        .no-results.active {
+            display: block;
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .no-results-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .no-results-btn {
+            padding: 12px 30px;
+            background: var(--gold);
+            border: none;
+            color: var(--black);
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+        }
+
+        .cta-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 32px;
+            line-height: 1.3;
+        }
+
+        .cta-title strong {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .cta-button.primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .cta-button.primary:hover {
+            background: var(--gold-light);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--gray);
+            border: 1px solid var(--gold);
+            padding: 16px 30px;
+            color: var(--text-primary);
+            font-size: 0.938rem;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toast.active {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            color: var(--gold);
+            font-size: 1.25rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .nav-container {
+                padding: 0 24px;
+            }
+
+            .hero {
+                min-height: 60vh;
+                padding: 140px 0 60px;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .stats-bar {
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .case-card {
+                padding: 30px;
+            }
+
+            .case-title {
+                font-size: 1.75rem;
+            }
+
+            .case-header {
+                padding-right: 0;
+            }
+
+            .case-card-expand {
+                position: static;
+                margin-top: 20px;
+            }
+
+            .modal {
+                margin: 20px;
+            }
+
+            .modal-header, .modal-body, .modal-footer {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+
+            .modal-title {
+                font-size: 2rem;
+            }
+
+            .filter-container {
+                gap: 10px;
+            }
+
+            .filter-btn {
+                padding: 10px 18px;
+                font-size: 0.75rem;
+            }
+
+            .cta-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--black);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">3D <span>Technology Services</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#case-studies" class="active">Case Studies</a></li>
+                <li><a href="#cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-label">PROVEN EXCELLENCE SINCE 1998</div>
+                <h1 class="hero-title">
+                    Enterprise Solutions<br>
+                    <strong>Delivered with Precision</strong>
+                </h1>
+                <p class="hero-description">
+                    Transforming critical infrastructure for government, healthcare, transportation, and commercial clients across California, Nevada, Arizona, and Idaho.
+                </p>
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="25">0</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="150">0</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="5">0</div>
+                        <div class="stat-label">Regional Offices</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Projects <span class="filter-count">6</span></button>
+                <button class="filter-btn" data-filter="transportation">Transportation <span class="filter-count">3</span></button>
+                <button class="filter-btn" data-filter="government">Government <span class="filter-count">1</span></button>
+                <button class="filter-btn" data-filter="manufacturing">Manufacturing <span class="filter-count">1</span></button>
+                <button class="filter-btn" data-filter="education">Education <span class="filter-count">1</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="case-studies" id="case-studies">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">CLIENT SUCCESS STORIES</div>
+                <h2 class="section-title">Real Results, Real Impact</h2>
+            </div>
+
+            <div class="results-count">Showing <span id="resultsCount">6</span> projects</div>
+
+            <div class="cases-grid" id="casesGrid">
+                <!-- Case 1: EV Manufacturing -->
+                <div class="case-card fade-in" data-category="manufacturing" data-id="1">
+                    <div class="case-card-expand" onclick="event.stopPropagation(); openModal(1)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        </svg>
+                    </div>
+                    <div class="case-header">
+                        <div class="case-meta">
+                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('manufacturing')">Manufacturing</span>
+                            <h3 class="case-title">Major EV Manufacturing Facility</h3>
+                            <p class="case-client">Leading Electric Vehicle Manufacturer</p>
+                            <p class="case-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                Buffalo, Texas
+                            </p>
+                        </div>
+                        <div class="case-year">2024</div>
+                    </div>
+                    <p class="case-description">
+                        Deployed comprehensive security and structured cabling infrastructure for a state-of-the-art electric vehicle manufacturing facility with advanced video surveillance and access control systems.
+                    </p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value" data-count="500">0</span>
+                            <span class="metric-label">K+ Sq Ft Coverage</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">24/7</span>
+                            <span class="metric-label">Monitoring</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value" data-count="99.99" data-suffix="%">0</span>
+                            <span class="metric-label">Network Uptime</span>
+                        </div>
+                    </div>
+                    <div class="case-solutions">
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Surveillance</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Access Control</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('cabling')">Structured Cabling</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('networking')">Network Infrastructure</span>
+                    </div>
+                    <div class="case-card-footer">
+                        <button class="view-details-btn" onclick="event.stopPropagation(); openModal(1)">
+                            View Full Case Study
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case 2: Sacramento Water Treatment -->
+                <div class="case-card fade-in" data-category="government" data-id="2">
+                    <div class="case-card-expand" onclick="event.stopPropagation(); openModal(2)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        </svg>
+                    </div>
+                    <div class="case-header">
+                        <div class="case-meta">
+                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('government')">Government / Utilities</span>
+                            <h3 class="case-title">Water Treatment Plant Security</h3>
+                            <p class="case-client">Sacramento Water Treatment</p>
+                            <p class="case-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                Sacramento, CA
+                            </p>
+                        </div>
+                        <div class="case-year">2023</div>
+                    </div>
+                    <p class="case-description">
+                        Implemented critical infrastructure protection systems for municipal water treatment facilities with perimeter security, intrusion detection, and video analytics meeting federal regulatory requirements.
+                    </p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value" data-count="100" data-suffix="%">0</span>
+                            <span class="metric-label">NIST Compliance</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Zero</span>
+                            <span class="metric-label">Security Breaches</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">24/7</span>
+                            <span class="metric-label">Remote Monitoring</span>
+                        </div>
+                    </div>
+                    <div class="case-solutions">
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Perimeter Security</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Intrusion Detection</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Analytics</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('networking')">Secure Networking</span>
+                    </div>
+                    <div class="case-card-footer">
+                        <button class="view-details-btn" onclick="event.stopPropagation(); openModal(2)">
+                            View Full Case Study
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case 3: Sacramento Regional Transit -->
+                <div class="case-card fade-in" data-category="transportation" data-id="3">
+                    <div class="case-card-expand" onclick="event.stopPropagation(); openModal(3)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        </svg>
+                    </div>
+                    <div class="case-header">
+                        <div class="case-meta">
+                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('transportation')">Transportation</span>
+                            <h3 class="case-title">Regional Transit Security System</h3>
+                            <p class="case-client">Sacramento Regional Transit</p>
+                            <p class="case-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                Sacramento, CA
+                            </p>
+                        </div>
+                        <div class="case-year">2023</div>
+                    </div>
+                    <p class="case-description">
+                        Comprehensive transit security infrastructure across multiple stations with integrated video surveillance, emergency communications, and real-time monitoring for enhanced passenger safety.
+                    </p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value" data-count="50">0</span>
+                            <span class="metric-label">Stations Covered</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value" data-count="85" data-suffix="%">0</span>
+                            <span class="metric-label">Incident Reduction</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">TSA</span>
+                            <span class="metric-label">Compliant</span>
+                        </div>
+                    </div>
+                    <div class="case-solutions">
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Surveillance</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('av')">Emergency Communications</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('networking')">Network Infrastructure</span>
+                    </div>
+                    <div class="case-card-footer">
+                        <button class="view-details-btn" onclick="event.stopPropagation(); openModal(3)">
+                            View Full Case Study
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case 4: El Dorado Transit -->
+                <div class="case-card fade-in" data-category="transportation" data-id="4">
+                    <div class="case-card-expand" onclick="event.stopPropagation(); openModal(4)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        </svg>
+                    </div>
+                    <div class="case-header">
+                        <div class="case-meta">
+                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('transportation')">Transportation</span>
+                            <h3 class="case-title">Transit Authority Infrastructure</h3>
+                            <p class="case-client">El Dorado Transit Authority</p>
+                            <p class="case-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                El Dorado Hills, CA
+                            </p>
+                        </div>
+                        <div class="case-year">2022</div>
+                    </div>
+                    <p class="case-description">
+                        Full-scale security and communications infrastructure for regional transit operations including fleet management, passenger information displays, and emergency response integration.
+                    </p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value" data-count="100" data-suffix="%">0</span>
+                            <span class="metric-label">Fleet Coverage</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">On Time</span>
+                            <span class="metric-label">Delivery</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Under</span>
+                            <span class="metric-label">Budget</span>
+                        </div>
+                    </div>
+                    <div class="case-solutions">
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Fleet Security</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('av')">Passenger Info Systems</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('cabling')">Structured Cabling</span>
+                    </div>
+                    <div class="case-card-footer">
+                        <button class="view-details-btn" onclick="event.stopPropagation(); openModal(4)">
+                            View Full Case Study
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case 5: Amtrak -->
+                <div class="case-card fade-in" data-category="transportation" data-id="5">
+                    <div class="case-card-expand" onclick="event.stopPropagation(); openModal(5)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        </svg>
+                    </div>
+                    <div class="case-header">
+                        <div class="case-meta">
+                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('transportation')">Transportation</span>
+                            <h3 class="case-title">Rail Station Security Upgrade</h3>
+                            <p class="case-client">Amtrak Regional Transit</p>
+                            <p class="case-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                San Jose, CA
+                            </p>
+                        </div>
+                        <div class="case-year">2023</div>
+                    </div>
+                    <p class="case-description">
+                        Major security infrastructure upgrade for regional rail stations meeting federal transit security standards with advanced surveillance, access control, and emergency communications.
+                    </p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value">Federal</span>
+                            <span class="metric-label">Compliant</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Zero</span>
+                            <span class="metric-label">Downtime</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Seamless</span>
+                            <span class="metric-label">Integration</span>
+                        </div>
+                    </div>
+                    <div class="case-solutions">
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Surveillance</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Access Control</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('fire')">Life Safety</span>
+                    </div>
+                    <div class="case-card-footer">
+                        <button class="view-details-btn" onclick="event.stopPropagation(); openModal(5)">
+                            View Full Case Study
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case 6: Education -->
+                <div class="case-card fade-in" data-category="education" data-id="6">
+                    <div class="case-card-expand" onclick="event.stopPropagation(); openModal(6)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        </svg>
+                    </div>
+                    <div class="case-header">
+                        <div class="case-meta">
+                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('education')">Education</span>
+                            <h3 class="case-title">K-12 Campus Security System</h3>
+                            <p class="case-client">Education Facilities</p>
+                            <p class="case-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                El Dorado Hills, CA
+                            </p>
+                        </div>
+                        <div class="case-year">2022</div>
+                    </div>
+                    <p class="case-description">
+                        Comprehensive campus security solution including visitor management, lockdown capabilities, video surveillance, and intercom systems prioritizing student safety in a welcoming learning environment.
+                    </p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value" data-count="100" data-suffix="%">0</span>
+                            <span class="metric-label">Campus Coverage</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Instant</span>
+                            <span class="metric-label">Lockdown</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Visitor</span>
+                            <span class="metric-label">Management</span>
+                        </div>
+                    </div>
+                    <div class="case-solutions">
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Surveillance</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Access Control</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('av')">Intercom Systems</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('fire')">Emergency Alert</span>
+                    </div>
+                    <div class="case-card-footer">
+                        <button class="view-details-btn" onclick="event.stopPropagation(); openModal(6)">
+                            View Full Case Study
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-results" id="noResults">
+                <div class="no-results-icon">🔍</div>
+                <div class="no-results-text">No projects found in this category</div>
+                <button class="no-results-btn" onclick="filterByCategory('all')">Show All Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <h2 class="cta-title">
+                Ready to Transform<br>
+                <strong>Your Infrastructure?</strong>
+            </h2>
+            <div class="cta-buttons">
+                <button class="cta-button primary" onclick="showToast('Contact form would open here!')">Schedule Consultation</button>
+                <button class="cta-button" onclick="scrollToSection('case-studies')">Explore Case Studies</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="modal-header">
+                <span class="modal-industry" id="modalIndustry"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-subtitle" id="modalClient"></p>
+                <p class="modal-location" id="modalLocation"></p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Project Overview</h3>
+                    <p class="modal-description" id="modalDescription"></p>
+                </div>
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Key Results</h3>
+                    <div class="modal-metrics" id="modalMetrics"></div>
+                </div>
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Solutions Deployed</h3>
+                    <div class="modal-solutions" id="modalSolutions"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn primary" onclick="showToast('Request sent! We will contact you shortly.')">Request Similar Solution</button>
+                <button class="modal-btn secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Case Study Data
+        const caseStudies = {
+            1: {
+                industry: 'Manufacturing',
+                title: 'Major EV Manufacturing Facility',
+                client: 'Leading Electric Vehicle Manufacturer',
+                location: 'Buffalo, Texas',
+                year: '2024',
+                description: 'Deployed comprehensive security and structured cabling infrastructure for a state-of-the-art electric vehicle manufacturing facility. The integrated solution includes advanced video surveillance with AI-powered analytics, multi-factor access control systems, and enterprise-grade network infrastructure supporting high-speed manufacturing operations. The project was completed on time and within budget, providing 24/7 monitoring capabilities across the entire 500,000+ square foot facility.',
+                metrics: [
+                    { value: '500K+', label: 'Square Feet Covered' },
+                    { value: '24/7', label: 'Monitoring Capability' },
+                    { value: '99.99%', label: 'Network Uptime' },
+                    { value: '200+', label: 'Cameras Installed' }
+                ],
+                solutions: ['Video Surveillance', 'Access Control', 'Structured Cabling', 'Network Infrastructure', 'Command Center']
+            },
+            2: {
+                industry: 'Government / Utilities',
+                title: 'Water Treatment Plant Security',
+                client: 'Sacramento Water Treatment',
+                location: 'Sacramento, CA',
+                year: '2023',
+                description: 'Implemented critical infrastructure protection systems for municipal water treatment facilities serving over 1 million residents. The comprehensive solution includes perimeter security with thermal imaging, intrusion detection systems, video analytics with real-time alerts, and secure access control meeting all federal NIST and state regulatory requirements for critical infrastructure protection. Zero security breaches have occurred since implementation.',
+                metrics: [
+                    { value: '100%', label: 'NIST Compliance' },
+                    { value: 'Zero', label: 'Security Breaches' },
+                    { value: 'Multi-Site', label: 'Integration' },
+                    { value: '24/7', label: 'Remote Monitoring' }
+                ],
+                solutions: ['Perimeter Security', 'Intrusion Detection', 'Video Analytics', 'Secure Networking', 'Thermal Imaging']
+            },
+            3: {
+                industry: 'Transportation',
+                title: 'Regional Transit Security System',
+                client: 'Sacramento Regional Transit',
+                location: 'Sacramento, CA',
+                year: '2023',
+                description: 'Comprehensive transit security infrastructure deployment across 50+ stations and multiple maintenance facilities. The integrated system includes video surveillance with behavioral analytics, emergency communications with PA integration, panic buttons, and real-time monitoring dashboard. The solution has contributed to an 85% reduction in security incidents while maintaining full TSA compliance.',
+                metrics: [
+                    { value: '50+', label: 'Stations Covered' },
+                    { value: '85%', label: 'Incident Reduction' },
+                    { value: 'Real-Time', label: 'Monitoring' },
+                    { value: 'TSA', label: 'Compliant' }
+                ],
+                solutions: ['Video Surveillance', 'Emergency Communications', 'Network Infrastructure', 'Command Center', 'PA Systems']
+            },
+            4: {
+                industry: 'Transportation',
+                title: 'Transit Authority Infrastructure',
+                client: 'El Dorado Transit Authority',
+                location: 'El Dorado Hills, CA',
+                year: '2022',
+                description: 'Full-scale security and communications infrastructure for regional transit operations. Implementation included fleet management systems with GPS tracking, passenger information displays at all stops, emergency response integration with local first responders, and comprehensive facility security across all transit hubs. Project delivered on time and under budget.',
+                metrics: [
+                    { value: '100%', label: 'Fleet Coverage' },
+                    { value: 'On Time', label: 'Project Delivery' },
+                    { value: 'Under', label: 'Budget Completion' },
+                    { value: 'Unified', label: 'Management System' }
+                ],
+                solutions: ['Fleet Security', 'Passenger Info Systems', 'Structured Cabling', 'Networking', 'GPS Integration']
+            },
+            5: {
+                industry: 'Transportation',
+                title: 'Rail Station Security Upgrade',
+                client: 'Amtrak Regional Transit',
+                location: 'San Jose, CA',
+                year: '2023',
+                description: 'Major security infrastructure upgrade for regional rail stations meeting federal transit security standards. The project delivered advanced surveillance systems with license plate recognition, access control for secure areas, emergency communications with direct link to control center, and seamless integration with existing railroad operations systems. Completed with zero operational downtime.',
+                metrics: [
+                    { value: 'Federal', label: 'Compliance Achieved' },
+                    { value: 'Zero', label: 'Operational Downtime' },
+                    { value: 'Seamless', label: 'System Integration' },
+                    { value: 'Multi-Station', label: 'Deployment' }
+                ],
+                solutions: ['Video Surveillance', 'Access Control', 'Emergency Communications', 'Life Safety Systems', 'LPR Technology']
+            },
+            6: {
+                industry: 'Education',
+                title: 'K-12 Campus Security System',
+                client: 'Education Facilities',
+                location: 'El Dorado Hills, CA',
+                year: '2022',
+                description: 'Comprehensive campus security solution for K-12 educational facilities prioritizing student safety while maintaining an open, welcoming learning environment. Features include visitor management with background check integration, instant lockdown capabilities triggered from any classroom, video surveillance covering all entry points and common areas, and intercom systems for daily communications and emergency alerts.',
+                metrics: [
+                    { value: '100%', label: 'Campus Coverage' },
+                    { value: 'Instant', label: 'Lockdown Capability' },
+                    { value: 'Visitor', label: 'Management System' },
+                    { value: 'Safe', label: 'Learning Environment' }
+                ],
+                solutions: ['Video Surveillance', 'Access Control', 'Intercom Systems', 'Emergency Alert', 'Visitor Management']
+            }
+        };
+
+        // Navigation scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const caseCards = document.querySelectorAll('.case-card');
+        let currentFilter = 'all';
+
+        function filterByCategory(category) {
+            currentFilter = category;
+            
+            // Update active button
+            filterBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === category);
+            });
+
+            // Filter cards with animation
+            let visibleCount = 0;
+            caseCards.forEach((card, index) => {
+                const match = category === 'all' || card.dataset.category === category;
+                
+                if (match) {
+                    card.classList.remove('hidden', 'filtering-out');
+                    card.style.animationDelay = `${visibleCount * 0.1}s`;
+                    visibleCount++;
+                } else {
+                    card.classList.add('filtering-out');
+                    setTimeout(() => {
+                        card.classList.add('hidden');
+                        card.classList.remove('filtering-out');
+                    }, 300);
+                }
+            });
+
+            // Update results count
+            document.getElementById('resultsCount').textContent = visibleCount;
+            
+            // Show/hide no results message
+            document.getElementById('noResults').classList.toggle('active', visibleCount === 0);
+
+            // Show toast
+            if (category !== 'all') {
+                showToast(`Showing ${visibleCount} ${category} projects`);
+            }
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => filterByCategory(btn.dataset.filter));
+        });
+
+        // Filter by service (from solution tags)
+        function filterByService(service) {
+            const serviceNames = {
+                security: 'Security Systems',
+                cabling: 'Structured Cabling',
+                networking: 'Networking',
+                av: 'Audio/Video Systems',
+                fire: 'Fire & Life Safety'
+            };
+            showToast(`Filtered by: ${serviceNames[service] || service}`);
+        }
+
+        // Modal functionality
+        function openModal(id) {
+            const data = caseStudies[id];
+            if (!data) return;
+
+            document.getElementById('modalIndustry').textContent = data.industry;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalClient').textContent = data.client;
+            document.getElementById('modalLocation').innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                ${data.location} • ${data.year}
+            `;
+            document.getElementById('modalDescription').textContent = data.description;
+
+            // Metrics
+            const metricsHtml = data.metrics.map(m => `
+                <div class="modal-metric">
+                    <div class="modal-metric-value">${m.value}</div>
+                    <div class="modal-metric-label">${m.label}</div>
+                </div>
+            `).join('');
+            document.getElementById('modalMetrics').innerHTML = metricsHtml;
+
+            // Solutions
+            const solutionsHtml = data.solutions.map(s => `
+                <span class="modal-solution">${s}</span>
+            `).join('');
+            document.getElementById('modalSolutions').innerHTML = solutionsHtml;
+
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== document.getElementById('modalOverlay')) return;
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 3000);
+        }
+
+        // Scroll to section
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Animated counters
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+            counters.forEach(counter => {
+                const target = parseFloat(counter.dataset.count);
+                const suffix = counter.dataset.suffix || '';
+                const duration = 2000;
+                const start = 0;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    const current = start + (target - start) * easeOut;
+                    
+                    if (Number.isInteger(target)) {
+                        counter.textContent = Math.round(current) + suffix;
+                    } else {
+                        counter.textContent = current.toFixed(2) + suffix;
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    }
+                }
+                requestAnimationFrame(updateCounter);
+            });
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate counters when stats bar is visible
+                    if (entry.target.closest('.stats-bar') || entry.target.querySelector('[data-count]')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in, .stats-bar').forEach(el => observer.observe(el));
+
+        // Card click to open modal
+        caseCards.forEach(card => {
+            card.addEventListener('click', () => {
+                openModal(card.dataset.id);
+            });
+        });
+
+        // Initial counter animation
+        setTimeout(animateCounters, 1000);
+    </script>
+</body>
+</html>

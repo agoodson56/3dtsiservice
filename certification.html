@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certification Training Tracker - 3D TSI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            color: #FFD700;
+            font-family: 'Cinzel', serif;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-orb-1 {
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .bg-orb-2 {
+            position: absolute;
+            bottom: 10%;
+            right: 5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite reverse;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255,215,0,0.3), 0 0 40px rgba(255,215,0,0.2); }
+            50% { box-shadow: 0 0 30px rgba(255,215,0,0.5), 0 0 60px rgba(255,215,0,0.3); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .logo {
+            max-width: 250px;
+            height: auto;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,215,0,0.7);
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .admin-controls {
+            text-align: right;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.1) 100%);
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        button.primary {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .panel {
+            background: rgba(0,0,0,0.9);
+            border: 2px solid #FFD700;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 50px rgba(255,215,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .panel h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-family: 'Rajdhani', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .panel h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        input, select, textarea {
+            background: rgba(255,215,0,0.05);
+            border: 1px solid rgba(255,215,0,0.3);
+            color: #FFD700;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 15px rgba(255,215,0,0.2);
+            background: rgba(255,215,0,0.1);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(255,215,0,0.5);
+        }
+
+        select option {
+            background: #000000;
+            color: #FFD700;
+            padding: 0.5rem;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: rgba(255,215,0,0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,215,0,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+
+        .course-card.upcoming {
+            border-color: #00FF00;
+            background: rgba(0,255,0,0.05);
+        }
+
+        .course-card.in-progress {
+            border-color: #FFA500;
+            background: rgba(255,165,0,0.05);
+        }
+
+        .course-card.completed {
+            border-color: #666;
+            background: rgba(100,100,100,0.05);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .status-badge.upcoming {
+            background: #00FF00;
+            color: #000;
+        }
+
+        .status-badge.in-progress {
+            background: #FFA500;
+            color: #000;
+        }
+
+        .status-badge.completed {
+            background: #666;
+            color: #FFF;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-family: 'Rajdhani', sans-serif;
+            color: #FFD700;
+        }
+
+        .course-detail {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Rajdhani', sans-serif;
+            color: rgba(255,215,0,0.8);
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: rgba(255,215,0,0.15);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-family: 'Rajdhani', sans-serif;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .calendar-view {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .calendar-day {
+            background: rgba(255,215,0,0.05);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 8px;
+            padding: 0.75rem;
+            min-height: 120px;
+        }
+
+        .calendar-day-header {
+            font-weight: 600;
+            font-family: 'Rajdhani', sans-serif;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .calendar-event {
+            background: rgba(255,215,0,0.2);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .calendar-event:hover {
+            background: rgba(255,215,0,0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,215,0,0.2);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(255,215,0,0.6);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .month-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .month-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .filter-section {
+            background: rgba(255,215,0,0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255,215,0,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,215,0,0.3);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FFD700;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255,215,0,0.7);
+            font-family: 'Rajdhani', sans-serif;
+            margin-top: 0.5rem;
+        }
+
+        .checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Rajdhani', sans-serif;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.1) 100%);
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                padding: 0.5in;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .bg-orb-1, .bg-orb-2 {
+                display: none !important;
+            }
+
+            .admin-controls, .filter-section, .stats-grid, 
+            #adminPanel, #adminLogin, #listView, .footer,
+            .month-nav button, .print-btn, #pageLoginScreen {
+                display: none !important;
+            }
+
+            #calendarView {
+                display: block !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: white !important;
+                padding: 0 !important;
+            }
+
+            #calendarView h2 {
+                color: black !important;
+                text-shadow: none !important;
+                font-size: 1.5rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .month-nav {
+                justify-content: center !important;
+                margin-bottom: 1rem;
+            }
+
+            .month-title {
+                color: black !important;
+                text-shadow: none !important;
+                font-size: 1.3rem;
+                border: none !important;
+            }
+
+            .calendar-view {
+                border: 1px solid #333 !important;
+            }
+
+            .calendar-day {
+                background: white !important;
+                border: 1px solid #ccc !important;
+                min-height: 80px !important;
+            }
+
+            .calendar-day-header {
+                color: black !important;
+                font-weight: bold;
+            }
+
+            .calendar-event {
+                font-size: 0.7rem !important;
+                padding: 2px 4px !important;
+                margin: 2px !important;
+                border-radius: 3px !important;
+                color: white !important;
+            }
+
+            .calendar-event.upcoming {
+                background: #2196F3 !important;
+                border: none !important;
+            }
+
+            .calendar-event.in-progress {
+                background: #FF9800 !important;
+                border: none !important;
+            }
+
+            .calendar-event.completed {
+                background: #4CAF50 !important;
+                border: none !important;
+            }
+
+            .header {
+                margin-bottom: 1rem;
+            }
+
+            .header h1 {
+                color: black !important;
+                text-shadow: none !important;
+                font-size: 1.8rem;
+            }
+
+            .header .subtitle {
+                color: #666 !important;
+            }
+
+            .logo {
+                filter: none !important;
+                max-width: 150px;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orb-1"></div>
+    <div class="bg-orb-2"></div>
+
+    <!-- Page Login Screen -->
+    <div id="pageLoginScreen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%); z-index: 10000; justify-content: center; align-items: center;">
+        <div style="text-align: center; max-width: 500px; padding: 3rem; background: rgba(0,0,0,0.9); border: 2px solid #FFD700; border-radius: 16px; box-shadow: 0 10px 50px rgba(255,215,0,0.3);">
+            <img src="https://www.3dtsispecials.com/images/logo.png" alt="3D TSI Logo" style="max-width: 200px; height: auto; margin-bottom: 2rem; filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));">
+            <h1 style="font-size: 2.5rem; font-weight: 700; color: #FFD700; margin-bottom: 0.5rem; text-shadow: 0 0 30px rgba(255,215,0,0.5); letter-spacing: 2px; font-family: 'Cinzel', serif;">CERTIFICATION TRACKER</h1>
+            <p style="font-size: 1rem; color: rgba(255,215,0,0.7); margin-bottom: 2rem; font-family: 'Rajdhani', sans-serif;">Enter password to access system</p>
+            <div style="margin-bottom: 1.5rem;">
+                <input 
+                    type="password" 
+                    id="pagePasswordInput" 
+                    placeholder="Enter access password"
+                    style="width: 100%; padding: 1rem; background: rgba(255,215,0,0.05); border: 2px solid rgba(255,215,0,0.3); color: #FFD700; border-radius: 8px; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; text-align: center;"
+                    onkeypress="if(event.key === 'Enter') unlockPage()">
+            </div>
+            <button onclick="unlockPage()" style="width: 100%; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border: none; color: #000; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; box-shadow: 0 0 20px rgba(255,215,0,0.3);">
+                🔓 ACCESS SYSTEM
+            </button>
+            <p style="font-size: 0.85rem; color: rgba(255,215,0,0.5); margin-top: 2rem; font-family: 'Rajdhani', sans-serif;">Internal Use Only</p>
+        </div>
+    </div>
+
+    <div id="mainContent" class="container">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://www.3dtsispecials.com/images/logo.png" alt="Company Logo" class="logo">
+            <h1>CERTIFICATION TRAINING TRACKER</h1>
+            <p class="subtitle">Professional Development Management</p>
+        </div>
+
+        <!-- Admin Controls -->
+        <div class="admin-controls">
+            <div class="view-toggle">
+                <button onclick="setView('list')" id="listViewBtn">📋 List View</button>
+                <button onclick="setView('calendar')" id="calendarViewBtn">📅 Calendar View</button>
+            </div>
+            <div>
+                <button id="adminBtn" onclick="toggleAdminLogin()">🛡️ ADMIN ACCESS</button>
+                <button id="exitAdminBtn" class="primary hidden" onclick="exitAdmin()">EXIT ADMIN MODE</button>
+            </div>
+        </div>
+
+        <!-- Admin Login -->
+        <div id="adminLogin" class="panel hidden">
+            <h3>🔒 Admin Login</h3>
+            <div style="display: flex; gap: 1rem;">
+                <input type="password" id="adminPasswordInput" placeholder="Enter admin password" style="flex: 1;">
+                <button onclick="adminLogin()">LOGIN</button>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCoursesCount">0</div>
+                <div class="stat-label">Total Courses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="upcomingCount">0</div>
+                <div class="stat-label">Upcoming</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="inProgressCount">0</div>
+                <div class="stat-label">In Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalTechsCount">0</div>
+                <div class="stat-label">Total Technicians</div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="panel hidden">
+            <h2>🛡️ ADMIN PANEL</h2>
+            
+            <!-- Manage Technicians -->
+            <div style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
+                <h3>👥 Manage Technicians</h3>
+                <div class="input-grid">
+                    <input type="text" id="newTechFirstName" placeholder="First Name">
+                    <input type="text" id="newTechLastName" placeholder="Last Name">
+                    <button onclick="addTechnician()">➕ ADD TECHNICIAN</button>
+                </div>
+                <div id="techList" style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+            </div>
+
+            <!-- Password Management -->
+            <div style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
+                <h3>🔒 Security & Password Management</h3>
+                
+                <!-- Password Status -->
+                <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 8px; font-family: 'Rajdhani', sans-serif;">
+                    <div style="margin-bottom: 0.5rem;"><strong>Page Access Password Status:</strong> <span id="pagePasswordStatus"></span></div>
+                    <div><strong>Admin Password Status:</strong> <span id="adminPasswordStatus"></span></div>
+                </div>
+
+                <!-- Change Page Access Password -->
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="font-family: 'Rajdhani', sans-serif; margin-bottom: 0.75rem;">Change Page Access Password</h4>
+                    <div class="input-grid">
+                        <input type="password" id="currentPagePassword" placeholder="Current Page Password">
+                        <input type="password" id="newPagePassword" placeholder="New Page Password">
+                        <input type="password" id="confirmPagePassword" placeholder="Confirm New Password">
+                        <button onclick="changePagePassword()">🔑 CHANGE PAGE PASSWORD</button>
+                    </div>
+                    <p id="pagePasswordMessage" style="margin-top: 0.5rem; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif;"></p>
+                </div>
+
+                <!-- Change Admin Password -->
+                <div>
+                    <h4 style="font-family: 'Rajdhani', sans-serif; margin-bottom: 0.75rem;">Change Admin Password</h4>
+                    <div class="input-grid">
+                        <input type="password" id="currentAdminPassword" placeholder="Current Admin Password">
+                        <input type="password" id="newAdminPassword" placeholder="New Admin Password">
+                        <input type="password" id="confirmAdminPassword" placeholder="Confirm New Password">
+                        <button onclick="changeAdminPassword()">🔑 CHANGE ADMIN PASSWORD</button>
+                    </div>
+                    <p id="adminPasswordMessage" style="margin-top: 0.5rem; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif;"></p>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,165,0,0.1); border: 1px solid rgba(255,165,0,0.3); border-radius: 8px; font-family: 'Rajdhani', sans-serif; font-size: 0.9rem;">
+                    <strong>⚠️ Security Notes:</strong>
+                    <ul style="margin: 0.5rem 0 0 1.5rem; line-height: 1.6;">
+                        <li>Passwords must be at least 6 characters</li>
+                        <li>Page password controls who can view the system</li>
+                        <li>Admin password controls who can edit courses and settings</li>
+                        <li>Passwords are stored per-browser (change on each device)</li>
+                        <li><span style="cursor: pointer; text-decoration: underline; color: #FFD700;" onclick="resetAllPasswords()">Reset all passwords to defaults</span></li>
+                        <li><span style="cursor: pointer; text-decoration: underline; color: #FF6B6B;" onclick="resetAllData()">Reset all courses & technicians to defaults</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Add/Edit Course -->
+            <div style="background: rgba(255,215,0,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,215,0,0.2);">
+                <h3 id="courseFormTitle">📚 Add New Course</h3>
+                <input type="hidden" id="editCourseId">
+                <div class="input-grid">
+                    <input type="text" id="courseName" placeholder="Course Name" style="grid-column: 1 / -1;">
+                    <input type="date" id="courseStartDate" placeholder="Start Date">
+                    <input type="date" id="courseEndDate" placeholder="End Date">
+                    <input type="text" id="courseLocation" placeholder="Location">
+                    <input type="text" id="courseInstructor" placeholder="Instructor">
+                    <input type="text" id="courseCost" placeholder="Cost (e.g., $500)">
+                    <select id="courseStatus">
+                        <option value="upcoming">Upcoming</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <textarea id="courseDescription" placeholder="Course Description" style="margin-top: 1rem;"></textarea>
+                
+                <div style="margin-top: 1rem;">
+                    <h4 style="font-family: 'Rajdhani', sans-serif; margin-bottom: 0.5rem;">Assign Technicians:</h4>
+                    <div id="techCheckboxes" class="checkboxes"></div>
+                </div>
+                
+                <div class="btn-group">
+                    <button onclick="saveCourse()" class="primary">💾 SAVE COURSE</button>
+                    <button onclick="cancelEdit()">❌ CANCEL</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <label style="font-family: 'Rajdhani', sans-serif;">Filter by Status:</label>
+                <select id="statusFilter" onchange="filterCourses()" style="width: auto; min-width: 150px;">
+                    <option value="all">All Courses</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <label style="font-family: 'Rajdhani', sans-serif;">Filter by Tech:</label>
+                <select id="techFilter" onchange="filterCourses()" style="width: auto; min-width: 150px;">
+                    <option value="all">All Technicians</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="🔍 Search courses..." oninput="filterCourses()" style="width: auto; flex: 1; min-width: 200px;">
+            </div>
+        </div>
+
+        <!-- List View -->
+        <div id="listView" class="panel">
+            <h2>📋 Training Courses</h2>
+            <div id="courseList" class="course-grid"></div>
+        </div>
+
+        <!-- Calendar View -->
+        <div id="calendarView" class="panel hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 style="margin-bottom: 0;">📅 Course Calendar</h2>
+                <button onclick="printCalendar()" class="print-btn">🖨️ PRINT CALENDAR</button>
+            </div>
+            <div class="month-nav">
+                <button onclick="changeMonth(-1)">◀ Previous</button>
+                <div class="month-title" id="monthTitle"></div>
+                <button onclick="changeMonth(1)">Next ▶</button>
+            </div>
+            <div class="calendar-view" id="calendarGrid"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Certification Training Tracker | Updated <span id="currentDate"></span></p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+                3D TSI Professional Development
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Page Access Password
+        const DEFAULT_PAGE_PASSWORD = '3Dtsioncall';
+        const DEFAULT_ADMIN_PASSWORD = 'admin123';
+        
+        function getPagePassword() {
+            return localStorage.getItem('pagePassword') || DEFAULT_PAGE_PASSWORD;
+        }
+        
+        function getAdminPassword() {
+            return localStorage.getItem('adminPassword') || DEFAULT_ADMIN_PASSWORD;
+        }
+        
+        let isPageUnlocked = sessionStorage.getItem('pageUnlocked') === 'true';
+
+        // Admin Password
+        let isAdmin = false;
+
+        // Default Data (used only on first load)
+        const DEFAULT_TECHNICIANS = [
+            { id: 1, firstName: 'David', lastName: 'Speck' },
+            { id: 2, firstName: 'Yori', lastName: 'Goldin' },
+            { id: 3, firstName: 'Raymond', lastName: 'Galang' }
+        ];
+
+        const DEFAULT_COURSES = [
+            {
+                id: 1,
+                name: 'HVAC Advanced Diagnostics',
+                startDate: '2025-12-15',
+                endDate: '2025-12-17',
+                location: 'Sacramento Training Center',
+                instructor: 'John Smith',
+                cost: '$850',
+                status: 'upcoming',
+                description: 'Advanced troubleshooting and diagnostic techniques for HVAC systems.',
+                assignedTechs: [1, 2]
+            },
+            {
+                id: 2,
+                name: 'EPA 608 Certification',
+                startDate: '2026-01-20',
+                endDate: '2026-01-21',
+                location: 'Online',
+                instructor: 'Sarah Johnson',
+                cost: '$250',
+                status: 'upcoming',
+                description: 'Required EPA certification for handling refrigerants.',
+                assignedTechs: [3]
+            }
+        ];
+
+        // Load data from localStorage or use defaults
+        function loadData() {
+            const savedTechs = localStorage.getItem('technicians');
+            const savedCourses = localStorage.getItem('courses');
+            return {
+                technicians: savedTechs ? JSON.parse(savedTechs) : DEFAULT_TECHNICIANS,
+                courses: savedCourses ? JSON.parse(savedCourses) : DEFAULT_COURSES
+            };
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('technicians', JSON.stringify(technicians));
+            localStorage.setItem('courses', JSON.stringify(courses));
+        }
+
+        // Initialize data from storage
+        let { technicians, courses } = loadData();
+
+        let currentView = 'list';
+        let currentMonth = new Date();
+
+        // Page Unlock
+        function unlockPage() {
+            const password = document.getElementById('pagePasswordInput').value;
+            if (password === getPagePassword()) {
+                sessionStorage.setItem('pageUnlocked', 'true');
+                isPageUnlocked = true;
+                document.getElementById('pageLoginScreen').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('pagePasswordInput').value = '';
+                
+                initializeApp();
+            } else {
+                alert('Incorrect password');
+                document.getElementById('pagePasswordInput').value = '';
+            }
+        }
+
+        // Admin Functions
+        function toggleAdminLogin() {
+            document.getElementById('adminLogin').classList.toggle('hidden');
+        }
+
+        function adminLogin() {
+            const password = document.getElementById('adminPasswordInput').value;
+            if (password === getAdminPassword()) {
+                isAdmin = true;
+                document.getElementById('adminLogin').classList.add('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                document.getElementById('adminBtn').classList.add('hidden');
+                document.getElementById('exitAdminBtn').classList.remove('hidden');
+                document.getElementById('adminPasswordInput').value = '';
+                renderTechCheckboxes();
+                renderTechList();
+                updatePasswordStatus();
+                renderCourses(); // Re-render courses to show edit/delete buttons
+            } else {
+                alert('Incorrect admin password');
+                document.getElementById('adminPasswordInput').value = '';
+            }
+        }
+
+        function exitAdmin() {
+            isAdmin = false;
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('adminBtn').classList.remove('hidden');
+            document.getElementById('exitAdminBtn').classList.add('hidden');
+            cancelEdit();
+            renderCourses();
+        }
+
+        // Password Management
+        function updatePasswordStatus() {
+            const pageStatus = document.getElementById('pagePasswordStatus');
+            const adminStatus = document.getElementById('adminPasswordStatus');
+            
+            const hasCustomPagePassword = localStorage.getItem('pagePassword') !== null;
+            const hasCustomAdminPassword = localStorage.getItem('adminPassword') !== null;
+            
+            if (hasCustomPagePassword) {
+                pageStatus.innerHTML = '<span style="color: #00FF00;">✅ Custom password active</span>';
+            } else {
+                pageStatus.innerHTML = '<span style="color: #FFA500;">⚠️ Using default password (3Dtsioncall)</span>';
+            }
+            
+            if (hasCustomAdminPassword) {
+                adminStatus.innerHTML = '<span style="color: #00FF00;">✅ Custom password active</span>';
+            } else {
+                adminStatus.innerHTML = '<span style="color: #FFA500;">⚠️ Using default password (admin123)</span>';
+            }
+        }
+
+        function changePagePassword() {
+            const currentPwd = document.getElementById('currentPagePassword').value;
+            const newPwd = document.getElementById('newPagePassword').value;
+            const confirmPwd = document.getElementById('confirmPagePassword').value;
+            const messageEl = document.getElementById('pagePasswordMessage');
+
+            messageEl.textContent = '';
+            messageEl.style.color = '';
+
+            if (currentPwd !== getPagePassword()) {
+                messageEl.textContent = '❌ Current password is incorrect';
+                messageEl.style.color = '#FF0000';
+                return;
+            }
+
+            if (newPwd.length < 6) {
+                messageEl.textContent = '❌ New password must be at least 6 characters';
+                messageEl.style.color = '#FF0000';
+                return;
+            }
+
+            if (newPwd !== confirmPwd) {
+                messageEl.textContent = '❌ New passwords do not match';
+                messageEl.style.color = '#FF0000';
+                return;
+            }
+
+            localStorage.setItem('pagePassword', newPwd);
+            
+            document.getElementById('currentPagePassword').value = '';
+            document.getElementById('newPagePassword').value = '';
+            document.getElementById('confirmPagePassword').value = '';
+
+            messageEl.textContent = '✅ Page access password changed successfully!';
+            messageEl.style.color = '#00FF00';
+            
+            updatePasswordStatus();
+
+            setTimeout(() => {
+                messageEl.textContent = '';
+            }, 5000);
+        }
+
+        function changeAdminPassword() {
+            const currentPwd = document.getElementById('currentAdminPassword').value;
+            const newPwd = document.getElementById('newAdminPassword').value;
+            const confirmPwd = document.getElementById('confirmAdminPassword').value;
+            const messageEl = document.getElementById('adminPasswordMessage');
+
+            messageEl.textContent = '';
+            messageEl.style.color = '';
+
+            if (currentPwd !== getAdminPassword()) {
+                messageEl.textContent = '❌ Current password is incorrect';
+                messageEl.style.color = '#FF0000';
+                return;
+            }
+
+            if (newPwd.length < 6) {
+                messageEl.textContent = '❌ New password must be at least 6 characters';
+                messageEl.style.color = '#FF0000';
+                return;
+            }
+
+            if (newPwd !== confirmPwd) {
+                messageEl.textContent = '❌ New passwords do not match';
+                messageEl.style.color = '#FF0000';
+                return;
+            }
+
+            localStorage.setItem('adminPassword', newPwd);
+            
+            document.getElementById('currentAdminPassword').value = '';
+            document.getElementById('newAdminPassword').value = '';
+            document.getElementById('confirmAdminPassword').value = '';
+
+            messageEl.textContent = '✅ Admin password changed successfully!';
+            messageEl.style.color = '#00FF00';
+            
+            updatePasswordStatus();
+
+            setTimeout(() => {
+                messageEl.textContent = '';
+            }, 5000);
+        }
+
+        function resetAllPasswords() {
+            if (confirm('Reset both passwords to their defaults?\n\nPage Password: 3Dtsioncall\nAdmin Password: admin123\n\nThis action cannot be undone.')) {
+                localStorage.removeItem('pagePassword');
+                localStorage.removeItem('adminPassword');
+                
+                alert('✅ All passwords have been reset to defaults.\n\nPage Password: 3Dtsioncall\nAdmin Password: admin123');
+                
+                updatePasswordStatus();
+                
+                // Clear all password fields
+                document.getElementById('currentPagePassword').value = '';
+                document.getElementById('newPagePassword').value = '';
+                document.getElementById('confirmPagePassword').value = '';
+                document.getElementById('currentAdminPassword').value = '';
+                document.getElementById('newAdminPassword').value = '';
+                document.getElementById('confirmAdminPassword').value = '';
+                document.getElementById('pagePasswordMessage').textContent = '';
+                document.getElementById('adminPasswordMessage').textContent = '';
+            }
+        }
+
+        function resetAllData() {
+            if (confirm('⚠️ Reset ALL courses and technicians to original defaults?\n\nThis will DELETE all your changes and cannot be undone!')) {
+                localStorage.removeItem('technicians');
+                localStorage.removeItem('courses');
+                
+                // Reload data from defaults
+                const data = loadData();
+                technicians = data.technicians;
+                courses = data.courses;
+                
+                // Re-render everything
+                renderCourses();
+                renderTechList();
+                renderTechCheckboxes();
+                updateTechFilter();
+                updateStats();
+                
+                alert('✅ All data has been reset to defaults.');
+            }
+        }
+
+        // Technician Management
+        function addTechnician() {
+            const firstName = document.getElementById('newTechFirstName').value.trim();
+            const lastName = document.getElementById('newTechLastName').value.trim();
+
+            if (firstName && lastName) {
+                technicians.push({
+                    id: Date.now(),
+                    firstName,
+                    lastName
+                });
+                
+                saveData(); // Persist changes
+                
+                document.getElementById('newTechFirstName').value = '';
+                document.getElementById('newTechLastName').value = '';
+                
+                renderTechList();
+                renderTechCheckboxes();
+                updateTechFilter();
+                updateStats();
+            } else {
+                alert('Please enter first and last name');
+            }
+        }
+
+        function deleteTechnician(id) {
+            if (confirm('Remove this technician? They will be unassigned from all courses.')) {
+                technicians = technicians.filter(t => t.id !== id);
+                // Remove from all courses
+                courses.forEach(course => {
+                    course.assignedTechs = course.assignedTechs.filter(techId => techId !== id);
+                });
+                
+                saveData(); // Persist changes
+                
+                renderTechList();
+                renderTechCheckboxes();
+                updateTechFilter();
+                renderCourses();
+                updateStats();
+            }
+        }
+
+        function renderTechList() {
+            const list = document.getElementById('techList');
+            list.innerHTML = technicians.map(tech => `
+                <div class="tech-tag" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>${tech.firstName} ${tech.lastName}</span>
+                    <span onclick="deleteTechnician(${tech.id})" style="cursor: pointer; color: #FF0000;">✗</span>
+                </div>
+            `).join('');
+        }
+
+        function renderTechCheckboxes() {
+            const container = document.getElementById('techCheckboxes');
+            container.innerHTML = technicians.map(tech => `
+                <label class="checkbox-label">
+                    <input type="checkbox" value="${tech.id}" class="tech-checkbox">
+                    ${tech.firstName} ${tech.lastName}
+                </label>
+            `).join('');
+        }
+
+        // Course Management
+        function saveCourse() {
+            const id = document.getElementById('editCourseId').value;
+            const name = document.getElementById('courseName').value.trim();
+            const startDate = document.getElementById('courseStartDate').value;
+            const endDate = document.getElementById('courseEndDate').value;
+            const location = document.getElementById('courseLocation').value.trim();
+            const instructor = document.getElementById('courseInstructor').value.trim();
+            const cost = document.getElementById('courseCost').value.trim();
+            const status = document.getElementById('courseStatus').value;
+            const description = document.getElementById('courseDescription').value.trim();
+
+            if (!name || !startDate || !endDate) {
+                alert('Please fill in course name, start date, and end date');
+                return;
+            }
+
+            const assignedTechs = Array.from(document.querySelectorAll('.tech-checkbox:checked'))
+                .map(cb => parseInt(cb.value));
+
+            const courseData = {
+                name,
+                startDate,
+                endDate,
+                location,
+                instructor,
+                cost,
+                status,
+                description,
+                assignedTechs
+            };
+
+            if (id) {
+                // Edit existing
+                const index = courses.findIndex(c => c.id === parseInt(id));
+                courses[index] = { ...courses[index], ...courseData };
+            } else {
+                // Add new
+                courses.push({
+                    id: Date.now(),
+                    ...courseData
+                });
+            }
+
+            saveData(); // Persist changes
+            
+            cancelEdit();
+            renderCourses();
+            updateStats();
+        }
+
+        function editCourse(id) {
+            const course = courses.find(c => c.id === id);
+            if (!course) return;
+
+            document.getElementById('courseFormTitle').textContent = '✏️ Edit Course';
+            document.getElementById('editCourseId').value = id;
+            document.getElementById('courseName').value = course.name;
+            document.getElementById('courseStartDate').value = course.startDate;
+            document.getElementById('courseEndDate').value = course.endDate;
+            document.getElementById('courseLocation').value = course.location;
+            document.getElementById('courseInstructor').value = course.instructor;
+            document.getElementById('courseCost').value = course.cost;
+            document.getElementById('courseStatus').value = course.status;
+            document.getElementById('courseDescription').value = course.description;
+
+            // Check assigned techs
+            document.querySelectorAll('.tech-checkbox').forEach(cb => {
+                cb.checked = course.assignedTechs.includes(parseInt(cb.value));
+            });
+
+            // Scroll to form
+            document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteCourse(id) {
+            if (confirm('Delete this course?')) {
+                courses = courses.filter(c => c.id !== id);
+                saveData(); // Persist changes
+                renderCourses();
+                updateStats();
+            }
+        }
+
+        function cancelEdit() {
+            document.getElementById('courseFormTitle').textContent = '📚 Add New Course';
+            document.getElementById('editCourseId').value = '';
+            document.getElementById('courseName').value = '';
+            document.getElementById('courseStartDate').value = '';
+            document.getElementById('courseEndDate').value = '';
+            document.getElementById('courseLocation').value = '';
+            document.getElementById('courseInstructor').value = '';
+            document.getElementById('courseCost').value = '';
+            document.getElementById('courseStatus').value = 'upcoming';
+            document.getElementById('courseDescription').value = '';
+            document.querySelectorAll('.tech-checkbox').forEach(cb => cb.checked = false);
+        }
+
+        // Rendering
+        function renderCourses() {
+            const list = document.getElementById('courseList');
+            const filteredCourses = getFilteredCourses();
+
+            if (filteredCourses.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: rgba(255,215,0,0.6); font-family: Rajdhani, sans-serif;">No courses found</p>';
+                return;
+            }
+
+            list.innerHTML = filteredCourses.map(course => {
+                const assignedTechNames = course.assignedTechs
+                    .map(techId => {
+                        const tech = technicians.find(t => t.id === techId);
+                        return tech ? `${tech.firstName} ${tech.lastName}` : '';
+                    })
+                    .filter(Boolean);
+
+                return `
+                    <div class="course-card ${course.status}">
+                        <div class="status-badge ${course.status}">
+                            ${course.status.toUpperCase().replace('-', ' ')}
+                        </div>
+                        <div class="course-title">${course.name}</div>
+                        <div class="course-detail">📅 ${formatDate(course.startDate)} - ${formatDate(course.endDate)}</div>
+                        <div class="course-detail">📍 ${course.location}</div>
+                        ${course.instructor ? `<div class="course-detail">👨‍🏫 ${course.instructor}</div>` : ''}
+                        ${course.cost ? `<div class="course-detail">💰 ${course.cost}</div>` : ''}
+                        ${course.description ? `<div class="course-detail" style="margin-top: 0.5rem; font-size: 0.85rem; color: rgba(255,215,0,0.7);">${course.description}</div>` : ''}
+                        ${assignedTechNames.length > 0 ? `
+                            <div class="tech-list">
+                                ${assignedTechNames.map(name => `<div class="tech-tag">${name}</div>`).join('')}
+                            </div>
+                        ` : ''}
+                        ${isAdmin ? `
+                            <div class="btn-group">
+                                <button onclick="editCourse(${course.id})" style="flex: 1; padding: 0.5rem;">✏️ EDIT</button>
+                                <button onclick="deleteCourse(${course.id})" style="flex: 1; padding: 0.5rem; background: rgba(255,0,0,0.2); border-color: rgba(255,0,0,0.4);">🗑️ DELETE</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const monthTitle = document.getElementById('monthTitle');
+
+            const year = currentMonth.getFullYear();
+            const month = currentMonth.getMonth();
+            
+            monthTitle.textContent = currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const startingDayOfWeek = firstDay.getDay();
+
+            // Calendar days array
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            
+            let html = '';
+            
+            // Day headers
+            days.forEach(day => {
+                html += `<div class="calendar-day-header" style="text-align: center; font-weight: bold; padding: 0.5rem;">${day}</div>`;
+            });
+
+            // Empty cells before first day
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                html += '<div class="calendar-day" style="opacity: 0.3;"></div>';
+            }
+
+            // Days of month
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const date = new Date(year, month, day);
+                const dateStr = date.toISOString().split('T')[0];
+                
+                // Find courses on this day
+                const coursesOnDay = courses.filter(course => {
+                    return dateStr >= course.startDate && dateStr <= course.endDate;
+                });
+
+                html += `
+                    <div class="calendar-day">
+                        <div class="calendar-day-header">${day}</div>
+                        ${coursesOnDay.map(course => `
+                            <div class="calendar-event ${course.status}" onclick="showCourseDetails(${course.id})">
+                                ${course.name}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
+        }
+
+        function changeMonth(delta) {
+            currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1);
+            renderCalendar();
+        }
+
+        function printCalendar() {
+            // Make sure calendar is rendered before printing
+            renderCalendar();
+            
+            // Brief delay to ensure render is complete
+            setTimeout(() => {
+                window.print();
+            }, 100);
+        }
+
+        function showCourseDetails(id) {
+            const course = courses.find(c => c.id === id);
+            if (!course) return;
+
+            const assignedTechNames = course.assignedTechs
+                .map(techId => {
+                    const tech = technicians.find(t => t.id === techId);
+                    return tech ? `${tech.firstName} ${tech.lastName}` : '';
+                })
+                .filter(Boolean)
+                .join(', ');
+
+            alert(`${course.name}\n\nDates: ${formatDate(course.startDate)} - ${formatDate(course.endDate)}\nLocation: ${course.location}\nInstructor: ${course.instructor}\nCost: ${course.cost}\n\nAssigned Technicians: ${assignedTechNames || 'None'}\n\n${course.description}`);
+        }
+
+        // Filtering
+        function getFilteredCourses() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const techFilter = document.getElementById('techFilter').value;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+            return courses.filter(course => {
+                const matchesStatus = statusFilter === 'all' || course.status === statusFilter;
+                const matchesTech = techFilter === 'all' || course.assignedTechs.includes(parseInt(techFilter));
+                const matchesSearch = !searchTerm || 
+                    course.name.toLowerCase().includes(searchTerm) ||
+                    course.location.toLowerCase().includes(searchTerm) ||
+                    course.instructor.toLowerCase().includes(searchTerm) ||
+                    course.description.toLowerCase().includes(searchTerm);
+
+                return matchesStatus && matchesTech && matchesSearch;
+            });
+        }
+
+        function filterCourses() {
+            if (currentView === 'list') {
+                renderCourses();
+            }
+        }
+
+        function updateTechFilter() {
+            const select = document.getElementById('techFilter');
+            select.innerHTML = '<option value="all">All Technicians</option>' + 
+                technicians.map(tech => 
+                    `<option value="${tech.id}">${tech.firstName} ${tech.lastName}</option>`
+                ).join('');
+        }
+
+        // View Management
+        function setView(view) {
+            currentView = view;
+            
+            if (view === 'list') {
+                document.getElementById('listView').classList.remove('hidden');
+                document.getElementById('calendarView').classList.add('hidden');
+                document.getElementById('listViewBtn').classList.add('primary');
+                document.getElementById('calendarViewBtn').classList.remove('primary');
+                renderCourses();
+            } else {
+                document.getElementById('listView').classList.add('hidden');
+                document.getElementById('calendarView').classList.remove('hidden');
+                document.getElementById('listViewBtn').classList.remove('primary');
+                document.getElementById('calendarViewBtn').classList.add('primary');
+                renderCalendar();
+            }
+        }
+
+        // Statistics
+        function updateStats() {
+            document.getElementById('totalCoursesCount').textContent = courses.length;
+            document.getElementById('upcomingCount').textContent = courses.filter(c => c.status === 'upcoming').length;
+            document.getElementById('inProgressCount').textContent = courses.filter(c => c.status === 'in-progress').length;
+            document.getElementById('totalTechsCount').textContent = technicians.length;
+        }
+
+        // Utilities
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Initialize
+        function initializeApp() {
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
+            renderCourses();
+            updateTechFilter();
+            updateStats();
+            document.getElementById('listViewBtn').classList.add('primary');
+        }
+
+        // Page load
+        if (!isPageUnlocked) {
+            document.addEventListener('DOMContentLoaded', function() {
+                document.getElementById('pageLoginScreen').style.display = 'flex';
+                document.getElementById('mainContent').style.display = 'none';
+            });
+        } else {
+            document.addEventListener('DOMContentLoaded', function() {
+                document.getElementById('pageLoginScreen').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                initializeApp();
+            });
+        }
+    </script>
+</body>
+</html>

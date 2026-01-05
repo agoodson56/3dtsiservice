@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI Calculator | 3D Technology Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --gold: #D4AF37;
+            --gold-light: #F4D03F;
+            --gold-dark: #B8942C;
+            --gray: #2a2a2a;
+            --gray-light: #404040;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--black);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            font-size: 0.875rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 32px;
+            letter-spacing: -2px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+        }
+
+        .hero-title strong {
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 80px 0;
+        }
+
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        /* Input Panel */
+        .input-panel {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.4) 0%, rgba(20, 20, 20, 0.6) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 50px;
+        }
+
+        .panel-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 35px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-primary);
+            font-size: 1.125rem;
+            font-family: 'Work Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.125rem;
+            pointer-events: none;
+        }
+
+        .input-field.with-prefix {
+            padding-left: 40px;
+        }
+
+        .input-hint {
+            font-size: 0.75rem;
+            color: rgba(176, 176, 176, 0.7);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .calculate-button {
+            width: 100%;
+            padding: 20px;
+            background: var(--gold);
+            border: none;
+            color: var(--black);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculate-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--gold-light);
+            transform: translate(-50%, -50%);
+            transition: all 0.4s ease;
+            border-radius: 50%;
+        }
+
+        .calculate-button:hover::before {
+            width: 300%;
+            height: 500%;
+        }
+
+        .calculate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .calculate-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Results Panel */
+        .results-panel {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.4) 0%, rgba(20, 20, 20, 0.6) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 50px;
+            position: relative;
+        }
+
+        .results-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+        }
+
+        .results-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 40px;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateX(5px);
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .result-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .result-subtext {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        .roi-breakdown {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .breakdown-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .breakdown-label {
+            font-size: 0.938rem;
+            color: var(--text-secondary);
+        }
+
+        .breakdown-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        /* Assumptions Section */
+        .assumptions-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(212, 175, 55, 0.02) 50%, transparent 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            font-size: 0.875rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .assumptions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .assumption-card {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.4) 0%, rgba(20, 20, 20, 0.6) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 35px;
+            transition: all 0.3s ease;
+        }
+
+        .assumption-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .assumption-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .assumption-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .assumption-text {
+            font-size: 0.938rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Compliance Section */
+        .compliance-section {
+            padding: 80px 0;
+        }
+
+        .compliance-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .badge-card {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.4) 0%, rgba(20, 20, 20, 0.6) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .badge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .badge-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .badge-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            font-size: 2rem;
+        }
+
+        .badge-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .badge-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+        }
+
+        .cta-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 32px;
+            line-height: 1.3;
+        }
+
+        .cta-title strong {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button.primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--gold);
+            transform: translate(-50%, -50%);
+            transition: all 0.4s ease;
+            border-radius: 50%;
+        }
+
+        .cta-button.primary::before {
+            background: var(--gold-light);
+        }
+
+        .cta-button:hover::before {
+            width: 300%;
+            height: 500%;
+        }
+
+        .cta-button:hover {
+            color: var(--black);
+        }
+
+        .cta-button.primary:hover {
+            color: var(--black);
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .input-panel,
+            .results-panel {
+                padding: 35px;
+            }
+
+            .result-value {
+                font-size: 2.5rem;
+            }
+
+            .cta-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .hero {
+                min-height: 60vh;
+                padding: 80px 0 60px;
+            }
+
+            .panel-title,
+            .results-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Polish */
+        ::selection {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-light);
+        }
+
+        /* Hidden state for results */
+        .results-panel.hidden {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .results-panel.active {
+            opacity: 1;
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-label">INVESTMENT ANALYSIS</div>
+                <h1 class="hero-title">
+                    Calculate Your<br>
+                    <strong>Return on Infrastructure</strong>
+                </h1>
+                <p class="hero-description">
+                    Discover the quantifiable business value of enterprise-grade technology infrastructure. Our ROI calculator provides data-driven projections based on hundreds of successful Fortune 500 implementations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calculator-container">
+                <!-- Input Panel -->
+                <div class="input-panel">
+                    <h2 class="panel-title">Your Organization</h2>
+                    
+                    <div class="input-group">
+                        <label class="input-label">Number of Facilities</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="facilities" class="input-field" value="5" min="1" max="1000">
+                        </div>
+                        <div class="input-hint">Total locations requiring infrastructure</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Annual IT/Security Budget</label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">$</span>
+                            <input type="number" id="currentBudget" class="input-field with-prefix" value="500000" min="10000" step="10000">
+                        </div>
+                        <div class="input-hint">Current annual spending on infrastructure</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Monthly Security Incidents</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="incidents" class="input-field" value="12" min="0" max="1000">
+                        </div>
+                        <div class="input-hint">Average security events per month</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">System Downtime (Hours/Year)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="downtime" class="input-field" value="40" min="0" max="8760">
+                        </div>
+                        <div class="input-hint">Estimated annual system downtime</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Hourly Downtime Cost</label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">$</span>
+                            <input type="number" id="downtimeCost" class="input-field with-prefix" value="25000" min="1000" step="1000">
+                        </div>
+                        <div class="input-hint">Revenue loss per hour of downtime</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Number of Employees</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="employees" class="input-field" value="500" min="10" max="100000">
+                        </div>
+                        <div class="input-hint">Total workforce affected by systems</div>
+                    </div>
+
+                    <button class="calculate-button" onclick="calculateROI()">
+                        <span>Calculate Your ROI</span>
+                    </button>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="results-panel hidden" id="resultsPanel">
+                    <h2 class="results-title">Projected Results</h2>
+                    
+                    <div class="result-card">
+                        <div class="result-label">5-Year Total Value</div>
+                        <div class="result-value" id="totalValue">$0</div>
+                        <div class="result-subtext">Cumulative financial impact over 5 years</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Annual Cost Savings</div>
+                        <div class="result-value" id="annualSavings">$0</div>
+                        <div class="result-subtext">Recurring yearly savings</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">ROI Percentage</div>
+                        <div class="result-value" id="roiPercent">0%</div>
+                        <div class="result-subtext">Return on investment</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Payback Period</div>
+                        <div class="result-value" id="paybackPeriod">0 mo</div>
+                        <div class="result-subtext">Time to recover initial investment</div>
+                    </div>
+
+                    <div class="roi-breakdown">
+                        <div class="breakdown-title">Value Breakdown</div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Operational Efficiency</span>
+                            <span class="breakdown-value" id="efficiencySavings">$0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Risk Reduction</span>
+                            <span class="breakdown-value" id="riskSavings">$0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Downtime Prevention</span>
+                            <span class="breakdown-value" id="downtimeSavings">$0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Energy & Maintenance</span>
+                            <span class="breakdown-value" id="maintenanceSavings">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assumptions Section -->
+    <section class="assumptions-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">METHODOLOGY</div>
+                <h2 class="section-title">Calculation Framework</h2>
+            </div>
+
+            <div class="assumptions-grid">
+                <div class="assumption-card">
+                    <div class="assumption-icon">📊</div>
+                    <div class="assumption-title">Data-Driven Benchmarks</div>
+                    <div class="assumption-text">
+                        Calculations based on empirical data from 150+ enterprise implementations across Fortune 500 companies and leading organizations.
+                    </div>
+                </div>
+
+                <div class="assumption-card">
+                    <div class="assumption-icon">⚡</div>
+                    <div class="assumption-title">Efficiency Gains</div>
+                    <div class="assumption-text">
+                        Average 35% reduction in operational costs through system integration, automation, and streamlined workflows validated by client audits.
+                    </div>
+                </div>
+
+                <div class="assumption-card">
+                    <div class="assumption-icon">🛡️</div>
+                    <div class="assumption-title">Risk Mitigation</div>
+                    <div class="assumption-text">
+                        78% average reduction in security incidents and associated costs, based on 3-year post-implementation performance tracking.
+                    </div>
+                </div>
+
+                <div class="assumption-card">
+                    <div class="assumption-icon">⏱️</div>
+                    <div class="assumption-title">Uptime Improvement</div>
+                    <div class="assumption-text">
+                        99.97% average system availability achieved through redundant architecture, reducing downtime by 85% compared to legacy systems.
+                    </div>
+                </div>
+
+                <div class="assumption-card">
+                    <div class="assumption-icon">💰</div>
+                    <div class="assumption-title">Total Cost of Ownership</div>
+                    <div class="assumption-text">
+                        43% reduction in 5-year TCO through optimized energy consumption, reduced maintenance, and extended equipment lifecycle.
+                    </div>
+                </div>
+
+                <div class="assumption-card">
+                    <div class="assumption-icon">📈</div>
+                    <div class="assumption-title">Productivity Impact</div>
+                    <div class="assumption-text">
+                        15% improvement in workforce productivity through reliable infrastructure, reduced system interruptions, and enhanced collaboration tools.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Section -->
+    <section class="compliance-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">TRUST & COMPLIANCE</div>
+                <h2 class="section-title">Enterprise-Grade Security Assurance</h2>
+            </div>
+
+            <div class="compliance-badges">
+                <div class="badge-card">
+                    <div class="badge-icon">🔒</div>
+                    <div class="badge-title">SOC 2 Type II</div>
+                    <div class="badge-description">
+                        Certified secure operations and data protection meeting stringent compliance standards for enterprise clients.
+                    </div>
+                </div>
+
+                <div class="badge-card">
+                    <div class="badge-icon">✓</div>
+                    <div class="badge-title">ISO 27001</div>
+                    <div class="badge-description">
+                        Information security management system certified to international standards for risk management and data protection.
+                    </div>
+                </div>
+
+                <div class="badge-card">
+                    <div class="badge-icon">⚕️</div>
+                    <div class="badge-title">HIPAA Compliant</div>
+                    <div class="badge-description">
+                        Full compliance with healthcare privacy regulations for medical facility implementations and patient data protection.
+                    </div>
+                </div>
+
+                <div class="badge-card">
+                    <div class="badge-icon">🏛️</div>
+                    <div class="badge-title">NIST Framework</div>
+                    <div class="badge-description">
+                        Adherence to National Institute of Standards cybersecurity framework for critical infrastructure protection.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">
+                Ready to Realize<br>
+                <strong>These Results?</strong>
+            </h2>
+            <div class="cta-buttons">
+                <a href="https://www.3dtsi.com/contact-us/" class="cta-button primary">
+                    <span>Schedule Consultation</span>
+                </a>
+                <a href="#" class="cta-button" onclick="window.print(); return false;">
+                    <span>Download Report</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function formatCurrency(value) {
+            return '$' + Math.round(value).toLocaleString();
+        }
+
+        function formatPercent(value) {
+            return Math.round(value) + '%';
+        }
+
+        function calculateROI() {
+            // Get input values
+            const facilities = parseInt(document.getElementById('facilities').value) || 0;
+            const currentBudget = parseInt(document.getElementById('currentBudget').value) || 0;
+            const incidents = parseInt(document.getElementById('incidents').value) || 0;
+            const downtime = parseInt(document.getElementById('downtime').value) || 0;
+            const downtimeCost = parseInt(document.getElementById('downtimeCost').value) || 0;
+            const employees = parseInt(document.getElementById('employees').value) || 0;
+
+            // Calculate savings components
+            // 1. Operational Efficiency (35% cost reduction)
+            const efficiencySavings = currentBudget * 0.35;
+
+            // 2. Risk Reduction (78% incident reduction, $15K avg per incident)
+            const avgIncidentCost = 15000;
+            const annualIncidentCost = incidents * 12 * avgIncidentCost;
+            const riskSavings = annualIncidentCost * 0.78;
+
+            // 3. Downtime Prevention (85% downtime reduction)
+            const currentDowntimeCost = downtime * downtimeCost;
+            const downtimeSavings = currentDowntimeCost * 0.85;
+
+            // 4. Energy & Maintenance (43% TCO reduction)
+            const estimatedMaintenanceCost = currentBudget * 0.25;
+            const maintenanceSavings = estimatedMaintenanceCost * 0.43;
+
+            // 5. Productivity gains (15% improvement, $50/hour avg)
+            const productivityGains = employees * 2080 * 50 * 0.15;
+
+            // Total annual savings
+            const totalAnnualSavings = efficiencySavings + riskSavings + downtimeSavings + maintenanceSavings;
+
+            // Implementation cost estimate (based on facilities)
+            const implementationCost = facilities * 125000 + currentBudget * 0.75;
+
+            // 5-year projection
+            const fiveYearValue = (totalAnnualSavings * 5) - implementationCost + (productivityGains * 5);
+
+            // ROI calculation
+            const roiPercent = ((totalAnnualSavings * 5) / implementationCost) * 100;
+
+            // Payback period (in months)
+            const paybackMonths = Math.ceil((implementationCost / totalAnnualSavings) * 12);
+
+            // Update results
+            document.getElementById('totalValue').textContent = formatCurrency(fiveYearValue);
+            document.getElementById('annualSavings').textContent = formatCurrency(totalAnnualSavings);
+            document.getElementById('roiPercent').textContent = formatPercent(roiPercent);
+            document.getElementById('paybackPeriod').textContent = paybackMonths + ' mo';
+
+            document.getElementById('efficiencySavings').textContent = formatCurrency(efficiencySavings);
+            document.getElementById('riskSavings').textContent = formatCurrency(riskSavings);
+            document.getElementById('downtimeSavings').textContent = formatCurrency(downtimeSavings);
+            document.getElementById('maintenanceSavings').textContent = formatCurrency(maintenanceSavings);
+
+            // Show results panel
+            const resultsPanel = document.getElementById('resultsPanel');
+            resultsPanel.classList.remove('hidden');
+            resultsPanel.classList.add('active');
+
+            // Scroll to results
+            resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Auto-calculate on page load with default values
+        window.addEventListener('load', function() {
+            setTimeout(calculateROI, 500);
+        });
+
+        // Add input listeners for real-time calculation
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('change', calculateROI);
+        });
+    </script>
+</body>
+</html>
