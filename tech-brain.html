@@ -373,15 +373,13 @@
                 return;
             }
 
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
+            // Simple auto-retry logic if model logic changes
+            let currentModel = localStorage.getItem('gemini_model') || MODEL_NAME;
 
-            const payload = {
-                contents: [{
-                    parts: [{ text: SYSTEM_PROMPT + "\n\nUser Question: " + userQuery }]
-                }]
-            };
+            async function performRequest(modelToUse) {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelToUse}:generateContent?key=${apiKey}`;
+                const payload = { contents: [{ parts: [{ text: SYSTEM_PROMPT + "\n\nUser Question: " + userQuery }] }] };
 
-            try {
                 const response = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -389,11 +387,24 @@
                 });
 
                 if (!response.ok) {
+                    // specific check for 404 (Model Not Found) -> Trigger Auto-Discovery
+                    if (response.status === 404) {
+                        statusText.textContent = "Optimizing Brain Connections...";
+                        const validModel = await findValidModel();
+                        if (validModel && validModel !== modelToUse) {
+                            return await performRequest(validModel); // Retry with new model
+                        }
+                    }
+
                     const errData = await response.json().catch(() => ({}));
                     const errMsg = errData.error?.message || response.statusText;
                     throw new Error(`API Error (${response.status}): ${errMsg}`);
                 }
+                return response;
+            }
 
+            try {
+                const response = await performRequest(currentModel);
                 const data = await response.json();
                 const aiText = data.candidates[0].content.parts[0].text;
 
@@ -408,10 +419,33 @@
 
             } catch (error) {
                 console.error(error);
-                // Show the actual error on screen for debugging
                 statusText.innerHTML = `<span style="color:var(--error)">${error.message || "Connection Failed"}</span>`;
                 micButton.classList.remove('processing');
             }
+        }
+
+        async function findValidModel() {
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`;
+                const res = await fetch(url);
+                const data = await res.json();
+
+                // Find first model that supports generateContent
+                const viableModel = data.models?.find(m =>
+                    m.supportedGenerationMethods?.includes("generateContent") &&
+                    (m.name.includes("flash") || m.name.includes("pro"))
+                );
+
+                if (viableModel) {
+                    const cleanName = viableModel.name.replace('models/', '');
+                    localStorage.setItem('gemini_model', cleanName);
+                    console.log("Auto-switched to model:", cleanName);
+                    return cleanName;
+                }
+            } catch (e) {
+                console.error("Model discovery failed", e);
+            }
+            return null;
         }
 
         function speakText(text) {
