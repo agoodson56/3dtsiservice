@@ -269,15 +269,55 @@
         const audio = document.querySelector('audio');
         const container = document.querySelector('.audio-player-container');
 
+        // Create Diagnostic Panel
+        const diagPanel = document.createElement('div');
+        diagPanel.style.marginTop = '20px';
+        diagPanel.style.padding = '15px';
+        diagPanel.style.background = 'rgba(0,0,0,0.5)';
+        diagPanel.style.border = '1px solid var(--border-subtle)';
+        diagPanel.style.borderRadius = '4px';
+        diagPanel.style.fontSize = '0.75rem';
+        diagPanel.style.fontFamily = 'monospace';
+        diagPanel.style.color = 'var(--gold-light)';
+        diagPanel.style.textAlign = 'left';
+        diagPanel.innerHTML = '<strong>Diagnostics:</strong><br>';
+        container.appendChild(diagPanel);
+
+        function log(msg) {
+            const line = document.createElement('div');
+            line.textContent = `> ${msg}`;
+            diagPanel.appendChild(line);
+            console.log(msg);
+        }
+
+        log('Initializing player...');
+        log(`Source: ${audio.currentSrc || 'Not set'}`);
+        log(`Network State: ${audio.networkState}`);
+        log(`Ready State: ${audio.readyState}`);
+
+        audio.addEventListener('loadstart', () => log('Event: loadstart'));
+        audio.addEventListener('durationchange', () => log(`Event: durationchange (${audio.duration}s)`));
+        audio.addEventListener('loadedmetadata', () => log('Event: loadedmetadata'));
+        audio.addEventListener('loadeddata', () => log('Event: loadeddata'));
+        audio.addEventListener('progress', () => log(`Event: progress (Buffered: ${audio.buffered.length})`));
+        audio.addEventListener('canplay', () => log('Event: canplay'));
+        audio.addEventListener('canplaythrough', () => log('Event: canplaythrough'));
+
         audio.addEventListener('error', (e) => {
+            log(`ERROR: ${audio.error ? audio.error.code : 'Unknown'} - ${audio.error ? audio.error.message : ''}`);
             const errorMsg = document.createElement('div');
             errorMsg.style.color = '#ff6b6b';
-            errorMsg.style.marginTop = '16px';
-            errorMsg.style.fontSize = '0.85rem';
-            errorMsg.textContent = `Playback Error: ${audio.error ? audio.error.message : 'Unknown error'}. Please try a different browser.`;
+            errorMsg.style.marginTop = '10px';
+            errorMsg.style.fontWeight = 'bold';
+            errorMsg.textContent = 'Playback Failed. Please check the diagnostics above.';
             container.appendChild(errorMsg);
-            console.error('Audio playback error:', e);
         });
+
+        // Force reload if stuck
+        if (audio.networkState === 3) { // NETWORK_NO_SOURCE
+            log('Initial state is NO_SOURCE, attempting load()');
+            audio.load();
+        }
     </script>
 </body>
 
