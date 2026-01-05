@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,6 +58,7 @@
                 opacity: 1;
                 transform: scale(1);
             }
+
             100% {
                 opacity: 0;
                 transform: scale(20);
@@ -104,9 +106,12 @@
         }
 
         @keyframes pulse {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: scale(1);
             }
+
             50% {
                 transform: scale(1.1);
             }
@@ -130,9 +135,12 @@
         }
 
         @keyframes sparkle {
-            0%, 100% {
+
+            0%,
+            100% {
                 text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700;
             }
+
             50% {
                 text-shadow: 0 0 20px #FFD700, 0 0 40px #FFD700, 0 0 60px #FFD700;
             }
@@ -146,9 +154,12 @@
         }
 
         @keyframes glow {
-            0%, 100% {
+
+            0%,
+            100% {
                 color: white;
             }
+
             50% {
                 color: #FFD700;
             }
@@ -228,9 +239,12 @@
         }
 
         @keyframes bounce {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: translateY(0);
             }
+
             50% {
                 transform: translateY(-5px);
             }
@@ -436,6 +450,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="confetti-container" id="confetti"></div>
 
@@ -451,15 +466,18 @@
 
         <div class="content">
             <div class="intro">
-                As we countdown to 2026, we're celebrating with an <strong>EXCLUSIVE New Year's offer</strong> – <span style="color: #FF6347; font-weight: bold; font-size: 1.2em;">5% OFF all Service Level Agreements!</span> 
+                As we countdown to 2026, we're celebrating with an <strong>EXCLUSIVE New Year's offer</strong> – <span
+                    style="color: #FF6347; font-weight: bold; font-size: 1.2em;">5% OFF all Service Level
+                    Agreements!</span>
                 <br><br>
-                Start the year right with peace of mind, 24/7 support, and priority service from the security experts at 3D TSI.
+                Start the year right with peace of mind, 24/7 support, and priority service from the security experts at
+                3D TSI.
             </div>
 
             <div class="wish-box">
                 <div class="wish-title">🌟 Our New Year's Wish for You 🌟</div>
                 <div class="wish-text">
-                    May 2026 bring you prosperity, growth, and complete security! 
+                    May 2026 bring you prosperity, growth, and complete security!
                     <br>
                     Let us handle your security needs so you can focus on what matters most – growing your business.
                 </div>
@@ -552,7 +570,7 @@
             </div>
 
             <div style="text-align: center; margin: 40px 0;">
-                <a href="https://www.3dtsispecials.com/sla.html" class="cta-button">
+                <a href="customer.html" class="cta-button">
                     🎊 Learn More & Get Started! 🎊
                 </a>
             </div>
@@ -560,7 +578,8 @@
             <div class="footer-message">
                 <strong>🎆 Happy New Year from the 3D TSI Family! 🎆</strong>
                 <br><br>
-                Here's to a secure, successful, and prosperous 2026! Thank you for trusting us with your security needs. We're excited to help you start the new year with confidence and peace of mind.
+                Here's to a secure, successful, and prosperous 2026! Thank you for trusting us with your security needs.
+                We're excited to help you start the new year with confidence and peace of mind.
                 <br><br>
                 <em>Ring in the savings – this offer won't last forever!</em>
             </div>
@@ -575,7 +594,7 @@
             const confettiContainer = document.getElementById('confetti');
             const confettiCount = 60;
             const confettiSymbols = ['🎊', '🎉', '✨', '⭐', '🌟', '💫'];
-            
+
             for (let i = 0; i < confettiCount; i++) {
                 const confetti = document.createElement('div');
                 confetti.className = 'confetti';
@@ -615,16 +634,17 @@
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-            document.getElementById('countdown').innerHTML = 
+            document.getElementById('countdown').innerHTML =
                 `${days}d ${hours}h ${minutes}m ${seconds}s`;
         }
 
         // Initialize on page load
-        window.onload = function() {
+        window.onload = function () {
             createConfetti();
             updateCountdown();
             setInterval(updateCountdown, 1000);
         };
     </script>
 </body>
+
 </html>

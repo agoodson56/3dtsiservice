@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3D TSI Services | Enterprise Technology Solutions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
+    rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -39,7 +42,7 @@
     .grid-overlay {
       position: fixed;
       inset: 0;
-      background-image: 
+      background-image:
         linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
         linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px);
       background-size: 60px 60px;
@@ -68,7 +71,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0) 100%);
+      background: linear-gradient(180deg, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0) 100%);
       z-index: 50;
       border-bottom: 1px solid rgba(212, 175, 55, 0.1);
     }
@@ -245,8 +248,15 @@
     }
 
     @keyframes float {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(-10px); }
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(-10px);
+      }
     }
 
     .scroll-indicator span {
@@ -351,7 +361,7 @@
     .video-frame {
       background: #000;
       border: 1px solid rgba(212, 175, 55, 0.3);
-      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 60px rgba(212, 175, 55, 0.05);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(212, 175, 55, 0.05);
       position: relative;
       overflow: hidden;
     }
@@ -410,7 +420,7 @@
     .service-card {
       padding: 48px 40px;
       border: 1px solid rgba(212, 175, 55, 0.15);
-      background: rgba(0,0,0,0.3);
+      background: rgba(0, 0, 0, 0.3);
       transition: all 0.4s ease;
       cursor: pointer;
       position: relative;
@@ -713,6 +723,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="grid-overlay"></div>
   <div class="top-line"></div>
@@ -720,14 +731,15 @@
   <!-- Navigation -->
   <nav>
     <div class="logo">
-      <img src="https://www.3dtsispecials.com/images/logo.png" alt="3D TSI Services">
+      <a href="index.html"><img src="https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png"
+          alt="3D TSI Services"></a>
     </div>
     <div class="nav-links">
-      <a href="#">Solutions</a>
-      <a href="#">Case Studies</a>
-      <a href="#">About</a>
-      <a href="#">Contact</a>
-      <button class="btn-outline">Schedule Consultation</button>
+      <a href="index.html">Home</a>
+      <a href="case.html">Case Studies</a>
+      <a href="why3d.html">About</a>
+      <a href="customer.html">Contact</a>
+      <button class="btn-outline" onclick="window.location.href='customer.html'">Schedule Consultation</button>
     </div>
   </nav>
 
@@ -735,7 +747,7 @@
   <section class="hero">
     <div class="corner-tl"></div>
     <div class="corner-br"></div>
-    
+
     <div class="hero-content">
       <div class="eyebrow">Enterprise Technology Services</div>
       <h1>
@@ -743,7 +755,7 @@
         <span>Enterprise Excellence</span>
       </h1>
       <p class="hero-text">
-        Delivering transformative technology solutions to the world's most 
+        Delivering transformative technology solutions to the world's most
         demanding organizations. Where operational efficiency meets strategic innovation.
       </p>
 
@@ -783,8 +795,8 @@
           <span>Industry Standards</span>
         </h2>
         <p>
-          Witness the strategic methodologies and technical precision that drive 
-          measurable outcomes for enterprise leaders. This comprehensive case study 
+          Witness the strategic methodologies and technical precision that drive
+          measurable outcomes for enterprise leaders. This comprehensive case study
           demonstrates our commitment to excellence and ROI-focused delivery.
         </p>
 
@@ -896,7 +908,7 @@
         <span>Technology Strategy?</span>
       </h2>
       <p>
-        Schedule a confidential consultation with our executive team to explore 
+        Schedule a confidential consultation with our executive team to explore
         how we can drive measurable value for your organization.
       </p>
       <div class="cta-buttons">
@@ -935,4 +947,5 @@
     }, 3000);
   </script>
 </body>
+
 </html>
