@@ -350,36 +350,60 @@
             if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
                 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
                 recognition = new SpeechRecognition();
-                recognition.continuous = false;
-                recognition.interimResults = false;
+                recognition.continuous = true;
+                recognition.interimResults = true;
                 recognition.lang = 'en-US';
+
+                let silenceTimer;
+                let currentTranscript = "";
 
                 recognition.onstart = () => {
                     isListening = true;
                     micButton.classList.add('listening');
-                    statusText.textContent = "Listening...";
-                    stopAudio(); // Stop any current TTS
+                    statusText.textContent = "Listening... (Pause to send)";
+                    stopAudio();
+                    currentTranscript = "";
                 };
 
                 recognition.onend = () => {
                     isListening = false;
                     micButton.classList.remove('listening');
-                    // auto-submit happen in onresult
+                    clearTimeout(silenceTimer);
+
+                    // Only send if we have text
+                    if (currentTranscript.trim().length > 0) {
+                        statusText.textContent = "Processing...";
+                        micButton.classList.add('processing');
+                        askGemini(currentTranscript);
+                    } else {
+                        statusText.textContent = "Ready";
+                    }
                 };
 
                 recognition.onresult = (event) => {
-                    const transcript = event.results[0][0].transcript;
-                    statusText.textContent = "Processing...";
-                    transcriptBox.innerHTML = `<strong>You:</strong> ${transcript}`;
-                    transcriptBox.classList.add('active');
-                    micButton.classList.add('processing');
+                    clearTimeout(silenceTimer);
 
-                    // Send to Gemini
-                    askGemini(transcript);
+                    // Reconstruct full transcript from all results
+                    currentTranscript = Array.from(event.results)
+                        .map(result => result[0].transcript)
+                        .join('');
+
+                    statusText.textContent = "Listening... (3s silence to send)";
+                    transcriptBox.innerHTML = `<strong>You:</strong> ${currentTranscript}`;
+                    transcriptBox.classList.add('active');
+
+                    // Set 3-second silence timer
+                    silenceTimer = setTimeout(() => {
+                        recognition.stop();
+                    }, 3000);
                 };
 
                 recognition.onerror = (event) => {
-                    statusText.textContent = "Error: " + event.error;
+                    clearTimeout(silenceTimer);
+                    // Ignore 'no-speech' errors which happen often in continuous mode
+                    if (event.error !== 'no-speech') {
+                        statusText.textContent = "Error: " + event.error;
+                    }
                     micButton.classList.remove('listening');
                     micButton.classList.remove('processing');
                 };
