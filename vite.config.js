@@ -20,6 +20,7 @@ module.exports = defineConfig({
                 oncall: resolve(__dirname, 'oncall.html'),
                 podcast: resolve(__dirname, 'podcast.html'),
                 roi: resolve(__dirname, 'roi.html'),
+                sla: resolve(__dirname, 'sla.html'),
                 tech_brain: resolve(__dirname, 'tech-brain.html'),
                 why3d: resolve(__dirname, 'why3d.html')
             }
