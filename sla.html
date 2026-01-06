@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3D TSI - Multi-System SLA Proposal Generator</title>
-  
+
   <!-- ============================================ -->
   <!-- GOOGLE MAPS API KEY - CHANGE THIS LINE -->
   <!-- ============================================ -->
@@ -27,25 +28,25 @@
         console.warn('⚠️ Google Maps API key not configured - distance calculation will use fallback method');
       }
     }
-    
+
     let googleMapsReady = false;
     function initGoogleMaps() {
       googleMapsReady = true;
       console.log('✓ Google Maps API loaded successfully');
     }
-    
+
     // Load on page ready
     document.addEventListener('DOMContentLoaded', loadGoogleMapsAPI);
   </script>
-  
+
   <!-- EmailJS SDK -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <script type="text/javascript">
-    (function(){
+    (function () {
       emailjs.init("_3rVm0SO_AvAcA2-D"); // Replace with your EmailJS public key
     })();
   </script>
-  
+
   <!-- Signature Pad Library - with fallback -->
   <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
   <script>
@@ -65,7 +66,12 @@
 
   <style>
     /* === CORE STYLES - BLACK & GOLD THEME === */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
@@ -73,7 +79,12 @@
       padding: 20px;
       color: #f5f5f5;
     }
-    .app-container { max-width: 1400px; margin: 0 auto; }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
     .input-panel {
       background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
       border-radius: 16px;
@@ -82,17 +93,33 @@
       padding: 40px;
       margin-bottom: 30px;
     }
-    .app-header { text-align: center; margin-bottom: 30px; }
-    .header-logo { max-width: 400px; height: auto; margin: 0 auto 20px; display: block; }
-    .app-title { 
-      color: #d4af37; 
-      font-size: 28px; 
-      font-weight: bold; 
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+
+    .app-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header-logo {
+      max-width: 400px;
+      height: auto;
+      margin: 0 auto 20px;
+      display: block;
+    }
+
+    .app-title {
+      color: #d4af37;
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
       text-transform: uppercase;
       letter-spacing: 2px;
     }
-    .app-subtitle { color: #c5a572; font-size: 16px; margin-top: 10px; }
+
+    .app-subtitle {
+      color: #c5a572;
+      font-size: 16px;
+      margin-top: 10px;
+    }
 
     /* === SECTION TITLES === */
     .section-title {
@@ -107,20 +134,28 @@
     }
 
     /* === FORM STYLES === */
-    .form-grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
-      gap: 18px; 
-      margin-bottom: 20px; 
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
     }
-    .form-group { display: flex; flex-direction: column; }
-    .form-group label { 
-      font-weight: 600; 
-      color: #d4af37; 
-      margin-bottom: 6px; 
-      font-size: 14px; 
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
     }
-    .form-group input, .form-group textarea, .form-group select {
+
+    .form-group label {
+      font-weight: 600;
+      color: #d4af37;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
       padding: 12px;
       border: 2px solid #d4af37;
       border-radius: 8px;
@@ -129,20 +164,31 @@
       color: #f5f5f5;
       transition: all 0.3s;
     }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
       outline: none;
       border-color: #ffd700;
       background: #3d3d3d;
       box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
     }
-    .full-width { grid-column: 1 / -1; }
-    .helper-text { 
-      font-size: 12px; 
-      color: #c5a572; 
-      font-style: italic; 
-      margin-top: 4px; 
+
+    .full-width {
+      grid-column: 1 / -1;
     }
-    .required { color: #ff6b6b; margin-left: 3px; }
+
+    .helper-text {
+      font-size: 12px;
+      color: #c5a572;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .required {
+      color: #ff6b6b;
+      margin-left: 3px;
+    }
 
     /* === SYSTEM CHECKBOX SELECTION === */
     .system-checkboxes {
@@ -151,6 +197,7 @@
       gap: 15px;
       margin: 20px 0;
     }
+
     .system-checkbox-item {
       background: #2d2d2d;
       border: 2px solid #d4af37;
@@ -162,24 +209,28 @@
       align-items: center;
       gap: 10px;
     }
+
     .system-checkbox-item:hover {
       border-color: #ffd700;
       background: #3d3d3d;
       transform: translateY(-2px);
       box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
     }
+
     .system-checkbox-item.selected {
       border-color: #ffd700;
       background: #3d3d3d;
       border-width: 3px;
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
     }
+
     .system-checkbox-item input[type="checkbox"] {
       width: 20px;
       height: 20px;
       cursor: pointer;
       accent-color: #d4af37;
     }
+
     .system-checkbox-item label {
       cursor: pointer;
       font-weight: 600;
@@ -211,16 +262,19 @@
       font-size: 13px;
       margin: 5px 0;
     }
+
     .distance-badge.standard {
       background: #c8e6c9;
       color: #2e7d32;
       border: 2px solid #4caf50;
     }
+
     .distance-badge.midrange {
       background: #fff9c4;
       color: #f57f17;
       border: 2px solid #fbc02d;
     }
+
     .distance-badge.extended {
       background: #ffccbc;
       color: #d84315;
@@ -229,27 +283,30 @@
 
     /* === TOGGLE STYLES === */
     .toggle-group {
-      display: flex; 
-      gap: 15px; 
-      align-items: center; 
+      display: flex;
+      gap: 15px;
+      align-items: center;
       margin-top: 8px;
     }
+
     .toggle-option {
-      display: flex; 
-      align-items: center; 
-      gap: 8px; 
+      display: flex;
+      align-items: center;
+      gap: 8px;
       cursor: pointer;
     }
+
     .toggle-option input[type="radio"] {
-      width: 18px; 
-      height: 18px; 
-      cursor: pointer; 
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
       accent-color: #d4af37;
     }
+
     .toggle-option label {
-      margin: 0; 
-      font-weight: 500; 
-      cursor: pointer; 
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
       color: #c5a572;
     }
 
@@ -263,7 +320,11 @@
       margin-top: 20px;
       border: 2px solid #d4af37;
     }
-    .question-set.active { display: block; }
+
+    .question-set.active {
+      display: block;
+    }
+
     .question-set h3 {
       color: #d4af37;
       margin-bottom: 20px;
@@ -273,18 +334,27 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* === TIER TABS === */
-    .tier-tabs { 
-      display: flex; 
-      gap: 10px; 
-      margin: 20px 0; 
-      flex-wrap: wrap; 
+    .tier-tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
     }
+
     .tier-tab {
       flex: 1;
       min-width: 120px;
@@ -299,17 +369,20 @@
       transition: all 0.3s;
       font-size: 16px;
     }
+
     .tier-tab:hover {
       border-color: #ffd700;
       transform: translateY(-2px);
       box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
     }
+
     .tier-tab.active {
       background: linear-gradient(135deg, #d4af37, #c5a028);
       color: #000;
       border-color: #ffd700;
       box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
     }
+
     .tier-content {
       display: none;
       padding: 20px;
@@ -317,7 +390,10 @@
       border-radius: 10px;
       border: 2px solid #d4af37;
     }
-    .tier-content.active { display: block; }
+
+    .tier-content.active {
+      display: block;
+    }
 
     /* === TIER SELECTION CHECKBOX === */
     .tier-selection-box {
@@ -331,6 +407,7 @@
       border-radius: 8px;
       margin-bottom: 15px;
     }
+
     .tier-selection-box label {
       color: #d4af37;
       font-weight: bold;
@@ -339,20 +416,24 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
     .tier-selection-box input[type="checkbox"] {
       width: 24px;
       height: 24px;
       cursor: pointer;
       accent-color: #d4af37;
     }
+
     .tier-selection-box.selected {
       background: linear-gradient(135deg, #d4af37, #c5a028);
       border-color: #ffd700;
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
     }
+
     .tier-selection-box.selected label {
       color: #000;
     }
+
     .tier-selection-box input[type="checkbox"]:checked {
       transform: scale(1.1);
     }
@@ -363,6 +444,7 @@
       padding-top: 30px;
       border-top: 3px solid #d4af37;
     }
+
     .tier-agreement {
       background: linear-gradient(135deg, #fffaf0, #fff9e6);
       border: 3px solid #d4af37;
@@ -370,18 +452,21 @@
       padding: 25px;
       margin-bottom: 30px;
     }
+
     .tier-agreement h3 {
       color: #000;
       margin-bottom: 20px;
       text-align: center;
       font-size: 20px;
     }
+
     .tier-checkboxes-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 15px;
       margin-bottom: 20px;
     }
+
     .tier-checkbox-item {
       background: white;
       border: 3px solid #d4af37;
@@ -393,25 +478,30 @@
       align-items: center;
       gap: 12px;
     }
+
     .tier-checkbox-item:hover {
       border-color: #ffd700;
       box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
     }
+
     .tier-checkbox-item.selected {
       background: linear-gradient(135deg, #d4af37, #c5a028);
       border-color: #ffd700;
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
     }
+
     .tier-checkbox-item.selected label {
       color: #000;
       font-weight: bold;
     }
+
     .tier-checkbox-item input[type="checkbox"] {
       width: 24px;
       height: 24px;
       cursor: pointer;
       accent-color: #d4af37;
     }
+
     .tier-checkbox-item label {
       cursor: pointer;
       font-weight: 600;
@@ -419,24 +509,28 @@
       margin: 0;
       flex: 1;
     }
+
     .signatures-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 30px;
       margin-top: 30px;
     }
+
     .signature-box {
       background: white;
       border: 3px solid #d4af37;
       border-radius: 8px;
       padding: 20px;
     }
+
     .signature-box h4 {
       color: #000;
       margin-bottom: 15px;
       text-align: center;
       font-size: 16px;
     }
+
     .signature-canvas {
       width: 100%;
       height: 200px;
@@ -445,11 +539,13 @@
       cursor: crosshair;
       background: #fafafa;
     }
+
     .signature-controls {
       display: flex;
       gap: 10px;
       margin-top: 10px;
     }
+
     .signature-date {
       margin-top: 10px;
       padding: 8px;
@@ -457,7 +553,7 @@
       border-radius: 6px;
       font-size: 14px;
     }
-    
+
     /* Signature Method Tabs */
     .signature-method-tabs {
       display: flex;
@@ -467,6 +563,7 @@
       padding: 5px;
       border-radius: 8px;
     }
+
     .sig-method-tab {
       flex: 1;
       padding: 10px;
@@ -479,25 +576,28 @@
       color: #666;
       transition: all 0.3s;
     }
+
     .sig-method-tab:hover {
       background: rgba(212, 175, 55, 0.1);
       color: #000;
     }
+
     .sig-method-tab.active {
       background: linear-gradient(135deg, #d4af37, #c5a028);
       color: #000;
       box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
     }
-    
+
     /* Signature Methods */
     .signature-method {
       display: none;
       min-height: 200px;
     }
+
     .signature-method.active {
       display: block;
     }
-    
+
     /* Typed Signature */
     .typed-signature-input {
       width: 100%;
@@ -507,6 +607,7 @@
       border-radius: 6px;
       margin-bottom: 15px;
     }
+
     .typed-signature-preview {
       min-height: 120px;
       background: #fafafa;
@@ -521,6 +622,7 @@
       padding: 20px;
       font-style: italic;
     }
+
     .typed-signature-preview:empty::before {
       content: 'Your signature will appear here';
       font-family: Arial, sans-serif;
@@ -528,7 +630,7 @@
       color: #999;
       font-style: normal;
     }
-    
+
     /* Upload Signature */
     .upload-signature-input {
       width: 100%;
@@ -539,6 +641,7 @@
       cursor: pointer;
       margin-bottom: 15px;
     }
+
     .upload-signature-preview {
       min-height: 120px;
       background: #fafafa;
@@ -549,18 +652,20 @@
       justify-content: center;
       overflow: hidden;
     }
+
     .upload-signature-preview img {
       max-width: 100%;
       max-height: 120px;
       object-fit: contain;
     }
+
     .upload-signature-preview:empty::before {
       content: 'Upload your signature image';
       font-size: 14px;
       color: #999;
     }
-    
-    
+
+
     .submit-proposal-btn {
       background: linear-gradient(135deg, #d4af37, #c5a028);
       color: #000;
@@ -577,14 +682,17 @@
       box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
       transition: all 0.3s;
     }
+
     .submit-proposal-btn:hover {
       background: linear-gradient(135deg, #ffd700, #d4af37);
       box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
       transform: translateY(-2px);
     }
+
     .submit-proposal-btn:active {
       transform: translateY(0);
     }
+
     .print-proposal-btn {
       background: linear-gradient(135deg, #1a1a1a, #000);
       color: #d4af37;
@@ -601,6 +709,7 @@
       box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
       transition: all 0.3s;
     }
+
     .print-proposal-btn:hover {
       background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
       border-color: #ffd700;
@@ -608,9 +717,11 @@
       box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
       transform: translateY(-2px);
     }
+
     .print-proposal-btn:active {
       transform: translateY(0);
     }
+
     .btn-clear {
       background: #e74c3c;
       color: white;
@@ -620,17 +731,19 @@
       cursor: pointer;
       font-size: 13px;
     }
+
     .btn-clear:hover {
       background: #c0392b;
     }
 
     /* === BUTTONS === */
-    .action-buttons { 
-      display: flex; 
-      gap: 15px; 
-      margin-top: 30px; 
-      flex-wrap: wrap; 
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
     }
+
     .btn {
       flex: 1;
       min-width: 140px;
@@ -644,28 +757,34 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
+
     .btn-primary {
       background: linear-gradient(135deg, #d4af37, #c5a028);
       color: #000;
       border: 2px solid #ffd700;
     }
+
     .btn-primary:hover {
       background: linear-gradient(135deg, #ffd700, #d4af37);
     }
+
     .btn-success {
       background: linear-gradient(135deg, #27ae60, #219653);
       color: white;
       border: 2px solid #27ae60;
     }
+
     .btn-secondary {
       background: #2d2d2d;
       color: #d4af37;
       border: 2px solid #d4af37;
     }
+
     .btn-danger {
       background: linear-gradient(135deg, #e74c3c, #c0392b);
       color: white;
@@ -684,27 +803,38 @@
       max-height: 400px;
       overflow-y: auto;
     }
+
     .email-status.success {
       background: #27ae60;
       border: 2px solid #219653;
       color: white;
       display: block;
     }
+
     .email-status.error {
       background: #e74c3c;
       border: 2px solid #c0392b;
       color: white;
       display: block;
     }
+
     .email-status.sending {
       background: #d4af37;
       border: 2px solid #ffd700;
       color: #000;
       display: block;
     }
+
     @keyframes slideIn {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* === INFO BOX === */
@@ -717,7 +847,10 @@
       font-size: 14px;
       border: 2px solid #d4af37;
     }
-    .info-box strong { color: #d4af37; }
+
+    .info-box strong {
+      color: #d4af37;
+    }
 
     /* === LOGO PREVIEW === */
     #logoPreview {
@@ -739,18 +872,21 @@
       border: 2px solid #d4af37;
       margin: 20px 0;
     }
+
     .profile-management h4 {
       color: #d4af37;
       margin-bottom: 15px;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
     .profile-buttons {
       display: flex;
       gap: 10px;
       margin-top: 10px;
       flex-wrap: wrap;
     }
+
     .profile-buttons button {
       padding: 10px 20px;
       border-radius: 6px;
@@ -769,17 +905,22 @@
       border-radius: 16px;
       border: 3px solid #d4af37;
     }
-    .proposal-output.show { display: block; }
+
+    .proposal-output.show {
+      display: block;
+    }
+
     .proposal-page {
       background: white;
       width: 8.5in;
       min-height: 11in;
       margin: 0 auto;
       padding: 0.75in;
-      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
       position: relative;
       color: #333;
     }
+
     .proposal-header {
       display: flex;
       justify-content: space-between;
@@ -788,7 +929,11 @@
       border-bottom: 4px solid #d4af37;
       margin-bottom: 25px;
     }
-    .company-logo img { max-height: 80px; }
+
+    .company-logo img {
+      max-height: 80px;
+    }
+
     .proposal-title {
       font-size: 26px;
       font-weight: bold;
@@ -800,6 +945,7 @@
       border-bottom: 3px solid #d4af37;
       padding-bottom: 10px;
     }
+
     .project-info {
       background: #fffaf0;
       padding: 15px;
@@ -807,6 +953,7 @@
       margin-bottom: 25px;
       border-radius: 4px;
     }
+
     .system-info-box {
       background: #fffaf0;
       padding: 20px;
@@ -815,6 +962,7 @@
       border-radius: 8px;
       border: 2px solid #d4af37;
     }
+
     .system-info-box h3 {
       color: #000;
       margin-bottom: 15px;
@@ -822,27 +970,35 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
     .system-detail {
       margin: 8px 0;
       font-size: 14px;
       padding: 5px 0;
       border-bottom: 1px dotted #d4af37;
     }
-    .system-detail:last-child { border-bottom: none; }
+
+    .system-detail:last-child {
+      border-bottom: none;
+    }
+
     .system-detail strong {
       color: #000;
       min-width: 180px;
       display: inline-block;
     }
-    
-    .metrics-table, .pricing-summary {
+
+    .metrics-table,
+    .pricing-summary {
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
       font-size: 13px;
       border: 2px solid #d4af37;
     }
-    .metrics-table th, .pricing-summary th {
+
+    .metrics-table th,
+    .pricing-summary th {
       background: linear-gradient(135deg, #d4af37, #c5a028);
       color: #000;
       padding: 12px;
@@ -851,11 +1007,15 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-    .metrics-table td, .pricing-summary td {
+
+    .metrics-table td,
+    .pricing-summary td {
       padding: 10px 12px;
       border-bottom: 1px solid #d4af37;
     }
-    .metrics-table tr:hover, .pricing-summary tr:hover {
+
+    .metrics-table tr:hover,
+    .pricing-summary tr:hover {
       background: #fffaf0;
     }
 
@@ -863,6 +1023,7 @@
       page-break-inside: avoid;
       margin: 40px 0;
     }
+
     .tier-header {
       padding: 15px;
       color: white;
@@ -872,28 +1033,54 @@
       text-transform: uppercase;
       letter-spacing: 2px;
     }
-    .tier-header.bronze { background: linear-gradient(135deg, #cd7f32, #b87333); }
-    .tier-header.silver { background: linear-gradient(135deg, #c0c0c0, #a8a8a8); }
-    .tier-header.gold { background: linear-gradient(135deg, #d4af37, #c5a028); }
-    .tier-header.platinum { background: linear-gradient(135deg, #e5e4e2, #b9b8b6); color: #333; }
-    
+
+    .tier-header.bronze {
+      background: linear-gradient(135deg, #cd7f32, #b87333);
+    }
+
+    .tier-header.silver {
+      background: linear-gradient(135deg, #c0c0c0, #a8a8a8);
+    }
+
+    .tier-header.gold {
+      background: linear-gradient(135deg, #d4af37, #c5a028);
+    }
+
+    .tier-header.platinum {
+      background: linear-gradient(135deg, #e5e4e2, #b9b8b6);
+      color: #333;
+    }
+
     .tier-details {
       border: 2px solid;
       border-top: none;
       padding: 20px;
       border-radius: 0 0 8px 8px;
     }
-    .tier-details.bronze { border-color: #cd7f32; }
-    .tier-details.silver { border-color: #c0c0c0; }
-    .tier-details.gold { border-color: #d4af37; }
-    .tier-details.platinum { border-color: #e5e4e2; }
-    
+
+    .tier-details.bronze {
+      border-color: #cd7f32;
+    }
+
+    .tier-details.silver {
+      border-color: #c0c0c0;
+    }
+
+    .tier-details.gold {
+      border-color: #d4af37;
+    }
+
+    .tier-details.platinum {
+      border-color: #e5e4e2;
+    }
+
     .feature-item {
       padding: 5px 0 5px 22px;
       position: relative;
       font-size: 13px;
       line-height: 1.6;
     }
+
     .feature-item::before {
       content: "✓";
       position: absolute;
@@ -909,12 +1096,14 @@
       margin: 20px 0;
       border: 2px solid #d4af37;
     }
+
     .pricing-breakdown h4 {
       color: #000;
       margin-bottom: 15px;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
     .system-price-row {
       display: flex;
       justify-content: space-between;
@@ -922,7 +1111,11 @@
       border-bottom: 1px solid #d4af37;
       font-size: 14px;
     }
-    .system-price-row:last-child { border-bottom: none; }
+
+    .system-price-row:last-child {
+      border-bottom: none;
+    }
+
     .total-price-row {
       display: flex;
       justify-content: space-between;
@@ -942,11 +1135,13 @@
       border-radius: 8px;
       border: 2px solid #ffc107;
     }
+
     .exclusions-section h3 {
       color: #856404;
       margin-bottom: 15px;
       font-size: 18px;
     }
+
     .exclusion-item {
       padding: 5px 0 5px 22px;
       position: relative;
@@ -954,6 +1149,7 @@
       line-height: 1.6;
       color: #333;
     }
+
     .exclusion-item::before {
       content: "✗";
       position: absolute;
@@ -964,60 +1160,124 @@
 
     /* === RESPONSIVE === */
     @media (max-width: 768px) {
-      .form-grid { grid-template-columns: 1fr; }
-      .system-checkboxes { grid-template-columns: 1fr; }
-      .action-buttons { flex-direction: column; }
-      .btn { min-width: 100%; }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .system-checkboxes {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        min-width: 100%;
+      }
     }
 
     /* === PRINT STYLES === */
     @media print {
-      body { background: white; padding: 0; }
-      .input-panel, .action-buttons, .info-box, .email-status, .profile-management, .tier-tabs, .tier-selection-box { display: none !important; }
-      .proposal-output { display: block !important; box-shadow: none; border: none; padding: 0; }
-      .proposal-page { box-shadow: none; width: 100%; padding: 0.5in; }
-      .tier-section { page-break-after: always; }
-      .tier-section:last-child { page-break-after: auto; }
-      
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .input-panel,
+      .action-buttons,
+      .info-box,
+      .email-status,
+      .profile-management,
+      .tier-tabs,
+      .tier-selection-box {
+        display: none !important;
+      }
+
+      .proposal-output {
+        display: block !important;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+
+      .proposal-page {
+        box-shadow: none;
+        width: 100%;
+        padding: 0.5in;
+      }
+
+      .tier-section {
+        page-break-after: always;
+      }
+
+      .tier-section:last-child {
+        page-break-after: auto;
+      }
+
       /* Hide interactive signature elements */
-      .signature-controls, .btn-clear, .submit-proposal-btn, .print-proposal-btn, #submitStatus, .signature-method-tabs, .typed-signature-input, .upload-signature-input { display: none !important; }
-      .tier-agreement input[type="checkbox"] { display: none !important; }
-      
+      .signature-controls,
+      .btn-clear,
+      .submit-proposal-btn,
+      .print-proposal-btn,
+      #submitStatus,
+      .signature-method-tabs,
+      .typed-signature-input,
+      .upload-signature-input {
+        display: none !important;
+      }
+
+      .tier-agreement input[type="checkbox"] {
+        display: none !important;
+      }
+
       /* Show signature previews */
-      .typed-signature-preview, .upload-signature-preview { 
-        display: flex !important; 
+      .typed-signature-preview,
+      .upload-signature-preview {
+        display: flex !important;
         border: 2px solid #000 !important;
       }
-      
+
       /* Signature section */
-      .signature-section { page-break-before: always; }
-      .signature-canvas { border: 2px solid #000 !important; }
-      
+      .signature-section {
+        page-break-before: always;
+      }
+
+      .signature-canvas {
+        border: 2px solid #000 !important;
+      }
+
       /* Force tier header colors to print */
       .tier-header {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
         color-adjust: exact !important;
       }
+
       .tier-header.bronze {
         background: linear-gradient(135deg, #cd7f32, #b87333) !important;
         background-color: #cd7f32 !important;
       }
+
       .tier-header.silver {
         background: linear-gradient(135deg, #c0c0c0, #a8a8a8) !important;
         background-color: #c0c0c0 !important;
       }
+
       .tier-header.gold {
         background: linear-gradient(135deg, #d4af37, #c5a028) !important;
         background-color: #d4af37 !important;
       }
+
       .tier-header.platinum {
         background: linear-gradient(135deg, #e5e4e2, #b9b8b6) !important;
         background-color: #e5e4e2 !important;
       }
-      
+
       /* Force colors to print */
-      .tier-agreement, .signature-box, .tier-checkbox-item.selected {
+      .tier-agreement,
+      .signature-box,
+      .tier-checkbox-item.selected {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
         color-adjust: exact !important;
@@ -1025,13 +1285,14 @@
     }
   </style>
 </head>
+
 <body>
   <div class="app-container">
     <!-- INPUT PANEL -->
     <div class="input-panel">
       <!-- HEADER -->
       <div class="app-header">
-        <img src="https://www.3dtsispecials.com/images/logo.png" alt="Company Logo" class="header-logo" id="logoPreview" style="display: block;">
+        <img src="logo222444.png" alt="Company Logo" class="header-logo" id="logoPreview" style="display: block;">
         <h1 class="app-title">Multi-System SLA Proposal Generator</h1>
         <p class="app-subtitle">Professional Service Level Agreement Builder</p>
       </div>
@@ -1064,7 +1325,8 @@
       <div class="form-grid">
         <div class="form-group full-width">
           <label>Company Logo URL</label>
-          <input type="url" id="companyLogo" value="https://www.3dtsispecials.com/images/logo.png" placeholder="https://example.com/logo.png" oninput="previewLogo()">
+          <input type="url" id="companyLogo" value="logo222444.png" placeholder="https://example.com/logo.png"
+            oninput="previewLogo()">
           <div class="helper-text">Paste a URL to your company logo</div>
         </div>
         <div class="form-group">
@@ -1117,20 +1379,26 @@
         <div class="form-group full-width">
           <label>Property Address <span class="required">*</span></label>
           <div style="display: flex; gap: 10px; align-items: center;">
-            <input type="text" id="projectAddress" placeholder="1234 Main Street, Sacramento, CA 95814" required style="flex: 1;">
-            <button type="button" id="calcDistanceBtn" onclick="calculateDistancePricing()" style="background: #d4af37; color: #000; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; white-space: nowrap;">📍 Calculate Distance</button>
+            <input type="text" id="projectAddress" placeholder="1234 Main Street, Sacramento, CA 95814" required
+              style="flex: 1;">
+            <button type="button" id="calcDistanceBtn" onclick="calculateDistancePricing()"
+              style="background: #d4af37; color: #000; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; white-space: nowrap;">📍
+              Calculate Distance</button>
           </div>
           <div class="helper-text">Enter the complete street address including city, state, and ZIP code</div>
         </div>
         <div class="form-group">
           <label>Distance from Office (miles) <span class="required">*</span></label>
-          <input type="text" id="calculatedDistance" placeholder="Click 'Calculate Distance' above" readonly style="background: #1a1a1a; color: #ffd700; font-weight: bold; font-size: 1.2em; cursor: not-allowed;">
+          <input type="text" id="calculatedDistance" placeholder="Click 'Calculate Distance' above" readonly
+            style="background: #1a1a1a; color: #ffd700; font-weight: bold; font-size: 1.2em; cursor: not-allowed;">
           <input type="hidden" id="calculatedDistanceValue" value="">
-          <div id="distanceInfo" class="helper-text" style="margin-top: 5px;">Distance calculated from: 11365 Sunrise Gold Circle, Rancho Cordova, CA 95742</div>
+          <div id="distanceInfo" class="helper-text" style="margin-top: 5px;">Distance calculated from: 11365 Sunrise
+            Gold Circle, Rancho Cordova, CA 95742</div>
         </div>
         <div class="form-group" style="display: none;">
           <label>Manual Distance Override (Admin Only)</label>
-          <input type="number" id="manualDistanceOverride" placeholder="Enter miles" min="0" step="0.1" oninput="applyManualDistance()">
+          <input type="number" id="manualDistanceOverride" placeholder="Enter miles" min="0" step="0.1"
+            oninput="applyManualDistance()">
           <div class="helper-text">For admin use only - overrides calculated distance</div>
         </div>
         <div class="form-group">
@@ -1145,11 +1413,12 @@
 
 
       <!-- SECTION 4: SYSTEM SELECTION -->
-      <div class="section-title">3️⃣ System Selection <span class="system-count-badge" id="systemCountBadge">0 Selected</span></div>
+      <div class="section-title">3️⃣ System Selection <span class="system-count-badge" id="systemCountBadge">0
+          Selected</span></div>
       <div class="info-box">
         <strong>💡 Note:</strong> Select up to 4 systems to include in this SLA proposal.
       </div>
-      
+
       <div class="system-checkboxes">
         <div class="system-checkbox-item" onclick="toggleSystemCheckbox('video')">
           <input type="checkbox" id="systemVideo" value="video" onchange="updateSystemSelection()">
@@ -1237,7 +1506,8 @@
           </div>
           <div class="form-group full-width">
             <label>Known Issues or Special Requirements</label>
-            <textarea id="videoIssues" rows="3" placeholder="Describe any known issues, specific requirements, or concerns..."></textarea>
+            <textarea id="videoIssues" rows="3"
+              placeholder="Describe any known issues, specific requirements, or concerns..."></textarea>
           </div>
         </div>
       </div>
@@ -1296,7 +1566,8 @@
           </div>
           <div class="form-group full-width">
             <label>Known Issues or Special Requirements</label>
-            <textarea id="accessIssues" rows="3" placeholder="Describe any known issues, specific requirements, or concerns..."></textarea>
+            <textarea id="accessIssues" rows="3"
+              placeholder="Describe any known issues, specific requirements, or concerns..."></textarea>
           </div>
         </div>
       </div>
@@ -1349,7 +1620,8 @@
           </div>
           <div class="form-group full-width">
             <label>Trouble/Alarm Conditions</label>
-            <textarea id="fireTroubleConditions" rows="3" placeholder="Describe any trouble conditions, recent alarms, or concerns..."></textarea>
+            <textarea id="fireTroubleConditions" rows="3"
+              placeholder="Describe any trouble conditions, recent alarms, or concerns..."></textarea>
           </div>
         </div>
       </div>
@@ -1403,7 +1675,8 @@
           </div>
           <div class="form-group full-width">
             <label>Known Faults or Issues</label>
-            <textarea id="intrusionFaults" rows="3" placeholder="Describe any known faults, issues, or concerns..."></textarea>
+            <textarea id="intrusionFaults" rows="3"
+              placeholder="Describe any known faults, issues, or concerns..."></textarea>
           </div>
         </div>
       </div>
@@ -1514,18 +1787,22 @@
           </div>
           <div class="form-group full-width">
             <label>Known Issues or Requirements</label>
-            <textarea id="vmsIssues" rows="3" placeholder="Describe any known issues, licensing concerns, or special requirements..."></textarea>
+            <textarea id="vmsIssues" rows="3"
+              placeholder="Describe any known issues, licensing concerns, or special requirements..."></textarea>
           </div>
         </div>
       </div>
 
       <!-- SECTION 5: SERVICE TIER CONFIGURATION -->
       <div class="section-title">4️⃣ Service Tier Configuration</div>
-      
+
       <div class="info-box">
-        <strong>💡 Automatic Distance-Based Pricing:</strong> Rates are automatically calculated based on the distance you entered. The system uses preset annual rates per device in 30-mile increments: 0-30 miles (Standard), 31-60 miles, 61-90 miles, 91-120 miles (Mid-Range), 121-150 miles, 151-180 miles, 181-210 miles, 211-240 miles (Extended).
+        <strong>💡 Automatic Distance-Based Pricing:</strong> Rates are automatically calculated based on the distance
+        you entered. The system uses preset annual rates per device in 30-mile increments: 0-30 miles (Standard), 31-60
+        miles, 61-90 miles, 91-120 miles (Mid-Range), 121-150 miles, 151-180 miles, 181-210 miles, 211-240 miles
+        (Extended).
       </div>
-      
+
       <div class="tier-tabs">
         <div class="tier-tab active" data-tier="bronze" onclick="switchTier('bronze')">🥉 Bronze</div>
         <div class="tier-tab" data-tier="silver" onclick="switchTier('silver')">🥈 Silver</div>
@@ -1538,48 +1815,60 @@
         <!-- TIER SELECTION CHECKBOX -->
         <div class="tier-selection-box" id="bronze-selection-box" onclick="selectTier('bronze')">
           <label for="select-bronze">✓ Select Bronze Tier</label>
-          <input type="checkbox" id="select-bronze" name="tier-selection" value="bronze" onchange="handleTierSelection('bronze')">
+          <input type="checkbox" id="select-bronze" name="tier-selection" value="bronze"
+            onchange="handleTierSelection('bronze')">
         </div>
-        
-        <div style="background: linear-gradient(135deg, #2d2d2d, #3d3d3d); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 2px solid #d4af37;">
-          <strong style="color: #d4af37;">📊 Bronze Pricing (Annual Per Device - Auto-Applied Based on Distance)</strong>
-          <div style="margin-top: 10px; font-size: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+
+        <div
+          style="background: linear-gradient(135deg, #2d2d2d, #3d3d3d); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 2px solid #d4af37;">
+          <strong style="color: #d4af37;">📊 Bronze Pricing (Annual Per Device - Auto-Applied Based on
+            Distance)</strong>
+          <div
+            style="margin-top: 10px; font-size: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">0-30 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$110/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">31-60 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$120/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">61-90 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$130/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">91-120 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$140/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">121-150 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$150/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">151-180 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$160/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">181-210 miles</div>
               <div style="font-weight: bold; color: #ff6b6b; font-size: 18px;">$170/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">211-240 miles</div>
               <div style="font-weight: bold; color: #ff6b6b; font-size: 18px;">$180/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
@@ -1621,48 +1910,60 @@
         <!-- TIER SELECTION CHECKBOX -->
         <div class="tier-selection-box" id="silver-selection-box" onclick="selectTier('silver')">
           <label for="select-silver">✓ Select Silver Tier</label>
-          <input type="checkbox" id="select-silver" name="tier-selection" value="silver" onchange="handleTierSelection('silver')">
+          <input type="checkbox" id="select-silver" name="tier-selection" value="silver"
+            onchange="handleTierSelection('silver')">
         </div>
-        
-        <div style="background: linear-gradient(135deg, #2d2d2d, #3d3d3d); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 2px solid #d4af37;">
-          <strong style="color: #d4af37;">📊 Silver Pricing (Annual Per Device - Auto-Applied Based on Distance)</strong>
-          <div style="margin-top: 10px; font-size: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+
+        <div
+          style="background: linear-gradient(135deg, #2d2d2d, #3d3d3d); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 2px solid #d4af37;">
+          <strong style="color: #d4af37;">📊 Silver Pricing (Annual Per Device - Auto-Applied Based on
+            Distance)</strong>
+          <div
+            style="margin-top: 10px; font-size: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">0-30 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$170/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">31-60 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$181/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">61-90 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$193/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">91-120 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$204/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">121-150 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$216/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">151-180 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$227/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">181-210 miles</div>
               <div style="font-weight: bold; color: #ff6b6b; font-size: 18px;">$239/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">211-240 miles</div>
               <div style="font-weight: bold; color: #ff6b6b; font-size: 18px;">$250/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
@@ -1704,48 +2005,59 @@
         <!-- TIER SELECTION CHECKBOX -->
         <div class="tier-selection-box" id="gold-selection-box" onclick="selectTier('gold')">
           <label for="select-gold">✓ Select Gold Tier</label>
-          <input type="checkbox" id="select-gold" name="tier-selection" value="gold" onchange="handleTierSelection('gold')">
+          <input type="checkbox" id="select-gold" name="tier-selection" value="gold"
+            onchange="handleTierSelection('gold')">
         </div>
-        
-        <div style="background: linear-gradient(135deg, #2d2d2d, #3d3d3d); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 2px solid #d4af37;">
+
+        <div
+          style="background: linear-gradient(135deg, #2d2d2d, #3d3d3d); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 2px solid #d4af37;">
           <strong style="color: #d4af37;">📊 Gold Pricing (Annual Per Device - Auto-Applied Based on Distance)</strong>
-          <div style="margin-top: 10px; font-size: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+          <div
+            style="margin-top: 10px; font-size: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">0-30 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$240/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">31-60 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$259/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">61-90 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$278/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">91-120 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$297/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">121-150 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$317/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">151-180 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$336/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">181-210 miles</div>
               <div style="font-weight: bold; color: #ff6b6b; font-size: 18px;">$355/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">211-240 miles</div>
               <div style="font-weight: bold; color: #ff6b6b; font-size: 18px;">$375/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
@@ -1787,48 +2099,60 @@
         <!-- TIER SELECTION CHECKBOX -->
         <div class="tier-selection-box" id="platinum-selection-box" onclick="selectTier('platinum')">
           <label for="select-platinum">✓ Select Platinum Tier</label>
-          <input type="checkbox" id="select-platinum" name="tier-selection" value="platinum" onchange="handleTierSelection('platinum')">
+          <input type="checkbox" id="select-platinum" name="tier-selection" value="platinum"
+            onchange="handleTierSelection('platinum')">
         </div>
-        
-        <div style="background: linear-gradient(135deg, #2d2d2d, #3d3d3d); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 2px solid #d4af37;">
-          <strong style="color: #d4af37;">📊 Platinum Pricing (Annual Per Device - Auto-Applied Based on Distance)</strong>
-          <div style="margin-top: 10px; font-size: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+
+        <div
+          style="background: linear-gradient(135deg, #2d2d2d, #3d3d3d); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 2px solid #d4af37;">
+          <strong style="color: #d4af37;">📊 Platinum Pricing (Annual Per Device - Auto-Applied Based on
+            Distance)</strong>
+          <div
+            style="margin-top: 10px; font-size: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">0-30 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$320/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">31-60 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$346/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">61-90 miles</div>
               <div style="font-weight: bold; color: #d4af37; font-size: 18px;">$372/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">91-120 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$397/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">121-150 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$423/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">151-180 miles</div>
               <div style="font-weight: bold; color: #ffd700; font-size: 18px;">$449/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">181-210 miles</div>
               <div style="font-weight: bold; color: #ff6b6b; font-size: 18px;">$474/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
             </div>
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
+            <div
+              style="background: #1a1a1a; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d4af37;">
               <div style="color: #c5a572; font-size: 12px;">211-240 miles</div>
               <div style="font-weight: bold; color: #ff6b6b; font-size: 18px;">$500/yr</div>
               <div style="font-size: 11px; color: #c5a572;">per device</div>
@@ -1894,7 +2218,8 @@
         </div>
         <div class="form-group full-width">
           <label>Additional Notes</label>
-          <textarea id="additionalNotes" rows="15" placeholder="Any special considerations, custom terms, or additional information...">• Technician observations reflect the system's condition at the time of inspection. Intermittent, concealed, or environmental issues may not be immediately detectable.
+          <textarea id="additionalNotes" rows="15"
+            placeholder="Any special considerations, custom terms, or additional information...">• Technician observations reflect the system's condition at the time of inspection. Intermittent, concealed, or environmental issues may not be immediately detectable.
 • Certain systems may require firmware updates, software licensing, or hardware replacements in order to qualify for SLA coverage. Any required updates will be quoted separately.
 • System performance depends on customer-provided network stability, power quality, internet connectivity, and environmental conditions. Failures in these areas fall outside SLA coverage.
 • Coverage applies only to the devices, components, and locations documented in this proposal. Any unlisted equipment is considered outside the scope and will be quoted separately.
@@ -1942,7 +2267,7 @@
 
     function handleTierSelection(tier) {
       const checkbox = document.getElementById(`select-${tier}`);
-      
+
       if (checkbox.checked) {
         // Uncheck all other tier checkboxes
         ['bronze', 'silver', 'gold', 'platinum'].forEach(t => {
@@ -1953,33 +2278,33 @@
             if (otherBox) otherBox.classList.remove('selected');
           }
         });
-        
+
         // Mark this tier as selected
         selectedTier = tier;
         const selectionBox = document.getElementById(`${tier}-selection-box`);
         if (selectionBox) selectionBox.classList.add('selected');
-        
+
       } else {
         // Unselect this tier
         selectedTier = null;
         const selectionBox = document.getElementById(`${tier}-selection-box`);
         if (selectionBox) selectionBox.classList.remove('selected');
       }
-      
+
       // Recalculate pricing when tier changes (if distance already calculated)
       recalculatePricingIfReady();
     }
 
     function getSelectedTierName() {
       if (!selectedTier) return 'Not Selected';
-      
+
       const tierNames = {
         'bronze': '🥉 Bronze Tier - Essential Support',
         'silver': '🥈 Silver Tier - Enhanced Protection',
         'gold': '🥇 Gold Tier - Total Assurance',
         'platinum': '💎 Platinum Tier - Premium + Software Coverage'
       };
-      
+
       return tierNames[selectedTier] || 'Not Selected';
     }
 
@@ -1995,7 +2320,7 @@
     function updateSystemSelection() {
       const checkboxes = document.querySelectorAll('.system-checkbox-item input[type="checkbox"]');
       selectedSystems = [];
-      
+
       checkboxes.forEach(cb => {
         const parent = cb.closest('.system-checkbox-item');
         if (cb.checked) {
@@ -2005,11 +2330,11 @@
           parent.classList.remove('selected');
         }
       });
-      
+
       // Enforce max 4 systems
       if (selectedSystems.length > 4) {
         alert('You can only select up to 4 systems. Please deselect a system first.');
-        const lastChecked = Array.from(checkboxes).find(cb => 
+        const lastChecked = Array.from(checkboxes).find(cb =>
           cb.checked && selectedSystems[selectedSystems.length - 1] === cb.value
         );
         if (lastChecked) {
@@ -2018,21 +2343,21 @@
         }
         selectedSystems.pop();
       }
-      
+
       // Update badge
       document.getElementById('systemCountBadge').textContent = `${selectedSystems.length} Selected`;
-      
+
       // Show/hide question sets
       const allQuestionSets = document.querySelectorAll('.question-set');
       allQuestionSets.forEach(set => set.classList.remove('active'));
-      
+
       selectedSystems.forEach(system => {
         const questionSet = document.getElementById(system + 'Questions');
         if (questionSet) {
           questionSet.classList.add('active');
         }
       });
-      
+
       // Recalculate pricing when systems change
       calculateDistancePricing();
     }
@@ -2050,7 +2375,7 @@
         tab.classList.remove('active');
       });
       document.querySelector(`[data-tier="${tier}"]`).classList.add('active');
-      
+
       document.querySelectorAll('.tier-content').forEach(content => {
         content.classList.remove('active');
       });
@@ -2118,7 +2443,7 @@
     // ============================================
     function calculateSystemPricing(tier) {
       const distance = parseFloat(document.getElementById('calculatedDistanceValue')?.value) || 0;
-      
+
       // Preset rates based on tier and distance (ANNUAL per device)
       const presetRates = {
         bronze: { 0: 110, 31: 120, 61: 130, 91: 140, 121: 150, 151: 160, 181: 170, 211: 180 },
@@ -2126,7 +2451,7 @@
         gold: { 0: 240, 31: 259, 61: 278, 91: 297, 121: 317, 151: 336, 181: 355, 211: 375 },
         platinum: { 0: 320, 31: 346, 61: 372, 91: 397, 121: 423, 151: 449, 181: 474, 211: 500 }
       };
-      
+
       // Determine which rate to use based on distance
       let rateKey = 0;
       if (distance >= 211) {
@@ -2146,23 +2471,23 @@
       } else {
         rateKey = 0;
       }
-      
+
       const annualRatePerDevice = presetRates[tier][rateKey];
       const monthlyRatePerDevice = annualRatePerDevice / 12;
-      
+
       const systemPricing = [];
       let totalPorts = 0;
-      
+
       selectedSystems.forEach(system => {
         const ports = parseInt(document.getElementById(`${system}Ports`).value) || 0;
         totalPorts += ports;
-        
+
         const systemNames = {
           'video': 'Video Surveillance',
           'access': 'Access Control',
           'fire': 'Fire Alarm System'
         };
-        
+
         systemPricing.push({
           name: systemNames[system],
           ports: ports,
@@ -2172,19 +2497,19 @@
           annualTotal: ports * annualRatePerDevice
         });
       });
-      
+
       const monthlyTotal = systemPricing.reduce((sum, sys) => sum + sys.monthlyTotal, 0);
       const annualTotal = systemPricing.reduce((sum, sys) => sum + sys.annualTotal, 0);
-      
+
       const distanceRange = distance < 31 ? '0-30 miles' :
         distance < 61 ? '31-60 miles' :
-        distance < 91 ? '61-90 miles' :
-        distance < 121 ? '91-120 miles' :
-        distance < 151 ? '121-150 miles' :
-        distance < 181 ? '151-180 miles' :
-        distance < 211 ? '181-210 miles' :
-        '211-240 miles';
-      
+          distance < 91 ? '61-90 miles' :
+            distance < 121 ? '91-120 miles' :
+              distance < 151 ? '121-150 miles' :
+                distance < 181 ? '151-180 miles' :
+                  distance < 211 ? '181-210 miles' :
+                    '211-240 miles';
+
       return {
         systems: systemPricing,
         totalPorts: totalPorts,
@@ -2208,13 +2533,13 @@
         'networking': 'Network Infrastructure',
         'vms': 'VMS Systems'
       };
-      
+
       let html = `
         <div class="system-info-box">
           <h3>📋 ${systemTypeNames[systemType]} - System Details</h3>
       `;
-      
-      switch(systemType) {
+
+      switch (systemType) {
         case 'video':
           html += `
             <div class="system-detail"><strong>Number of Cameras:</strong> ${document.getElementById('videoPorts').value || 'N/A'}</div>
@@ -2228,7 +2553,7 @@
             <div class="system-detail"><strong>Known Issues:</strong> ${document.getElementById('videoIssues').value || 'None reported'}</div>
           `;
           break;
-          
+
         case 'access':
           html += `
             <div class="system-detail"><strong>Number of Doors/Readers:</strong> ${document.getElementById('accessPorts').value || 'N/A'}</div>
@@ -2241,7 +2566,7 @@
             <div class="system-detail"><strong>Known Issues:</strong> ${document.getElementById('accessIssues').value || 'None reported'}</div>
           `;
           break;
-          
+
         case 'fire':
           html += `
             <div class="system-detail"><strong>Number of Devices:</strong> ${document.getElementById('firePorts').value || 'N/A'}</div>
@@ -2254,7 +2579,7 @@
             <div class="system-detail"><strong>Trouble/Alarm Conditions:</strong> ${document.getElementById('fireTroubleConditions').value || 'None reported'}</div>
           `;
           break;
-          
+
         case 'intrusion':
           html += `
             <div class="system-detail"><strong>Number of Zones:</strong> ${document.getElementById('intrusionPorts').value || 'N/A'}</div>
@@ -2267,7 +2592,7 @@
             <div class="system-detail"><strong>Known Faults:</strong> ${document.getElementById('intrusionFaults').value || 'None reported'}</div>
           `;
           break;
-          
+
         case 'networking':
           html += `
             <div class="system-detail"><strong>Total Network Ports:</strong> ${document.getElementById('networkingPorts').value || 'N/A'}</div>
@@ -2280,7 +2605,7 @@
             <div class="system-detail"><strong>Known Issues:</strong> ${document.getElementById('networkIssues').value || 'None reported'}</div>
           `;
           break;
-          
+
         case 'vms':
           html += `
             <div class="system-detail"><strong>Number of Cameras/Licenses:</strong> ${document.getElementById('vmsPorts').value || 'N/A'}</div>
@@ -2294,7 +2619,7 @@
           `;
           break;
       }
-      
+
       html += '</div>';
       return html;
     }
@@ -2311,7 +2636,7 @@
         'networking': 'Network Infrastructure',
         'vms': 'VMS Systems'
       };
-      
+
       const standardExclusions = [
         'Physical damage caused by accidents, vandalism, or natural disasters',
         'Issues arising from unauthorized modifications or third-party work',
@@ -2326,16 +2651,16 @@
         'After-hours emergency service calls (additional charges may apply)',
         'Upgrades or additions to expand system capacity beyond original scope'
       ];
-      
+
       let html = '<div class="exclusions-section">';
       html += '<h3>⚠️ Service Exclusions</h3>';
-      html += '<p style="margin-bottom: 15px;"><strong>The following exclusions apply to all selected systems: </strong>' + 
-              selectedSystems.map(s => systemNames[s]).join(', ') + '</p>';
-      
+      html += '<p style="margin-bottom: 15px;"><strong>The following exclusions apply to all selected systems: </strong>' +
+        selectedSystems.map(s => systemNames[s]).join(', ') + '</p>';
+
       standardExclusions.forEach(exclusion => {
         html += `<div class="exclusion-item">${exclusion}</div>`;
       });
-      
+
       html += '</div>';
       return html;
     }
@@ -2345,7 +2670,7 @@
     // ============================================
     function generateProposal() {
       if (!validate()) return;
-      
+
       const data = {
         companyName: document.getElementById('companyName').value,
         companyAddress: document.getElementById('companyAddress').value,
@@ -2365,7 +2690,7 @@
         termsConditions: document.getElementById('termsConditions').value,
         additionalNotes: document.getElementById('additionalNotes').value
       };
-      
+
       const systemTypeNames = {
         'video': 'Video Surveillance',
         'access': 'Access Control',
@@ -2374,7 +2699,7 @@
         'networking': 'Network Infrastructure',
         'vms': 'VMS Systems'
       };
-      
+
       // Build proposal HTML
       let proposalHTML = `
         <div class="proposal-header">
@@ -2413,12 +2738,12 @@
           </div>
         </div>
       `;
-      
+
       // Add system details for each selected system
       selectedSystems.forEach(system => {
         proposalHTML += generateSystemDetailsHTML(system);
       });
-      
+
       // Add system overview table
       proposalHTML += `
         <div style="background: #fffaf0; padding: 15px; border-left: 5px solid #d4af37; margin: 25px 0; border-radius: 8px; border: 2px solid #d4af37;">
@@ -2437,7 +2762,7 @@
             <th>Devices/Ports</th>
           </tr>
       `;
-      
+
       selectedSystems.forEach(system => {
         const ports = document.getElementById(`${system}Ports`).value || 0;
         proposalHTML += `
@@ -2447,11 +2772,11 @@
           </tr>
         `;
       });
-      
+
       const totalPortsCalc = selectedSystems.reduce((sum, sys) => {
         return sum + (parseInt(document.getElementById(`${sys}Ports`).value) || 0);
       }, 0);
-      
+
       proposalHTML += `
           <tr style="font-weight: bold; background: #fffaf0;">
             <td>TOTAL</td>
@@ -2459,7 +2784,7 @@
           </tr>
         </table>
       `;
-      
+
       // Generate tier sections with per-system pricing
       const tiers = ['bronze', 'silver', 'gold', 'platinum'];
       tiers.forEach(tier => {
@@ -2467,18 +2792,18 @@
         const resolution = document.getElementById(`${tier}Resolution`).value;
         const subtitle = document.getElementById(`${tier}Subtitle`).value;
         const features = document.getElementById(`${tier}Features`).value.split('\n').filter(f => f.trim());
-        
+
         const pricing = calculateSystemPricing(tier);
-        
+
         const tierNames = {
           'bronze': '🥉 Bronze Tier',
           'silver': '🥈 Silver Tier',
           'gold': '🥇 Gold Tier',
           'platinum': '💎 Platinum Tier'
         };
-        
+
         const isSelected = selectedTier === tier;
-        
+
         proposalHTML += `
           <div class="tier-section" ${isSelected ? 'style="border: 4px solid #ffd700; box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); background: linear-gradient(135deg, #fffaf0, #fff9e6);"' : ''}>
             <div class="tier-header ${tier}">
@@ -2527,10 +2852,10 @@
           </div>
         `;
       });
-      
+
       // Add exclusions
       proposalHTML += generateExclusionsHTML();
-      
+
       // Add terms and conditions
       const termsLines = data.termsConditions.split('\n').filter(line => line.trim());
       proposalHTML += `
@@ -2541,7 +2866,7 @@
           </div>
         </div>
       `;
-      
+
       // Add additional notes
       if (data.additionalNotes) {
         const notesLines = data.additionalNotes.split('\n').filter(line => line.trim());
@@ -2554,7 +2879,7 @@
           </div>
         `;
       }
-      
+
       // Add signature section with tier selection and digital signatures
       proposalHTML += `
         <div class="signature-section" id="signatureSection">
@@ -2731,14 +3056,14 @@
           <div id="submitStatus" style="text-align: center; margin-top: 20px; font-weight: bold;"></div>
         </div>
       `;
-      
+
       // Display the proposal
       document.getElementById('proposalContent').innerHTML = proposalHTML;
       document.getElementById('proposalOutput').classList.add('show');
-      
+
       // Scroll to proposal
       document.getElementById('proposalOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      
+
       // Initialize signature pads after a short delay to ensure canvas elements are rendered
       setTimeout(() => {
         initializeSignaturePads();
@@ -2756,7 +3081,7 @@
       // Check if SignaturePad library is loaded
       if (typeof SignaturePad === 'undefined') {
         console.error('SignaturePad library not loaded! Attempting to reload...');
-        
+
         // Try to reload the library
         const script = document.createElement('script');
         script.src = 'https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js';
@@ -2770,7 +3095,7 @@
         document.head.appendChild(script);
         return;
       }
-      
+
       // Initialize customer signature pad
       const customerCanvas = document.getElementById('customerSignature');
       if (customerCanvas) {
@@ -2781,17 +3106,17 @@
             minWidth: 1,
             maxWidth: 3
           });
-          
+
           // Auto-resize canvas
           resizeCanvas(customerCanvas);
-          
+
           // Update date when first stroke is made
           customerSignaturePad.addEventListener('beginStroke', () => {
             if (document.getElementById('customerSignDate').value === '') {
               document.getElementById('customerSignDate').value = new Date().toLocaleDateString();
             }
           });
-          
+
           console.log('Customer signature pad initialized successfully');
         } catch (error) {
           console.error('Error initializing customer signature pad:', error);
@@ -2809,17 +3134,17 @@
             minWidth: 1,
             maxWidth: 3
           });
-          
+
           // Auto-resize canvas
           resizeCanvas(companyCanvas);
-          
+
           // Update date when first stroke is made
           companySignaturePad.addEventListener('beginStroke', () => {
             if (document.getElementById('companySignDate').value === '') {
               document.getElementById('companySignDate').value = new Date().toLocaleDateString();
             }
           });
-          
+
           console.log('Company signature pad initialized successfully');
         } catch (error) {
           console.error('Error initializing company signature pad:', error);
@@ -2859,19 +3184,19 @@
 
     function switchCustomerMethod(method) {
       customerSignatureMethod = method;
-      
+
       // Update tabs
       document.querySelectorAll('.signature-box:first-child .sig-method-tab').forEach(tab => {
         tab.classList.remove('active');
       });
       document.getElementById(`customer-${method}-tab`).classList.add('active');
-      
+
       // Update methods
       document.querySelectorAll('.signature-box:first-child .signature-method').forEach(methodDiv => {
         methodDiv.classList.remove('active');
       });
       document.getElementById(`customer-${method}-method`).classList.add('active');
-      
+
       // Clear date
       document.getElementById('customerSignDate').value = '';
       customerSignatureData = null;
@@ -2879,19 +3204,19 @@
 
     function switchCompanyMethod(method) {
       companySignatureMethod = method;
-      
+
       // Update tabs
       document.querySelectorAll('.signature-box:last-child .sig-method-tab').forEach(tab => {
         tab.classList.remove('active');
       });
       document.getElementById(`company-${method}-tab`).classList.add('active');
-      
+
       // Update methods
       document.querySelectorAll('.signature-box:last-child .signature-method').forEach(methodDiv => {
         methodDiv.classList.remove('active');
       });
       document.getElementById(`company-${method}-method`).classList.add('active');
-      
+
       // Clear date
       document.getElementById('companySignDate').value = '';
       companySignatureData = null;
@@ -2904,13 +3229,13 @@
       const input = document.getElementById('customerTypedSignature');
       const preview = document.getElementById('customerTypedPreview');
       const dateInput = document.getElementById('customerSignDate');
-      
+
       if (input.value.trim()) {
         preview.textContent = input.value;
         if (!dateInput.value) {
           dateInput.value = new Date().toLocaleDateString();
         }
-        
+
         // Generate signature image from text
         customerSignatureData = generateSignatureImage(input.value);
       } else {
@@ -2924,13 +3249,13 @@
       const input = document.getElementById('companyTypedSignature');
       const preview = document.getElementById('companyTypedPreview');
       const dateInput = document.getElementById('companySignDate');
-      
+
       if (input.value.trim()) {
         preview.textContent = input.value;
         if (!dateInput.value) {
           dateInput.value = new Date().toLocaleDateString();
         }
-        
+
         // Generate signature image from text
         companySignatureData = generateSignatureImage(input.value);
       } else {
@@ -2946,11 +3271,11 @@
     function compressSignatureImage(dataURL, maxWidth = 300, maxHeight = 100, quality = 0.7) {
       return new Promise((resolve) => {
         const img = new Image();
-        img.onload = function() {
+        img.onload = function () {
           const canvas = document.createElement('canvas');
           let width = img.width;
           let height = img.height;
-          
+
           // Calculate new dimensions while maintaining aspect ratio
           if (width > maxWidth) {
             height = (height * maxWidth) / width;
@@ -2960,15 +3285,15 @@
             width = (width * maxHeight) / height;
             height = maxHeight;
           }
-          
+
           canvas.width = width;
           canvas.height = height;
-          
+
           const ctx = canvas.getContext('2d');
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
-          
+
           // Use JPEG for better compression
           resolve(canvas.toDataURL('image/jpeg', quality));
         };
@@ -2981,18 +3306,18 @@
       canvas.width = 300;
       canvas.height = 100;
       const ctx = canvas.getContext('2d');
-      
+
       // Background
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      
+
       // Text
       ctx.fillStyle = '#000';
       ctx.font = 'italic 30px "Brush Script MT", cursive, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(text, canvas.width / 2, canvas.height / 2);
-      
+
       // Return compressed JPEG
       return canvas.toDataURL('image/jpeg', 0.7);
     }
@@ -3004,10 +3329,10 @@
       const file = event.target.files[0];
       const preview = document.getElementById('customerUploadPreview');
       const dateInput = document.getElementById('customerSignDate');
-      
+
       if (file && file.type.startsWith('image/')) {
         const reader = new FileReader();
-        reader.onload = async function(e) {
+        reader.onload = async function (e) {
           preview.innerHTML = `<img src="${e.target.result}" alt="Customer Signature">`;
           // Compress the image
           customerSignatureData = await compressSignatureImage(e.target.result);
@@ -3023,10 +3348,10 @@
       const file = event.target.files[0];
       const preview = document.getElementById('companyUploadPreview');
       const dateInput = document.getElementById('companySignDate');
-      
+
       if (file && file.type.startsWith('image/')) {
         const reader = new FileReader();
-        reader.onload = async function(e) {
+        reader.onload = async function (e) {
           preview.innerHTML = `<img src="${e.target.result}" alt="Company Signature">`;
           // Compress the image
           companySignatureData = await compressSignatureImage(e.target.result);
@@ -3095,7 +3420,7 @@
 
     function handleAgreementTierSelection(tier) {
       const checkbox = document.getElementById(`tier-agree-${tier}`);
-      
+
       if (checkbox.checked) {
         // Uncheck all other tiers
         ['bronze', 'silver', 'gold', 'platinum'].forEach(t => {
@@ -3106,21 +3431,21 @@
             if (otherBox) otherBox.classList.remove('selected');
           }
         });
-        
+
         // Mark this tier as selected
         agreedTier = tier;
-        
+
         // Recalculate pricing with new tier
         calculateDistancePricing();
         const selectionBox = document.getElementById(`agreement-${tier}`);
         if (selectionBox) selectionBox.classList.add('selected');
-        
+
         // Hide warning
         document.getElementById('tierSelectionWarning').style.display = 'none';
-        
+
         // Recalculate pricing when agreement tier changes
         calculateDistancePricing();
-        
+
       } else {
         // Unselect this tier
         agreedTier = null;
@@ -3134,13 +3459,13 @@
     // PAYMENT FREQUENCY HANDLING
     // ============================================
     let selectedPaymentFrequency = null;
-    
+
     function selectPaymentFrequency(frequency) {
       const monthlyOption = document.getElementById('monthly-option');
       const annualOption = document.getElementById('annual-option');
       const monthlyCheckbox = document.getElementById('payment-monthly');
       const annualCheckbox = document.getElementById('payment-annual');
-      
+
       if (frequency === 'monthly') {
         monthlyCheckbox.checked = true;
         annualCheckbox.checked = false;
@@ -3156,15 +3481,15 @@
         monthlyOption.style.border = '3px solid #555';
         monthlyOption.style.boxShadow = 'none';
       }
-      
+
       selectedPaymentFrequency = frequency;
       document.getElementById('payment-frequency-warning').style.display = 'none';
     }
-    
+
     function handlePaymentSelection(frequency) {
       selectPaymentFrequency(frequency);
     }
-    
+
     function validatePaymentFrequency() {
       if (!selectedPaymentFrequency) {
         document.getElementById('payment-frequency-warning').style.display = 'block';
@@ -3181,537 +3506,537 @@
     // ============================================
     // AUTOMATIC TIER PRICING CALCULATION (IMPROVED)
     // ============================================
-    
+
     // Global variable to store calculated pricing
     window.calculatedPricing = {
-        annualBasePrice: '0',
-        monthlyPrice: '0',
-        annualDiscountedPrice: '0',
-        savings: '0'
+      annualBasePrice: '0',
+      monthlyPrice: '0',
+      annualDiscountedPrice: '0',
+      savings: '0'
     };
-    
+
     // Tier pricing per system per year
     const tierPricing = {
-        'bronze': 145,
-        'silver': 210,  
-        'gold': 282,
-        'platinum': 359
+      'bronze': 145,
+      'silver': 210,
+      'gold': 282,
+      'platinum': 359
     };
-    
+
     // Calculate pricing automatically
 
 
     // ============================================
     // AUTOMATIC DISTANCE-BASED PRICING
     // ============================================
-    
+
     // Your office location (change this to your company's address)
     const OFFICE_LOCATION = {
-        address: '11365 Sunrise Gold Circle, Rancho Cordova, CA 95742',
-        lat: 38.5778,
-        lng: -121.2506
+      address: '11365 Sunrise Gold Circle, Rancho Cordova, CA 95742',
+      lat: 38.5778,
+      lng: -121.2506
     };
-    
+
     // Distance-based pricing per port/device per tier per year
     const DISTANCE_PRICING = {
-        'bronze': {
-            '0-30': 110,
-            '31-60': 120,
-            '61-90': 130,
-            '91-120': 140,
-            '121-150': 150,
-            '151-180': 160,
-            '181-210': 170,
-            '211-240': 180
-        },
-        'silver': {
-            '0-30': 170,
-            '31-60': 181,
-            '61-90': 193,
-            '91-120': 204,
-            '121-150': 216,
-            '151-180': 227,
-            '181-210': 239,
-            '211-240': 250
-        },
-        'gold': {
-            '0-30': 235,
-            '31-60': 248,
-            '61-90': 262,
-            '91-120': 275,
-            '121-150': 289,
-            '151-180': 302,
-            '181-210': 316,
-            '211-240': 329
-        },
-        'platinum': {
-            '0-30': 300,
-            '31-60': 315,
-            '61-90': 331,
-            '91-120': 348,
-            '121-150': 365,
-            '151-180': 382,
-            '181-210': 400,
-            '211-240': 418
-        }
+      'bronze': {
+        '0-30': 110,
+        '31-60': 120,
+        '61-90': 130,
+        '91-120': 140,
+        '121-150': 150,
+        '151-180': 160,
+        '181-210': 170,
+        '211-240': 180
+      },
+      'silver': {
+        '0-30': 170,
+        '31-60': 181,
+        '61-90': 193,
+        '91-120': 204,
+        '121-150': 216,
+        '151-180': 227,
+        '181-210': 239,
+        '211-240': 250
+      },
+      'gold': {
+        '0-30': 235,
+        '31-60': 248,
+        '61-90': 262,
+        '91-120': 275,
+        '121-150': 289,
+        '151-180': 302,
+        '181-210': 316,
+        '211-240': 329
+      },
+      'platinum': {
+        '0-30': 300,
+        '31-60': 315,
+        '61-90': 331,
+        '91-120': 348,
+        '121-150': 365,
+        '151-180': 382,
+        '181-210': 400,
+        '211-240': 418
+      }
     };
-    
+
     // Global variable to store last calculated distance
     let lastCalculatedAddress = null;
     let lastCalculatedDistance = null;
-    
+
     // Calculate distance between two coordinates (Haversine formula) - FALLBACK
     function calculateDistance(lat1, lon1, lat2, lon2) {
-        const R = 3959; // Earth's radius in miles
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
-        const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                  Math.sin(dLon/2) * Math.sin(dLon/2);
-        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-        return R * c;
+      const R = 3959; // Earth's radius in miles
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
     }
-    
+
     // Get distance bracket based on miles
     function getDistanceBracket(miles) {
-        if (miles <= 30) return '0-30';
-        if (miles <= 60) return '31-60';
-        if (miles <= 90) return '61-90';
-        if (miles <= 120) return '91-120';
-        if (miles <= 150) return '121-150';
-        if (miles <= 180) return '151-180';
-        if (miles <= 210) return '181-210';
-        return '211-240';
+      if (miles <= 30) return '0-30';
+      if (miles <= 60) return '31-60';
+      if (miles <= 90) return '61-90';
+      if (miles <= 120) return '91-120';
+      if (miles <= 150) return '121-150';
+      if (miles <= 180) return '151-180';
+      if (miles <= 210) return '181-210';
+      return '211-240';
     }
-    
+
     // Get distance bracket label for display
     function getDistanceBracketLabel(miles) {
-        if (miles <= 30) return '0-30';
-        if (miles <= 60) return '31-60';
-        if (miles <= 90) return '61-90';
-        if (miles <= 120) return '91-120';
-        if (miles <= 150) return '121-150';
-        if (miles <= 180) return '151-180';
-        if (miles <= 210) return '181-210';
-        return '211-240';
+      if (miles <= 30) return '0-30';
+      if (miles <= 60) return '31-60';
+      if (miles <= 90) return '61-90';
+      if (miles <= 120) return '91-120';
+      if (miles <= 150) return '121-150';
+      if (miles <= 180) return '151-180';
+      if (miles <= 210) return '181-210';
+      return '211-240';
     }
-    
+
     // Get total ports from all selected systems
     function getTotalPorts() {
-        let total = 0;
-        
-        // Video Surveillance
-        if (document.getElementById('systemVideo')?.checked) {
-            const videoPorts = parseInt(document.getElementById('videoPorts')?.value) || 0;
-            total += videoPorts;
-        }
-        
-        // Access Control
-        if (document.getElementById('systemAccess')?.checked) {
-            const accessPorts = parseInt(document.getElementById('accessPorts')?.value) || 0;
-            total += accessPorts;
-        }
-        
-        // Fire Alarm
-        if (document.getElementById('systemFire')?.checked) {
-            const firePorts = parseInt(document.getElementById('firePorts')?.value) || 0;
-            total += firePorts;
-        }
-        
-        // Intrusion Alarm
-        if (document.getElementById('systemIntrusion')?.checked) {
-            const intrusionPorts = parseInt(document.getElementById('intrusionPorts')?.value) || 0;
-            total += intrusionPorts;
-        }
-        
-        // Network Infrastructure
-        if (document.getElementById('systemNetworking')?.checked) {
-            const networkingPorts = parseInt(document.getElementById('networkingPorts')?.value) || 0;
-            total += networkingPorts;
-        }
-        
-        // VMS Systems
-        if (document.getElementById('systemVMS')?.checked) {
-            const vmsPorts = parseInt(document.getElementById('vmsPorts')?.value) || 0;
-            total += vmsPorts;
-        }
-        
-        return total;
+      let total = 0;
+
+      // Video Surveillance
+      if (document.getElementById('systemVideo')?.checked) {
+        const videoPorts = parseInt(document.getElementById('videoPorts')?.value) || 0;
+        total += videoPorts;
+      }
+
+      // Access Control
+      if (document.getElementById('systemAccess')?.checked) {
+        const accessPorts = parseInt(document.getElementById('accessPorts')?.value) || 0;
+        total += accessPorts;
+      }
+
+      // Fire Alarm
+      if (document.getElementById('systemFire')?.checked) {
+        const firePorts = parseInt(document.getElementById('firePorts')?.value) || 0;
+        total += firePorts;
+      }
+
+      // Intrusion Alarm
+      if (document.getElementById('systemIntrusion')?.checked) {
+        const intrusionPorts = parseInt(document.getElementById('intrusionPorts')?.value) || 0;
+        total += intrusionPorts;
+      }
+
+      // Network Infrastructure
+      if (document.getElementById('systemNetworking')?.checked) {
+        const networkingPorts = parseInt(document.getElementById('networkingPorts')?.value) || 0;
+        total += networkingPorts;
+      }
+
+      // VMS Systems
+      if (document.getElementById('systemVMS')?.checked) {
+        const vmsPorts = parseInt(document.getElementById('vmsPorts')?.value) || 0;
+        total += vmsPorts;
+      }
+
+      return total;
     }
-    
+
     // Geocode address using OpenStreetMap Nominatim (free, no API key needed)
     async function geocodeAddress(address) {
-        const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}&countrycodes=us&limit=1`;
-        
-        try {
-            const response = await fetch(url, {
-                headers: {
-                    'User-Agent': '3D-TSI-Proposal-System/1.0'
-                }
-            });
-            const data = await response.json();
-            
-            if (data && data.length > 0) {
-                console.log('✓ Geocoded address:', data[0].display_name);
-                return {
-                    lat: parseFloat(data[0].lat),
-                    lng: parseFloat(data[0].lon)
-                };
-            }
-            console.log('No geocoding results for:', address);
-            return null;
-        } catch (error) {
-            console.error('Geocoding error:', error);
-            return null;
+      const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}&countrycodes=us&limit=1`;
+
+      try {
+        const response = await fetch(url, {
+          headers: {
+            'User-Agent': '3D-TSI-Proposal-System/1.0'
+          }
+        });
+        const data = await response.json();
+
+        if (data && data.length > 0) {
+          console.log('✓ Geocoded address:', data[0].display_name);
+          return {
+            lat: parseFloat(data[0].lat),
+            lng: parseFloat(data[0].lon)
+          };
         }
+        console.log('No geocoding results for:', address);
+        return null;
+      } catch (error) {
+        console.error('Geocoding error:', error);
+        return null;
+      }
     }
-    
+
     // Get driving distance using Google Maps Distance Matrix Service
     async function getGoogleMapsDistance(destinationAddress) {
-        return new Promise((resolve) => {
-            // Check if Google Maps is loaded
-            if (!googleMapsReady || typeof google === 'undefined' || !google.maps) {
-                console.log('Google Maps not available');
-                resolve(null);
-                return;
-            }
-            
-            const service = new google.maps.DistanceMatrixService();
-            
-            service.getDistanceMatrix({
-                origins: [OFFICE_LOCATION.address],
-                destinations: [destinationAddress],
-                travelMode: google.maps.TravelMode.DRIVING,
-                unitSystem: google.maps.UnitSystem.IMPERIAL
-            }, (response, status) => {
-                if (status === 'OK' && response.rows[0]?.elements[0]?.status === 'OK') {
-                    const distanceMeters = response.rows[0].elements[0].distance.value;
-                    const distanceMiles = distanceMeters / 1609.34;
-                    const duration = response.rows[0].elements[0].duration.text;
-                    
-                    console.log(`✓ Google Maps: ${distanceMiles.toFixed(1)} miles (${duration} drive)`);
-                    resolve({ distance: distanceMiles, duration: duration, method: 'driving' });
-                } else {
-                    console.log('Google Maps error:', status, response?.rows?.[0]?.elements?.[0]?.status);
-                    resolve(null);
-                }
-            });
+      return new Promise((resolve) => {
+        // Check if Google Maps is loaded
+        if (!googleMapsReady || typeof google === 'undefined' || !google.maps) {
+          console.log('Google Maps not available');
+          resolve(null);
+          return;
+        }
+
+        const service = new google.maps.DistanceMatrixService();
+
+        service.getDistanceMatrix({
+          origins: [OFFICE_LOCATION.address],
+          destinations: [destinationAddress],
+          travelMode: google.maps.TravelMode.DRIVING,
+          unitSystem: google.maps.UnitSystem.IMPERIAL
+        }, (response, status) => {
+          if (status === 'OK' && response.rows[0]?.elements[0]?.status === 'OK') {
+            const distanceMeters = response.rows[0].elements[0].distance.value;
+            const distanceMiles = distanceMeters / 1609.34;
+            const duration = response.rows[0].elements[0].duration.text;
+
+            console.log(`✓ Google Maps: ${distanceMiles.toFixed(1)} miles (${duration} drive)`);
+            resolve({ distance: distanceMiles, duration: duration, method: 'driving' });
+          } else {
+            console.log('Google Maps error:', status, response?.rows?.[0]?.elements?.[0]?.status);
+            resolve(null);
+          }
         });
+      });
     }
-    
+
     // Get distance - tries Google Maps first, falls back to geocoding
     async function getDistanceToCustomer(customerAddress) {
-        console.log('Calculating distance to:', customerAddress);
-        
-        // First try Google Maps (most accurate - gives driving distance)
-        const googleResult = await getGoogleMapsDistance(customerAddress);
-        if (googleResult) {
-            return googleResult;
-        }
-        
-        // Fallback to geocoding + Haversine
-        console.log('Falling back to geocoding method...');
-        const coords = await geocodeAddress(customerAddress);
-        if (coords) {
-            const straightLineDistance = calculateDistance(
-                OFFICE_LOCATION.lat,
-                OFFICE_LOCATION.lng,
-                coords.lat,
-                coords.lng
-            );
-            // Add 30% to approximate driving distance (roads aren't straight)
-            const estimatedDrivingDistance = straightLineDistance * 1.3;
-            console.log(`Estimated: ${estimatedDrivingDistance.toFixed(1)} miles (straight-line × 1.3)`);
-            return { distance: estimatedDrivingDistance, method: 'estimated' };
-        }
-        
-        return null;
+      console.log('Calculating distance to:', customerAddress);
+
+      // First try Google Maps (most accurate - gives driving distance)
+      const googleResult = await getGoogleMapsDistance(customerAddress);
+      if (googleResult) {
+        return googleResult;
+      }
+
+      // Fallback to geocoding + Haversine
+      console.log('Falling back to geocoding method...');
+      const coords = await geocodeAddress(customerAddress);
+      if (coords) {
+        const straightLineDistance = calculateDistance(
+          OFFICE_LOCATION.lat,
+          OFFICE_LOCATION.lng,
+          coords.lat,
+          coords.lng
+        );
+        // Add 30% to approximate driving distance (roads aren't straight)
+        const estimatedDrivingDistance = straightLineDistance * 1.3;
+        console.log(`Estimated: ${estimatedDrivingDistance.toFixed(1)} miles (straight-line × 1.3)`);
+        return { distance: estimatedDrivingDistance, method: 'estimated' };
+      }
+
+      return null;
     }
-    
+
     // Admin function to apply manual distance override
     function applyManualDistance() {
-        const manualDistance = parseFloat(document.getElementById('manualDistanceOverride')?.value);
-        if (manualDistance && manualDistance > 0) {
-            const distanceField = document.getElementById('calculatedDistance');
-            const distanceValue = document.getElementById('calculatedDistanceValue');
-            const distanceInfo = document.getElementById('distanceInfo');
-            const bracket = getDistanceBracketLabel(manualDistance);
-            
-            if (distanceField) distanceField.value = `${manualDistance.toFixed(1)} miles`;
-            if (distanceValue) distanceValue.value = manualDistance;
-            if (distanceInfo) {
-                distanceInfo.innerHTML = `<span style="color: #ff9800;">⚠️ Manual override: ${manualDistance.toFixed(1)} miles (${bracket} mile bracket)</span>`;
-            }
-            
-            // Recalculate pricing
-            const currentTier = (typeof agreedTier !== 'undefined' && agreedTier) || 
-                               (typeof selectedTier !== 'undefined' && selectedTier);
-            const totalPorts = getTotalPorts();
-            if (currentTier && totalPorts > 0) {
-                calculatePricingWithDistance(currentTier, totalPorts, manualDistance);
-            }
-        }
-    }
-    
-    // Main pricing calculation function - IMPROVED VERSION
-    async function calculateDistancePricing() {
-        console.log('=== CALCULATING DISTANCE PRICING ===');
-        
+      const manualDistance = parseFloat(document.getElementById('manualDistanceOverride')?.value);
+      if (manualDistance && manualDistance > 0) {
         const distanceField = document.getElementById('calculatedDistance');
         const distanceValue = document.getElementById('calculatedDistanceValue');
         const distanceInfo = document.getElementById('distanceInfo');
-        const calcButton = document.getElementById('calcDistanceBtn');
-        
-        // Get the address
-        const address = document.getElementById('projectAddress')?.value?.trim();
-        
-        if (!address || address.length < 10) {
-            if (distanceInfo) {
-                distanceInfo.innerHTML = '<span style="color: #ff6b6b;">❌ Please enter a complete address first</span>';
+        const bracket = getDistanceBracketLabel(manualDistance);
+
+        if (distanceField) distanceField.value = `${manualDistance.toFixed(1)} miles`;
+        if (distanceValue) distanceValue.value = manualDistance;
+        if (distanceInfo) {
+          distanceInfo.innerHTML = `<span style="color: #ff9800;">⚠️ Manual override: ${manualDistance.toFixed(1)} miles (${bracket} mile bracket)</span>`;
+        }
+
+        // Recalculate pricing
+        const currentTier = (typeof agreedTier !== 'undefined' && agreedTier) ||
+          (typeof selectedTier !== 'undefined' && selectedTier);
+        const totalPorts = getTotalPorts();
+        if (currentTier && totalPorts > 0) {
+          calculatePricingWithDistance(currentTier, totalPorts, manualDistance);
+        }
+      }
+    }
+
+    // Main pricing calculation function - IMPROVED VERSION
+    async function calculateDistancePricing() {
+      console.log('=== CALCULATING DISTANCE PRICING ===');
+
+      const distanceField = document.getElementById('calculatedDistance');
+      const distanceValue = document.getElementById('calculatedDistanceValue');
+      const distanceInfo = document.getElementById('distanceInfo');
+      const calcButton = document.getElementById('calcDistanceBtn');
+
+      // Get the address
+      const address = document.getElementById('projectAddress')?.value?.trim();
+
+      if (!address || address.length < 10) {
+        if (distanceInfo) {
+          distanceInfo.innerHTML = '<span style="color: #ff6b6b;">❌ Please enter a complete address first</span>';
+        }
+        return;
+      }
+
+      // Show loading state
+      if (distanceField) {
+        distanceField.value = 'Calculating...';
+      }
+      if (calcButton) {
+        calcButton.disabled = true;
+        calcButton.textContent = '⏳ Calculating...';
+        calcButton.style.background = '#666';
+      }
+      if (distanceInfo) {
+        distanceInfo.innerHTML = '<span style="color: #ffd700;">⏳ Calculating driving distance from office...</span>';
+      }
+
+      try {
+        const result = await getDistanceToCustomer(address);
+
+        if (result) {
+          const distance = result.distance;
+          const distanceBracket = getDistanceBracketLabel(distance);
+          const methodIcon = result.method === 'driving' ? '🚗' : '📍';
+          const methodText = result.method === 'driving' ? 'Driving distance' : 'Estimated distance';
+          const durationText = result.duration ? ` (${result.duration} drive)` : '';
+
+          // Update distance display
+          if (distanceField) {
+            distanceField.value = `${distance.toFixed(1)} miles`;
+          }
+          if (distanceValue) {
+            distanceValue.value = distance.toFixed(1);
+          }
+
+          // Show success message
+          if (distanceInfo) {
+            distanceInfo.innerHTML = `<span style="color: #00ff00;">${methodIcon} ${methodText}: ${distance.toFixed(1)} miles${durationText}<br>📊 Pricing bracket: ${distanceBracket} miles</span>`;
+          }
+
+          // Now calculate pricing if we have tier and ports
+          const currentTier = (typeof agreedTier !== 'undefined' && agreedTier) ||
+            (typeof selectedTier !== 'undefined' && selectedTier);
+          const totalPorts = getTotalPorts();
+
+          if (currentTier && totalPorts > 0) {
+            calculatePricingWithDistance(currentTier, totalPorts, distance);
+          } else {
+            console.log('Distance calculated. Waiting for tier selection and port count.');
+          }
+
+        } else {
+          // Failed to calculate
+          if (distanceField) {
+            distanceField.value = 'Could not calculate';
+          }
+          if (distanceInfo) {
+            let errorMsg = '<span style="color: #ff6b6b;">❌ Could not calculate distance.</span><br>';
+            if (!googleMapsReady) {
+              errorMsg += '<span style="color: #ff9800;">⚠️ Google Maps API not configured. Please add API key or contact admin.</span>';
+            } else {
+              errorMsg += '<span style="color: #999;">Please verify the address is correct and includes city, state, and ZIP.</span>';
             }
-            return;
+            distanceInfo.innerHTML = errorMsg;
+          }
         }
-        
-        // Show loading state
+
+      } catch (error) {
+        console.error('Distance calculation error:', error);
         if (distanceField) {
-            distanceField.value = 'Calculating...';
-        }
-        if (calcButton) {
-            calcButton.disabled = true;
-            calcButton.textContent = '⏳ Calculating...';
-            calcButton.style.background = '#666';
+          distanceField.value = 'Error';
         }
         if (distanceInfo) {
-            distanceInfo.innerHTML = '<span style="color: #ffd700;">⏳ Calculating driving distance from office...</span>';
+          distanceInfo.innerHTML = '<span style="color: #ff6b6b;">❌ Error calculating distance. Please try again.</span>';
         }
-        
-        try {
-            const result = await getDistanceToCustomer(address);
-            
-            if (result) {
-                const distance = result.distance;
-                const distanceBracket = getDistanceBracketLabel(distance);
-                const methodIcon = result.method === 'driving' ? '🚗' : '📍';
-                const methodText = result.method === 'driving' ? 'Driving distance' : 'Estimated distance';
-                const durationText = result.duration ? ` (${result.duration} drive)` : '';
-                
-                // Update distance display
-                if (distanceField) {
-                    distanceField.value = `${distance.toFixed(1)} miles`;
-                }
-                if (distanceValue) {
-                    distanceValue.value = distance.toFixed(1);
-                }
-                
-                // Show success message
-                if (distanceInfo) {
-                    distanceInfo.innerHTML = `<span style="color: #00ff00;">${methodIcon} ${methodText}: ${distance.toFixed(1)} miles${durationText}<br>📊 Pricing bracket: ${distanceBracket} miles</span>`;
-                }
-                
-                // Now calculate pricing if we have tier and ports
-                const currentTier = (typeof agreedTier !== 'undefined' && agreedTier) || 
-                                   (typeof selectedTier !== 'undefined' && selectedTier);
-                const totalPorts = getTotalPorts();
-                
-                if (currentTier && totalPorts > 0) {
-                    calculatePricingWithDistance(currentTier, totalPorts, distance);
-                } else {
-                    console.log('Distance calculated. Waiting for tier selection and port count.');
-                }
-                
-            } else {
-                // Failed to calculate
-                if (distanceField) {
-                    distanceField.value = 'Could not calculate';
-                }
-                if (distanceInfo) {
-                    let errorMsg = '<span style="color: #ff6b6b;">❌ Could not calculate distance.</span><br>';
-                    if (!googleMapsReady) {
-                        errorMsg += '<span style="color: #ff9800;">⚠️ Google Maps API not configured. Please add API key or contact admin.</span>';
-                    } else {
-                        errorMsg += '<span style="color: #999;">Please verify the address is correct and includes city, state, and ZIP.</span>';
-                    }
-                    distanceInfo.innerHTML = errorMsg;
-                }
-            }
-            
-        } catch (error) {
-            console.error('Distance calculation error:', error);
-            if (distanceField) {
-                distanceField.value = 'Error';
-            }
-            if (distanceInfo) {
-                distanceInfo.innerHTML = '<span style="color: #ff6b6b;">❌ Error calculating distance. Please try again.</span>';
-            }
-        }
-        
-        // Reset button state
-        if (calcButton) {
-            calcButton.disabled = false;
-            calcButton.textContent = '📍 Calculate Distance';
-            calcButton.style.background = '#d4af37';
-        }
+      }
+
+      // Reset button state
+      if (calcButton) {
+        calcButton.disabled = false;
+        calcButton.textContent = '📍 Calculate Distance';
+        calcButton.style.background = '#d4af37';
+      }
     }
-    
+
     // Calculate pricing with known distance
     function calculatePricingWithDistance(tier, ports, distance) {
-        const distanceBracket = getDistanceBracket(distance);
-        const pricePerPort = DISTANCE_PRICING[tier]?.[distanceBracket];
-        
-        if (!pricePerPort) {
-            console.log('Invalid tier or distance bracket');
-            clearPricingDisplay();
-            return;
-        }
-        
-        console.log('Distance:', distance.toFixed(1), 'miles');
-        console.log('Bracket:', distanceBracket);
-        console.log('Rate: $' + pricePerPort + '/port/year');
-        console.log('Ports:', ports);
-        
-        // Calculate pricing
-        const annualBase = pricePerPort * ports;
-        const monthly = annualBase / 12;
-        const annualDiscounted = annualBase * 0.975; // 2.5% discount
-        const savings = annualBase - annualDiscounted;
-        
-        // Store in global variable
-        window.calculatedPricing = {
-            annualBasePrice: annualBase.toFixed(2),
-            monthlyPrice: monthly.toFixed(2),
-            annualDiscountedPrice: annualDiscounted.toFixed(2),
-            savings: savings.toFixed(2),
-            distance: distance.toFixed(1),
-            distanceBracket: distanceBracket,
-            pricePerPort: pricePerPort,
-            totalPorts: ports
-        };
-        
-        console.log('✅ Pricing calculated:', window.calculatedPricing);
-        
-        // Update payment frequency boxes
-        updatePaymentBoxesWithPricing();
+      const distanceBracket = getDistanceBracket(distance);
+      const pricePerPort = DISTANCE_PRICING[tier]?.[distanceBracket];
+
+      if (!pricePerPort) {
+        console.log('Invalid tier or distance bracket');
+        clearPricingDisplay();
+        return;
+      }
+
+      console.log('Distance:', distance.toFixed(1), 'miles');
+      console.log('Bracket:', distanceBracket);
+      console.log('Rate: $' + pricePerPort + '/port/year');
+      console.log('Ports:', ports);
+
+      // Calculate pricing
+      const annualBase = pricePerPort * ports;
+      const monthly = annualBase / 12;
+      const annualDiscounted = annualBase * 0.975; // 2.5% discount
+      const savings = annualBase - annualDiscounted;
+
+      // Store in global variable
+      window.calculatedPricing = {
+        annualBasePrice: annualBase.toFixed(2),
+        monthlyPrice: monthly.toFixed(2),
+        annualDiscountedPrice: annualDiscounted.toFixed(2),
+        savings: savings.toFixed(2),
+        distance: distance.toFixed(1),
+        distanceBracket: distanceBracket,
+        pricePerPort: pricePerPort,
+        totalPorts: ports
+      };
+
+      console.log('✅ Pricing calculated:', window.calculatedPricing);
+
+      // Update payment frequency boxes
+      updatePaymentBoxesWithPricing();
     }
-    
+
     // Update payment frequency boxes with calculated pricing
     function updatePaymentBoxesWithPricing() {
-        if (!window.calculatedPricing) return;
-        
-        const pricing = window.calculatedPricing;
-        
-        // Update monthly option
-        const monthlyBox = document.getElementById('monthly-option');
-        if (monthlyBox) {
-            const monthlyAmount = monthlyBox.querySelector('.pricing-amount');
-            const monthlyDetails = monthlyBox.querySelector('.monthly-details');
-            if (monthlyAmount) {
-                monthlyAmount.textContent = `$${pricing.monthlyPrice}/mo`;
-            }
-            if (monthlyDetails) {
-                monthlyDetails.innerHTML = `${pricing.totalPorts} ports @ $${pricing.pricePerPort}/yr each<br>${pricing.distance} miles (${pricing.distanceBracket})`;
-            }
+      if (!window.calculatedPricing) return;
+
+      const pricing = window.calculatedPricing;
+
+      // Update monthly option
+      const monthlyBox = document.getElementById('monthly-option');
+      if (monthlyBox) {
+        const monthlyAmount = monthlyBox.querySelector('.pricing-amount');
+        const monthlyDetails = monthlyBox.querySelector('.monthly-details');
+        if (monthlyAmount) {
+          monthlyAmount.textContent = `$${pricing.monthlyPrice}/mo`;
         }
-        
-        // Update annual option
-        const annualBox = document.getElementById('annual-option');
-        if (annualBox) {
-            const annualOriginal = annualBox.querySelector('.pricing-original');
-            const annualAmount = annualBox.querySelector('.pricing-amount');
-            const annualDetails = annualBox.querySelector('.annual-details');
-            const savingsAmount = annualBox.querySelector('.savings-amount');
-            
-            if (annualOriginal) {
-                annualOriginal.textContent = `$${pricing.annualBasePrice}/year`;
-            }
-            if (annualAmount) {
-                annualAmount.textContent = `$${pricing.annualDiscountedPrice}/year`;
-            }
-            if (annualDetails) {
-                annualDetails.innerHTML = `${pricing.totalPorts} ports @ $${pricing.pricePerPort}/yr each<br>${pricing.distance} miles (${pricing.distanceBracket})`;
-            }
-            if (savingsAmount) {
-                savingsAmount.innerHTML = `<strong>Save $${pricing.savings}</strong>`;
-            }
+        if (monthlyDetails) {
+          monthlyDetails.innerHTML = `${pricing.totalPorts} ports @ $${pricing.pricePerPort}/yr each<br>${pricing.distance} miles (${pricing.distanceBracket})`;
         }
-        
-        console.log('Payment boxes updated with pricing');
+      }
+
+      // Update annual option
+      const annualBox = document.getElementById('annual-option');
+      if (annualBox) {
+        const annualOriginal = annualBox.querySelector('.pricing-original');
+        const annualAmount = annualBox.querySelector('.pricing-amount');
+        const annualDetails = annualBox.querySelector('.annual-details');
+        const savingsAmount = annualBox.querySelector('.savings-amount');
+
+        if (annualOriginal) {
+          annualOriginal.textContent = `$${pricing.annualBasePrice}/year`;
+        }
+        if (annualAmount) {
+          annualAmount.textContent = `$${pricing.annualDiscountedPrice}/year`;
+        }
+        if (annualDetails) {
+          annualDetails.innerHTML = `${pricing.totalPorts} ports @ $${pricing.pricePerPort}/yr each<br>${pricing.distance} miles (${pricing.distanceBracket})`;
+        }
+        if (savingsAmount) {
+          savingsAmount.innerHTML = `<strong>Save $${pricing.savings}</strong>`;
+        }
+      }
+
+      console.log('Payment boxes updated with pricing');
     }
-    
+
     // Clear pricing display
 
     // Handle manual distance entry
     function manualDistanceEntry() {
-        // This function is now deprecated - distance field is read-only
-        // Use applyManualDistance() for admin override instead
-        console.log('Distance field is read-only. Use Calculate Distance button.');
+      // This function is now deprecated - distance field is read-only
+      // Use applyManualDistance() for admin override instead
+      console.log('Distance field is read-only. Use Calculate Distance button.');
     }
-    
+
     // Function to recalculate pricing when tier or ports change
     function recalculatePricingIfReady() {
-        const distanceValue = document.getElementById('calculatedDistanceValue')?.value;
-        const distance = parseFloat(distanceValue) || 0;
-        
-        if (distance <= 0) {
-            console.log('No distance calculated yet');
-            return;
-        }
-        
-        const currentTier = (typeof agreedTier !== 'undefined' && agreedTier) || 
-                           (typeof selectedTier !== 'undefined' && selectedTier);
-        const totalPorts = getTotalPorts();
-        
-        if (currentTier && totalPorts > 0) {
-            console.log('Recalculating pricing with distance:', distance);
-            calculatePricingWithDistance(currentTier, totalPorts, distance);
-        }
+      const distanceValue = document.getElementById('calculatedDistanceValue')?.value;
+      const distance = parseFloat(distanceValue) || 0;
+
+      if (distance <= 0) {
+        console.log('No distance calculated yet');
+        return;
+      }
+
+      const currentTier = (typeof agreedTier !== 'undefined' && agreedTier) ||
+        (typeof selectedTier !== 'undefined' && selectedTier);
+      const totalPorts = getTotalPorts();
+
+      if (currentTier && totalPorts > 0) {
+        console.log('Recalculating pricing with distance:', distance);
+        calculatePricingWithDistance(currentTier, totalPorts, distance);
+      }
     }
-    
+
     function clearPricingDisplay() {
-        window.calculatedPricing = null;
-        
-        const monthlyBox = document.getElementById('monthly-option');
-        if (monthlyBox) {
-            const monthlyAmount = monthlyBox.querySelector('.pricing-amount');
-            const monthlyDetails = monthlyBox.querySelector('.monthly-details');
-            if (monthlyAmount) {
-                monthlyAmount.textContent = '--';
-            }
-            if (monthlyDetails) {
-                monthlyDetails.textContent = 'Calculated from tier selection';
-            }
+      window.calculatedPricing = null;
+
+      const monthlyBox = document.getElementById('monthly-option');
+      if (monthlyBox) {
+        const monthlyAmount = monthlyBox.querySelector('.pricing-amount');
+        const monthlyDetails = monthlyBox.querySelector('.monthly-details');
+        if (monthlyAmount) {
+          monthlyAmount.textContent = '--';
         }
-        
-        const annualBox = document.getElementById('annual-option');
-        if (annualBox) {
-            const annualOriginal = annualBox.querySelector('.pricing-original');
-            const annualAmount = annualBox.querySelector('.pricing-amount');
-            const annualDetails = annualBox.querySelector('.annual-details');
-            const savingsAmount = annualBox.querySelector('.savings-amount');
-            
-            if (annualOriginal) {
-                annualOriginal.textContent = '--';
-            }
-            if (annualAmount) {
-                annualAmount.textContent = '--';
-            }
-            if (annualDetails) {
-                annualDetails.textContent = 'Calculated from tier selection';
-            }
-            if (savingsAmount) {
-                savingsAmount.textContent = '--';
-            }
+        if (monthlyDetails) {
+          monthlyDetails.textContent = 'Calculated from tier selection';
         }
+      }
+
+      const annualBox = document.getElementById('annual-option');
+      if (annualBox) {
+        const annualOriginal = annualBox.querySelector('.pricing-original');
+        const annualAmount = annualBox.querySelector('.pricing-amount');
+        const annualDetails = annualBox.querySelector('.annual-details');
+        const savingsAmount = annualBox.querySelector('.savings-amount');
+
+        if (annualOriginal) {
+          annualOriginal.textContent = '--';
+        }
+        if (annualAmount) {
+          annualAmount.textContent = '--';
+        }
+        if (annualDetails) {
+          annualDetails.textContent = 'Calculated from tier selection';
+        }
+        if (savingsAmount) {
+          savingsAmount.textContent = '--';
+        }
+      }
     }
     function getAgreedTierName() {
       if (!agreedTier) return 'Not Selected';
-      
+
       const tierNames = {
         'bronze': '🥉 Bronze Tier - Essential Support',
         'silver': '🥈 Silver Tier - Enhanced Protection',
         'gold': '🥇 Gold Tier - Total Assurance',
         'platinum': '💎 Platinum Tier - Premium + Software Coverage'
       };
-      
+
       return tierNames[agreedTier] || 'Not Selected';
     }
 
@@ -3742,7 +4067,7 @@
           companySignatureDate: document.getElementById('companySignDate').value,
           companySignatureMethod: companySignatureMethod || 'draw'
         };
-        
+
         const response = await fetch('save_proposal.php', {
           method: 'POST',
           headers: {
@@ -3750,9 +4075,9 @@
           },
           body: JSON.stringify(proposalData)
         });
-        
+
         const result = await response.json();
-        
+
         if (result.success) {
           console.log('Proposal saved to database:', result.data);
           return { success: true, proposalId: result.data.proposal_id };
@@ -3768,20 +4093,20 @@
 
     async function submitSignedProposal() {
       const statusDiv = document.getElementById('submitStatus');
-      
+
       // Validate tier selection
       if (!agreedTier) {
         document.getElementById('tierSelectionWarning').style.display = 'block';
         statusDiv.innerHTML = '<span style="color: #e74c3c;">⚠️ Please select a service tier</span>';
         return;
       }
-      
+
       // Validate signatures
       if (!isCustomerSigned()) {
         statusDiv.innerHTML = '<span style="color: #e74c3c;">⚠️ Customer signature is required</span>';
         return;
       }
-      
+
       if (!isCompanySigned()) {
         statusDiv.innerHTML = '<span style="color: #e74c3c;">⚠️ Company representative signature is required</span>';
         return;
@@ -3792,8 +4117,8 @@
         statusDiv.innerHTML = '<span style="color: #e74c3c;">⚠️ Please select a payment frequency</span>';
         return;
       }
-      
-      
+
+
       // Validate automatic pricing calculated
       if (!window.calculatedPricing || window.calculatedPricing.annualBasePrice === '0' || window.calculatedPricing.annualBasePrice === '0.00') {
         statusDiv.innerHTML = '<span style="color: #e74c3c;">⚠️ Pricing required. Please: 1) Enter distance manually in miles, 2) Select tier, 3) Enter ports for at least one system</span>';
@@ -3801,9 +4126,9 @@
       }
 
       // Check if EmailJS is configured
-    const serviceId = 'service_1uw2f4m';
+      const serviceId = 'service_1uw2f4m';
       const templateId = 'template_ewhqzrt';
-      
+
       if (serviceId === 'YOUR_SERVICE_ID' || templateId === 'YOUR_TEMPLATE_ID') {
         statusDiv.innerHTML = '<span style="color: #e74c3c;">⚠️ EmailJS not configured. Please update Service ID and Template ID.</span>';
         return;
@@ -3816,7 +4141,7 @@
         statusDiv.innerHTML = '<span style="color: #1F979D;">📧 Preparing signatures...</span>';
         const customerSigData = await getCustomerSignatureData();
         const companySigData = await getCompanySignatureData();
-        
+
         // Create a simplified summary instead of full HTML
         const summary = `
 SIGNED SLA PROPOSAL SUMMARY
@@ -3838,9 +4163,9 @@ Company signed: ${document.getElementById('companySignDate').value}
 
 This is a simplified email notification. Full proposal is available in the system.
         `.trim();
-        
+
         statusDiv.innerHTML = '<span style="color: #1F979D;">📧 Sending email...</span>';
-        
+
         // Prepare email parameters with summary
         const templateParams = {
           to_email: 'agoodson@3dtsi.com',
@@ -3872,7 +4197,7 @@ This is a simplified email notification. Full proposal is available in the syste
         // Save to database
         statusDiv.innerHTML = '<span style="color: #1F979D;">💾 Saving to database...</span>';
         const dbResult = await saveProposalToPHP(customerSigData, companySigData);
-        
+
         if (dbResult.success) {
           statusDiv.innerHTML = `<span style="color: #27ae60;">✅ Success! Email sent and saved to database (ID: ${dbResult.proposalId})</span>`;
         } else {
@@ -3880,7 +4205,7 @@ This is a simplified email notification. Full proposal is available in the syste
         }
       } catch (error) {
         console.error('Submission failed:', error);
-        
+
         let errorMessage = '❌ Failed to submit proposal: ';
         if (error.text) {
           errorMessage += error.text;
@@ -3889,7 +4214,7 @@ This is a simplified email notification. Full proposal is available in the syste
         } else {
           errorMessage += 'Unknown error occurred';
         }
-        
+
         statusDiv.innerHTML = `<span style="color: #e74c3c;">${errorMessage}</span>`;
       }
     }
@@ -3901,19 +4226,19 @@ This is a simplified email notification. Full proposal is available in the syste
       try {
         // Use either agreedTier or selectedTier
         const currentTier = agreedTier || selectedTier;
-        
+
         // Validate that tier is selected
         if (!currentTier) {
           alert('Please select a service tier before printing');
           return;
         }
-        
+
         // Validate signatures
         if (!isCustomerSigned()) {
           alert('Customer signature is required before printing');
           return;
         }
-        
+
         if (!isCompanySigned()) {
           alert('Company representative signature is required before printing');
           return;
@@ -3928,7 +4253,7 @@ This is a simplified email notification. Full proposal is available in the syste
         const propertyName = document.getElementById('propertyName')?.value || '';
         const propertyAddress = document.getElementById('projectAddress')?.value || '';
         const proposalDate = document.getElementById('proposalDate')?.value || new Date().toISOString().split('T')[0];
-        
+
         // Get distance
         let distance = '0';
         const distanceVal = document.getElementById('calculatedDistanceValue');
@@ -3938,23 +4263,23 @@ This is a simplified email notification. Full proposal is available in the syste
         } else if (distanceField && distanceField.value) {
           distance = distanceField.value.replace(/[^0-9.]/g, '');
         }
-        
+
         // Get signatures
         let customerSigData = '';
         let companySigData = '';
         try {
           if (customerSignaturePad) customerSigData = customerSignaturePad.toDataURL();
           if (companySignaturePad) companySigData = companySignaturePad.toDataURL();
-        } catch(e) {
+        } catch (e) {
           console.log('Error getting signatures:', e);
         }
-        
+
         const customerSignDate = document.getElementById('customerSignatureDate')?.textContent || new Date().toLocaleDateString();
         const companySignDate = document.getElementById('companySignatureDate')?.textContent || new Date().toLocaleDateString();
-        
+
         // Get payment frequency
         const paymentFrequency = document.querySelector('input[name="paymentFrequency"]:checked')?.value || 'annual';
-        
+
         // Get pricing - ensure all values are numbers
         const pricing = window.calculatedPricing || {};
         const annualBase = parseFloat(pricing.annualBasePrice) || 0;
@@ -3963,15 +4288,15 @@ This is a simplified email notification. Full proposal is available in the syste
         const savings = parseFloat(pricing.savings) || (annualBase * 0.025);
         const pricePerPort = parseFloat(pricing.pricePerPort) || 0;
         const totalPorts = parseFloat(pricing.totalPorts) || getTotalPorts() || 0;
-        
+
         const distanceNum = parseFloat(distance) || 0;
         const distanceBracket = getDistanceBracketLabel(distanceNum);
-        
+
         // Generate proposal ID and dates
-        const proposalId = 'PROP-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.random().toString(36).substr(2, 8).toUpperCase();
+        const proposalId = 'PROP-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).substr(2, 8).toUpperCase();
         const executedDate = new Date().toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
         const agreementDate = new Date(proposalDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-        
+
         // Complete tier details matching print_proposal.php
         const tierDetails = {
           'bronze': {
@@ -4091,9 +4416,9 @@ This is a simplified email notification. Full proposal is available in the syste
             ]
           }
         };
-        
+
         const tier = tierDetails[currentTier] || tierDetails['bronze'];
-        
+
         // System names mapping
         const systemNames = {
           'video': 'Video Surveillance',
@@ -4103,25 +4428,25 @@ This is a simplified email notification. Full proposal is available in the syste
           'networking': 'Network Infrastructure',
           'vms': 'VMS Systems'
         };
-        
+
         // Build systems list HTML
         let systemsHtml = '';
-        selectedSystems.forEach(function(sys) {
+        selectedSystems.forEach(function (sys) {
           systemsHtml += '<li>✓ ' + (systemNames[sys] || sys) + '</li>';
         });
-        
+
         // Build pricing grid HTML
         let pricingGridHtml = '';
-        Object.keys(tier.pricing).forEach(function(dist) {
+        Object.keys(tier.pricing).forEach(function (dist) {
           pricingGridHtml += '<div class="price-box"><div class="price-label">' + dist + '</div><div class="price-value">' + tier.pricing[dist] + '</div><div class="price-per">per device</div></div>';
         });
-        
+
         // Build features list HTML
         let featuresHtml = '';
-        tier.features.forEach(function(f) {
+        tier.features.forEach(function (f) {
           featuresHtml += '<li>' + f + '</li>';
         });
-        
+
         // Terms & Conditions
         const termsItems = [
           'Services covered are limited to the systems selected in the SLA Generator.',
@@ -4146,8 +4471,8 @@ This is a simplified email notification. Full proposal is available in the syste
           'Customer acknowledges full acceptance of all SLA Terms & Conditions by signing.'
         ];
         let termsHtml = '';
-        termsItems.forEach(function(t) { termsHtml += '<li>' + t + '</li>'; });
-        
+        termsItems.forEach(function (t) { termsHtml += '<li>' + t + '</li>'; });
+
         // Additional Notes
         const notesItems = [
           "Technician observations reflect the system's condition at the time of inspection. Intermittent, concealed, or environmental issues may not be immediately detectable.",
@@ -4162,8 +4487,8 @@ This is a simplified email notification. Full proposal is available in the syste
           'Corrective repairs discovered during routine maintenance or inspections will be documented and may be quoted separately unless otherwise included in the selected SLA tier.'
         ];
         let notesHtml = '';
-        notesItems.forEach(function(n) { notesHtml += '<li>' + n + '</li>'; });
-        
+        notesItems.forEach(function (n) { notesHtml += '<li>' + n + '</li>'; });
+
         // Build complete HTML
         var html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">';
         html += '<title>Signed SLA Proposal - ' + customerName + '</title>';
@@ -4227,16 +4552,16 @@ This is a simplified email notification. Full proposal is available in the syste
         html += '.btn:hover { background: #FFD700; }';
         html += '.btn-secondary { background: #2A2A2A; color: #FFFFFF; }';
         html += '</style></head><body>';
-        
+
         html += '<div class="container">';
-        
+
         // Header
         html += '<div class="header">';
         html += '<h1>📋 SIGNED SLA PROPOSAL</h1>';
         html += '<p class="subtitle">3D Technology Services, Inc. - Service Level Agreement</p>';
         html += '<p class="subtitle">Legally Binding Contract</p>';
         html += '</div>';
-        
+
         // Agreement Information
         html += '<div class="section">';
         html += '<div class="section-title">📄 Agreement Information</div>';
@@ -4247,7 +4572,7 @@ This is a simplified email notification. Full proposal is available in the syste
         html += '<div class="info-item"><strong>Status:</strong><span style="color: #00ff00; font-weight: bold;">✓ FULLY EXECUTED</span></div>';
         html += '<div class="info-item"><strong>Payment Frequency:</strong><span style="' + (paymentFrequency === 'annual' ? 'color: #00ff00; font-weight: bold;' : '') + '">' + (paymentFrequency.charAt(0).toUpperCase() + paymentFrequency.slice(1)) + '</span></div>';
         html += '</div></div>';
-        
+
         // Pricing & Payment Details
         html += '<div class="section">';
         html += '<div class="section-title">💰 Pricing & Payment Details</div>';
@@ -4261,7 +4586,7 @@ This is a simplified email notification. Full proposal is available in the syste
           html += '<div class="info-item"><strong>Total Savings:</strong><span style="font-size: 1.1em; color: #ffd700; font-weight: bold;">$' + savings.toFixed(2) + ' SAVED!</span></div>';
         }
         html += '</div></div>';
-        
+
         // Customer Information
         html += '<div class="section">';
         html += '<div class="section-title">👤 Customer Information</div>';
@@ -4273,14 +4598,14 @@ This is a simplified email notification. Full proposal is available in the syste
         html += '</div>';
         html += '<div class="info-item" style="margin-top: 15px;"><strong>Property Address:</strong><span>' + propertyAddress + '</span></div>';
         html += '</div>';
-        
+
         // Systems Covered
         html += '<div class="section">';
         html += '<div class="section-title">🖥️ Systems Covered Under This Agreement</div>';
         html += '<p style="margin-bottom: 12px; color: #C5A572;">This SLA covers the following ' + selectedSystems.length + ' system(s):</p>';
         html += '<ul class="systems-list">' + systemsHtml + '</ul>';
         html += '</div>';
-        
+
         // Service Level Agreement Terms
         html += '<div class="section">';
         html += '<div class="section-title">💎 Service Level Agreement Terms</div>';
@@ -4295,19 +4620,19 @@ This is a simplified email notification. Full proposal is available in the syste
         html += '<h3 style="color: #D4AF37; margin: 20px 0 12px; font-size: 1.2em;">Complete Terms & Conditions</h3>';
         html += '<ul class="features-list">' + featuresHtml + '</ul>';
         html += '</div>';
-        
+
         // Terms & Conditions
         html += '<div class="section page-break">';
         html += '<div class="section-title">📜 Terms & Conditions</div>';
         html += '<ul class="features-list">' + termsHtml + '</ul>';
         html += '</div>';
-        
+
         // Additional Notes
         html += '<div class="section">';
         html += '<div class="section-title">📋 Additional Notes</div>';
         html += '<ul class="features-list">' + notesHtml + '</ul>';
         html += '</div>';
-        
+
         // Digital Signatures
         html += '<div class="section">';
         html += '<div class="section-title">✍️ Digital Signatures</div>';
@@ -4316,34 +4641,34 @@ This is a simplified email notification. Full proposal is available in the syste
         html += '<div class="signature-box"><h3>Customer Signature</h3><img src="' + customerSigData + '" alt="Customer Signature"><p class="signature-info"><strong>Name:</strong> ' + customerName + '</p><p class="signature-info"><strong>Date:</strong> ' + customerSignDate + '</p><p class="signature-info"><strong>Method:</strong> Digital Signature</p></div>';
         html += '<div class="signature-box"><h3>Company Representative</h3><img src="' + companySigData + '" alt="Company Signature"><p class="signature-info"><strong>Company:</strong> ' + companyName + '</p><p class="signature-info"><strong>Date:</strong> ' + companySignDate + '</p><p class="signature-info"><strong>Method:</strong> Digital Signature</p></div>';
         html += '</div></div>';
-        
+
         // Legal Notice
         html += '<div class="legal-notice">';
         html += '<p><strong>Legal Notice:</strong> This Service Level Agreement is a legally binding contract between ' + customerName + ' (Customer) and ' + companyName + ' (Service Provider). By signing this agreement, both parties acknowledge they have read, understood, and agree to be bound by all terms and conditions outlined herein. This agreement becomes effective on the date of execution: ' + agreementDate + '.</p>';
         html += '<p style="margin-top: 8px;"><strong>Proposal ID:</strong> ' + proposalId + '</p>';
         html += '</div>';
-        
+
         // Actions
         html += '<div class="actions no-print">';
         html += '<button onclick="window.print()" class="btn">🖨️ Print Contract</button>';
         html += '<button onclick="window.close()" class="btn btn-secondary">✕ Close</button>';
         html += '</div>';
-        
+
         html += '</div></body></html>';
-        
+
         // Open in new window
         var printWin = window.open('', '_blank');
         if (printWin) {
           printWin.document.write(html);
           printWin.document.close();
-          setTimeout(function() {
+          setTimeout(function () {
             printWin.print();
           }, 1000);
         } else {
           alert('Popup was blocked! Please allow popups for this site and try again.');
         }
-        
-      } catch(err) {
+
+      } catch (err) {
         alert('ERROR: ' + err.message);
         console.error('Print error:', err);
       }
@@ -4354,28 +4679,28 @@ This is a simplified email notification. Full proposal is available in the syste
     async function generateAndEmailProposal() {
       // First generate the proposal
       generateProposal();
-      
+
       // Wait a moment for proposal to render
       await new Promise(resolve => setTimeout(resolve, 100));
 
       // Check if EmailJS is configured
-    const serviceId = 'service_1uw2f4m';  // Replace with your EmailJS service ID
+      const serviceId = 'service_1uw2f4m';  // Replace with your EmailJS service ID
       const templateId = 'template_ewhqzrt'; // Replace with your EmailJS template ID
-      
+
       if (serviceId === 'YOUR_SERVICE_ID' || templateId === 'YOUR_TEMPLATE_ID') {
         showEmailStatus('error', '⚠️ EmailJS not configured! Please follow the setup instructions in EmailJS_Setup_Instructions.md to get your Service ID and Template ID, then update them in the HTML file.');
-        
+
         // Show detailed setup reminder
         setTimeout(() => {
           alert('📧 EMAIL SETUP REQUIRED\n\n' +
-                'To enable email functionality:\n\n' +
-                '1. Create a FREE EmailJS account at https://www.emailjs.com/\n' +
-                '2. Connect your Gmail account\n' +
-                '3. Create an email template\n' +
-                '4. Get your Service ID and Template ID\n' +
-                '5. Update lines 890-891 in the HTML file\n\n' +
-                'See EmailJS_Setup_Instructions.md for detailed steps!\n\n' +
-                '💡 TIP: You can still use "Preview Only" mode to generate proposals without email.');
+            'To enable email functionality:\n\n' +
+            '1. Create a FREE EmailJS account at https://www.emailjs.com/\n' +
+            '2. Connect your Gmail account\n' +
+            '3. Create an email template\n' +
+            '4. Get your Service ID and Template ID\n' +
+            '5. Update lines 890-891 in the HTML file\n\n' +
+            'See EmailJS_Setup_Instructions.md for detailed steps!\n\n' +
+            '💡 TIP: You can still use "Preview Only" mode to generate proposals without email.');
         }, 500);
         return;
       }
@@ -4399,7 +4724,7 @@ ${selectedSystems.map(sys => `- ${sys.charAt(0).toUpperCase() + sys.slice(1)}`).
 
 This is an unsigned proposal for review. Customer should review all tier options and select the appropriate service level.
         `.trim();
-        
+
         // Prepare email parameters - use summary instead of full HTML
         const templateParams = {
           to_email: 'agoodson@3dtsi.com',
@@ -4430,13 +4755,13 @@ This is an unsigned proposal for review. Customer should review all tier options
 
         console.log('Email sent successfully:', response);
         showEmailStatus('success', '✅ Email sent successfully to agoodson@3dtsi.com!');
-        
+
       } catch (error) {
         console.error('Email send failed:', error);
-        
+
         // Better error message handling
         let errorMessage = '❌ Failed to send email: ';
-        
+
         if (error.text) {
           errorMessage += error.text;
         } else if (error.message) {
@@ -4446,7 +4771,7 @@ This is an unsigned proposal for review. Customer should review all tier options
         } else {
           errorMessage += 'Unknown error occurred. Check console for details.';
         }
-        
+
         // Add helpful hints based on common errors
         if (error.text && error.text.includes('Invalid')) {
           errorMessage += '\n\n💡 This usually means your Service ID or Template ID is incorrect. Please double-check them.';
@@ -4455,9 +4780,9 @@ This is an unsigned proposal for review. Customer should review all tier options
         } else if (error.text && error.text.includes('public key')) {
           errorMessage += '\n\n💡 Check that your Public Key is correct on line 13 of the HTML file.';
         }
-        
+
         showEmailStatus('error', errorMessage);
-        
+
         // Show detailed error in console
         console.error('Detailed error:', {
           error: error,
@@ -4473,7 +4798,7 @@ This is an unsigned proposal for review. Customer should review all tier options
       statusDiv.className = `email-status ${type}`;
       statusDiv.textContent = message;
       statusDiv.scrollTop = 0; // Scroll to top of message
-      
+
       // Auto-hide success messages after 7 seconds, but keep errors visible
       if (type === 'success') {
         setTimeout(() => {
@@ -4504,29 +4829,29 @@ This is an unsigned proposal for review. Customer should review all tier options
           cb.checked = false;
           cb.closest('.system-checkbox-item').classList.remove('selected');
         });
-        
+
         // Clear system details container
         selectedSystems = [];
         updateSystemSelection();
-        
+
         // Clear all input fields except persistent ones
         document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]), select, textarea').forEach(field => {
           if (!persistentFields.includes(field.id)) {
             field.value = '';
           }
         });
-        
+
         // Clear radio buttons
         document.querySelectorAll('input[type="radio"]').forEach(radio => {
           radio.checked = false;
         });
-        
+
         // Hide proposal output
         document.getElementById('proposalOutput').classList.remove('show');
-        
+
         // Hide email status
         document.getElementById('emailStatus').style.display = 'none';
-        
+
         // Set today's date
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('proposalDate').value = today;
@@ -4539,7 +4864,7 @@ This is an unsigned proposal for review. Customer should review all tier options
     function saveCurrentOfficeProfile() {
       const profileName = prompt('Enter a name for this office profile:');
       if (!profileName) return;
-      
+
       const profile = {
         name: profileName,
         companyName: document.getElementById('companyName').value,
@@ -4549,12 +4874,12 @@ This is an unsigned proposal for review. Customer should review all tier options
         companyLicenses: document.getElementById('companyLicenses').value,
         companyLogo: document.getElementById('companyLogo').value
       };
-      
+
       const profiles = JSON.parse(localStorage.getItem('officeProfiles') || '{}');
       profiles[profileName] = profile;
       localStorage.setItem('officeProfiles', JSON.stringify(profiles));
       localStorage.setItem('currentProfile', profileName);
-      
+
       alert(`Office profile "${profileName}" saved successfully!`);
       loadOfficeProfileList();
     }
@@ -4562,12 +4887,12 @@ This is an unsigned proposal for review. Customer should review all tier options
     function updateOfficeProfile() {
       const select = document.getElementById('officeProfileSelect');
       const currentProfile = select.value;
-      
+
       if (!currentProfile) {
         alert('Please select an office profile to update.');
         return;
       }
-      
+
       if (confirm(`Update the "${currentProfile}" profile with current form data?`)) {
         const profile = {
           name: currentProfile,
@@ -4578,11 +4903,11 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyLicenses: document.getElementById('companyLicenses').value,
           companyLogo: document.getElementById('companyLogo').value
         };
-        
+
         const profiles = JSON.parse(localStorage.getItem('officeProfiles') || '{}');
         profiles[currentProfile] = profile;
         localStorage.setItem('officeProfiles', JSON.stringify(profiles));
-        
+
         alert(`Office profile "${currentProfile}" updated successfully!`);
         loadOfficeProfileList();
       }
@@ -4591,9 +4916,9 @@ This is an unsigned proposal for review. Customer should review all tier options
     function loadOfficeProfile() {
       const select = document.getElementById('officeProfileSelect');
       const profileName = select.value;
-      
+
       if (!profileName) return;
-      
+
       const officeData = {
         'Main Office - Rancho Cordova': {
           companyName: '3D Technology Services',
@@ -4628,26 +4953,26 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyLogo: 'https://www.3dtsispecials.com/images/logo.png'
         }
       };
-      
+
       const profiles = JSON.parse(localStorage.getItem('officeProfiles') || '{}');
       const profile = profiles[profileName] || officeData[profileName];
-      
+
       if (profile) {
         document.getElementById('companyName').value = profile.companyName || '';
         document.getElementById('companyPhone').value = profile.companyPhone || '';
         document.getElementById('companyWebsite').value = profile.companyWebsite || '';
         document.getElementById('companyAddress').value = profile.companyAddress || '';
         document.getElementById('companyLicenses').value = profile.companyLicenses || '';
-        
+
         if (profile.companyLogo) {
           document.getElementById('companyLogo').value = profile.companyLogo;
           previewLogo();
         }
-        
+
         persistentFields.forEach(field => {
           localStorage.setItem(field, profile[field] || '');
         });
-        
+
         localStorage.setItem('currentProfile', profileName);
       }
     }
@@ -4655,21 +4980,21 @@ This is an unsigned proposal for review. Customer should review all tier options
     function deleteOfficeProfile() {
       const select = document.getElementById('officeProfileSelect');
       const profileName = select.value;
-      
+
       if (!profileName) {
         alert('Please select an office profile to delete.');
         return;
       }
-      
+
       if (confirm(`Are you sure you want to delete the "${profileName}" office profile? This cannot be undone.`)) {
         const profiles = JSON.parse(localStorage.getItem('officeProfiles') || '{}');
         delete profiles[profileName];
         localStorage.setItem('officeProfiles', JSON.stringify(profiles));
-        
+
         if (localStorage.getItem('currentProfile') === profileName) {
           localStorage.removeItem('currentProfile');
         }
-        
+
         alert(`Office profile "${profileName}" deleted successfully!`);
         loadOfficeProfileList();
       }
@@ -4679,9 +5004,9 @@ This is an unsigned proposal for review. Customer should review all tier options
       const profiles = JSON.parse(localStorage.getItem('officeProfiles') || '{}');
       const select = document.getElementById('officeProfileSelect');
       const currentProfile = localStorage.getItem('currentProfile');
-      
+
       select.innerHTML = '<option value="">-- Select Saved Office --</option>';
-      
+
       // Add default offices
       const defaultOffices = [
         'Main Office - Rancho Cordova',
@@ -4689,7 +5014,7 @@ This is an unsigned proposal for review. Customer should review all tier options
         'Nevada Office - Sparks',
         'Idaho Office - McCall'
       ];
-      
+
       defaultOffices.forEach(office => {
         const option = document.createElement('option');
         option.value = office;
@@ -4700,7 +5025,7 @@ This is an unsigned proposal for review. Customer should review all tier options
         }
         select.appendChild(option);
       });
-      
+
       // Add custom profiles
       Object.keys(profiles).sort().forEach(profileName => {
         if (!defaultOffices.includes(profileName)) {
@@ -4735,17 +5060,17 @@ This is an unsigned proposal for review. Customer should review all tier options
           }
         }
       });
-      
+
       // If no saved logo, show the default 3D TSI logo
       const logoField = document.getElementById('companyLogo');
       if (logoField && logoField.value) {
         previewLogo();
       }
-      
+
       // Set today's date
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('proposalDate').value = today;
-      
+
       // Load office profiles
       loadOfficeProfileList();
     });
@@ -4761,4 +5086,5 @@ This is an unsigned proposal for review. Customer should review all tier options
     });
   </script>
 </body>
+
 </html>
