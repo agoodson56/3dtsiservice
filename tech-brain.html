@@ -243,6 +243,61 @@
             border-bottom: 1px_dotted var(--gold-primary);
             display: inline-block;
         }
+
+        /* Text Input Area */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            width: 90%;
+        }
+
+        .text-input {
+            flex: 1;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(201, 168, 97, 0.5);
+            color: #fff;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        /* Drop Zone */
+        .drop-zone {
+            border: 2px dashed rgba(201, 168, 97, 0.4);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            color: var(--text-secondary);
+            margin: 0 auto 20px;
+            max-width: 600px;
+            width: 90%;
+            transition: all 0.3s;
+            background: rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .drop-zone.dragover {
+            border-color: var(--gold-primary);
+            background: rgba(201, 168, 97, 0.1);
+            color: var(--gold-primary);
+        }
+
+        .file-preview {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--gold-primary);
+            display: none;
+        }
     </style>
 </head>
 
@@ -263,6 +318,19 @@
         <p class="status-text" id="status">Tap the microphone to speak...</p>
 
         <div class="transcript-box" id="transcript"></div>
+
+        <!-- Text Input Section -->
+        <div class="input-group">
+            <input type="text" id="textInput" class="text-input" placeholder="Type or paste your question here...">
+            <button class="btn" id="sendBtn">Send</button>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div class="drop-zone" id="dropZone">
+            <p>Drag & Drop logs or images here (Max 20MB)</p>
+            <div class="file-preview" id="filePreview"></div>
+            <input type="file" id="fileInput" style="display: none;">
+        </div>
 
         <div class="controls">
             <button class="btn" id="stopBtn" style="display:none;">Stop Speaking</button>
@@ -339,6 +407,15 @@
         const transcriptBox = document.getElementById('transcript');
         const modal = document.getElementById('settingsModal');
         const stopBtn = document.getElementById('stopBtn');
+        const textInput = document.getElementById('textInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const filePreview = document.getElementById('filePreview');
+
+        // File State
+        let currentFile = null;
+        let pcmData = null; // For future usage if needed
 
         // --- Initialization ---
         function init() {
@@ -426,7 +503,26 @@
 
             async function performRequest(modelToUse) {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelToUse}:generateContent?key=${apiKey}`;
-                const payload = { contents: [{ parts: [{ text: SYSTEM_PROMPT + "\n\nUser Question: " + userQuery }] }] };
+
+                // Build Parts
+                let parts = [{ text: SYSTEM_PROMPT + "\n\nUser Question: " + (userQuery || "Analyze this file.") }];
+
+                if (currentFile) {
+                    if (currentFile.type.startsWith('image/')) {
+                        // Image Handling
+                        parts.push({
+                            inline_data: {
+                                mime_type: currentFile.mediaType,
+                                data: currentFile.data
+                            }
+                        });
+                    } else {
+                        // Text Handling
+                        parts[0].text += `\n\n[ATTACHED FILE CONTENT]:\n${currentFile.data}`;
+                    }
+                }
+
+                const payload = { contents: [{ parts: parts }] };
 
                 const response = await fetch(url, {
                     method: 'POST',
@@ -457,7 +553,13 @@
                 const aiText = data.candidates[0].content.parts[0].text;
 
                 // Display
-                transcriptBox.innerHTML += `<br><br><strong style="color:var(--gold-primary)">Brain:</strong> ${formatText(aiText)}`;
+                const fileMsg = currentFile ? `<br><i>[Analyzed ${currentFile.name}]</i>` : '';
+                transcriptBox.innerHTML += `${fileMsg}<br><br><strong style="color:var(--gold-primary)">Brain:</strong> ${formatText(aiText)}`;
+
+                // Clear File after success
+                currentFile = null;
+                filePreview.style.display = 'none';
+                filePreview.textContent = '';
 
                 // Speak
                 micButton.classList.remove('processing');
@@ -564,6 +666,91 @@
         stopBtn.addEventListener('click', stopAudio);
 
         // Close modal on click outside (optional, but keeping it strict for now to ensure key entry)
+
+        // --- Text Input Handlers ---
+        function handleTextSubmit() {
+            const text = textInput.value.trim();
+            if (text) {
+                // UI Feedback
+                transcriptBox.innerHTML = `<strong>You:</strong> ${text}`;
+                transcriptBox.classList.add('active');
+                statusText.textContent = "Processing...";
+                micButton.classList.add('processing');
+
+                // Stop any previous audio/listening
+                stopAudio();
+                if (isListening && recognition) recognition.stop();
+
+                askGemini(text);
+                textInput.value = '';
+            }
+        }
+
+        sendBtn.addEventListener('click', handleTextSubmit);
+        textInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleTextSubmit();
+        });
+
+        textInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleTextSubmit();
+        });
+
+        // --- File Handling ---
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            handleFile(e.dataTransfer.files[0]);
+        });
+
+        function handleFile(file) {
+            if (!file) return;
+
+            // Safety limit (20MB)
+            if (file.size > 20 * 1024 * 1024) {
+                alert("File is too large. Please use files under 20MB.");
+                return;
+            }
+
+            const isImage = file.type.startsWith('image/');
+            const reader = new FileReader();
+
+            reader.onload = (e) => {
+                let rawData = e.target.result;
+
+                if (isImage) {
+                    // Remove Data URL prefix for API
+                    rawData = rawData.split(',')[1];
+                    currentFile = { type: 'image', mediaType: file.type, data: rawData, name: file.name };
+                } else {
+                    // Check for binary content marker roughly
+                    if (rawData.includes('\0')) {
+                        alert("Binary files (exe, bin) are not supported. Please upload text logs or images.");
+                        return;
+                    }
+                    currentFile = { type: 'text', data: rawData, name: file.name };
+                }
+
+                filePreview.textContent = `Attached: ${file.name}`;
+                filePreview.style.display = 'block';
+                statusText.textContent = "File attached. Ask a question or click Send.";
+            };
+
+            if (isImage) {
+                reader.readAsDataURL(file);
+            } else {
+                reader.readAsText(file);
+            }
+        }
 
         // Init
         document.addEventListener('DOMContentLoaded', init);
