@@ -1292,7 +1292,8 @@
     <div class="input-panel">
       <!-- HEADER -->
       <div class="app-header">
-        <img src="logo222444.png" alt="Company Logo" class="header-logo" id="logoPreview" style="display: block;">
+        <img src="media/logo222444.png" alt="Company Logo" class="header-logo" id="logoPreview" style="display: block;"
+          onerror="console.error('Logo load error:', this.src)">
         <h1 class="app-title">Multi-System SLA Proposal Generator</h1>
         <p class="app-subtitle">Professional Service Level Agreement Builder</p>
       </div>
@@ -1325,7 +1326,7 @@
       <div class="form-grid">
         <div class="form-group full-width">
           <label>Company Logo URL</label>
-          <input type="url" id="companyLogo" value="logo222444.png" placeholder="https://example.com/logo.png"
+          <input type="url" id="companyLogo" value="media/logo222444.png" placeholder="https://example.com/logo.png"
             oninput="previewLogo()">
           <div class="helper-text">Paste a URL to your company logo</div>
         </div>
