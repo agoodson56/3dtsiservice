@@ -157,6 +157,10 @@
             padding: 20px;
             border-radius: 8px;
             min-height: 100px;
+            max-height: 50vh;
+            /* Allow scrolling */
+            overflow-y: auto;
+            /* Enable vertical scroll */
             margin-bottom: 20px;
             text-align: left;
             font-size: 0.95rem;
@@ -524,6 +528,7 @@
                     statusText.textContent = "Listening... (3s silence to send)";
                     transcriptBox.innerHTML = `<strong>You:</strong> ${currentTranscript}`;
                     transcriptBox.classList.add('active');
+                    transcriptBox.scrollTop = transcriptBox.scrollHeight; // Auto-scroll
 
                     // Set 3-second silence timer
                     silenceTimer = setTimeout(() => {
@@ -611,6 +616,7 @@
                 // Display
                 const fileMsg = currentFile ? `<br><i>[Analyzed ${currentFile.name}]</i>` : '';
                 transcriptBox.innerHTML += `${fileMsg}<br><br><strong style="color:var(--gold-primary)">Brain:</strong> ${formatText(aiText)}`;
+                transcriptBox.scrollTop = transcriptBox.scrollHeight;
 
                 // Clear File after success
                 currentFile = null;
@@ -730,6 +736,7 @@
                 // UI Feedback
                 transcriptBox.innerHTML = `<strong>You:</strong> ${text}`;
                 transcriptBox.classList.add('active');
+                transcriptBox.scrollTop = transcriptBox.scrollHeight; // Auto-scroll
                 statusText.textContent = "Processing...";
                 micButton.classList.add('processing');
 
