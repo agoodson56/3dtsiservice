@@ -2393,14 +2393,49 @@
       }
     }
 
-    // Force clear old logo from legacy usage
+    // Force clear old logo from legacy usage and sanitize saved profiles
     document.addEventListener('DOMContentLoaded', () => {
+      // 1. Clean direct key if it matches legacy URL
       const savedLogo = localStorage.getItem('companyLogo');
+      // Check for specific old domain to avoid clearing valid user customizations
       if (savedLogo && savedLogo.includes('3dtsispecials.com')) {
+        console.log('Cleaning legacy logo from localStorage');
         localStorage.removeItem('companyLogo');
-        document.getElementById('companyLogo').value = 'media/logo222444.png';
-        document.getElementById('logoPreview').src = 'media/logo222444.png';
       }
+
+      // 2. Clean saved profiles
+      try {
+        const profilesStr = localStorage.getItem('officeProfiles');
+        if (profilesStr) {
+          let profiles = JSON.parse(profilesStr);
+          let modified = false;
+          Object.keys(profiles).forEach(key => {
+            // If profile has the old hardcoded internal URL, update it.
+            // We check for the specific domain to avoid overwriting valid external URLs user might have added.
+            if (profiles[key].companyLogo && profiles[key].companyLogo.includes('3dtsispecials.com')) {
+              console.log(`Fixing legacy logo in profile: ${key}`);
+              profiles[key].companyLogo = 'media/logo222444.png';
+              modified = true;
+            }
+          });
+          if (modified) {
+            localStorage.setItem('officeProfiles', JSON.stringify(profiles));
+          }
+        }
+      } catch (e) {
+        console.error('Error cleaning profiles:', e);
+      }
+
+      // 3. Force current UI to match if it somehow still got populated with bad data
+      setTimeout(() => {
+        const currentEl = document.getElementById('companyLogo');
+        const previewEl = document.getElementById('logoPreview');
+        if (currentEl && currentEl.value.includes('3dtsispecials.com')) {
+          console.log('Force-correcting logo field value');
+          currentEl.value = 'media/logo222444.png';
+          if (previewEl) previewEl.src = 'media/logo222444.png';
+        }
+      }, 500); // 500ms delay to ensure it runs after other load scripts
     });
 
     // ============================================
