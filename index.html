@@ -4,26 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Technology Services | Specials Portal</title>
+    <title>3D Technology Services | Enterprise Systems Integration</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Sora:wght@200;300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <style>
         :root {
-            --black-deep: #000000;
-            --black-rich: #0a0a0a;
-            --black-soft: #111111;
-            --black-medium: #1a1a1a;
-            --gold-primary: #c9a961;
-            --gold-light: #d4b876;
-            --gold-muted: #a08a4c;
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.7);
-            --text-muted: rgba(255, 255, 255, 0.4);
-            --border-subtle: rgba(201, 168, 97, 0.15);
-            --border-accent: rgba(201, 168, 97, 0.4);
+            --primary: #0a0906;
+            --secondary: #0f0d0a;
+            --tertiary: #151310;
+            --accent: #c9a227;
+            --accent-light: #e8c547;
+            --accent-dark: #8b7020;
+            --text: #ffffff;
+            --text-muted: #c9a227;
+            --text-dim: #a68a1f;
+            --gradient-gold: linear-gradient(135deg, #e8c547 0%, #c9a227 50%, #8b7020 100%);
+            --card-bg: rgba(15, 13, 10, 0.95);
+            --border: rgba(201, 162, 39, 0.4);
+            --border-dim: rgba(201, 162, 39, 0.15);
         }
 
         * {
@@ -37,176 +38,1005 @@
         }
 
         body {
-            font-family: 'Sora', sans-serif;
-            background: var(--black-deep);
-            color: var(--text-primary);
-            min-height: 100vh;
-            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--primary);
+            color: var(--text);
             line-height: 1.6;
-            font-weight: 300;
+            overflow-x: hidden;
         }
 
-        .bg-pattern {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-            display: none;
-            background-image:
-                linear-gradient(var(--gold-primary) 1px, transparent 1px),
-                linear-gradient(90deg, var(--gold-primary) 1px, transparent 1px);
-            background-size: 80px 80px;
-        }
-
+        /* Subtle Background */
         .bg-gradient {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 1;
-            pointer-events: none;
             background:
-                radial-gradient(ellipse at 20% 0%, rgba(201, 168, 97, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 100%, rgba(201, 168, 97, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 0%, rgba(201, 162, 39, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(201, 162, 39, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .accent-line {
+        /* Typography Classes */
+        .serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .serif-display {
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
+        }
+
+        .gold-text {
+            color: var(--accent);
+        }
+
+        .italic {
+            font-style: italic;
+        }
+
+        /* Navigation */
+        nav {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-            z-index: 100;
-            opacity: 0.6;
+            right: 0;
+            z-index: 1000;
+            padding: 0;
+            background: rgba(10, 9, 6, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-dim);
         }
 
-        .main-container {
-            position: relative;
-            z-index: 10;
-        }
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 20px 48px;
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 3rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 1000;
-            background: linear-gradient(180deg, var(--black-deep) 0%, rgba(0, 0, 0, 0.9) 60%, transparent 100%);
-            backdrop-filter: blur(20px);
         }
 
-        .logo-container {
+        .logo {
             display: flex;
             align-items: center;
-            gap: 16px;
-        }
-
-        .logo-container img {
-            height: 38px;
-            filter: brightness(1.1);
-        }
-
-        .logo-divider {
-            width: 1px;
-            height: 24px;
-            background: linear-gradient(180deg, transparent, var(--gold-primary), transparent);
-        }
-
-        .logo-text {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--gold-primary);
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-        }
-
-        nav {
-            display: flex;
-            gap: 40px;
-            align-items: center;
-        }
-
-        nav a {
-            color: var(--text-secondary);
             text-decoration: none;
-            font-size: 0.75rem;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            text-decoration: none;
             font-weight: 400;
-            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--gold-primary);
-        }
-
-        .admin-toggle {
-            background: transparent;
-            padding: 10px 24px;
-            border: 1px solid var(--border-accent);
-            color: var(--gold-primary);
-            font-family: 'Sora', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .admin-toggle:hover {
-            background: var(--gold-primary);
-            color: var(--black-deep);
+        .nav-links a:hover {
+            color: var(--accent);
         }
 
+        .nav-cta {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-phone {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-phone:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            font-family: 'Montserrat', sans-serif;
+            padding: 1rem 2rem;
+            font-weight: 500;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             text-align: center;
-            padding: 140px 24px 80px;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+            z-index: 2;
         }
 
-        .hero-badge {
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-tag {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 8px 20px;
-            border: 1px solid var(--border-subtle);
-            font-size: 0.65rem;
-            font-weight: 500;
-            color: var(--gold-primary);
-            margin-bottom: 40px;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            opacity: 0;
-            animation: fadeIn 0.8s ease 0.2s forwards;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
         }
 
-        .hero-badge::before {
-            content: '';
+        .hero-tag-dot {
             width: 6px;
             height: 6px;
-            background: var(--gold-primary);
+            background: var(--accent);
             border-radius: 50%;
         }
 
-        @keyframes fadeIn {
+        .hero-tag span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .line {
+            display: block;
+        }
+
+        .hero h1 .highlight {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            line-height: 1.9;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 5rem;
+        }
+
+        .hero-metrics {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            padding-top: 4rem;
+            border-top: 1px solid var(--border-dim);
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--accent);
+            line-height: 1;
+            letter-spacing: 2px;
+        }
+
+        .metric-label {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 8rem 3rem;
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-tag-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .section-tag span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .section h2 .highlight {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .section-desc {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-dim);
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            width: 100%;
+        }
+
+        .service-card:hover {
+            border-color: var(--border);
+            background: rgba(201, 162, 39, 0.02);
+        }
+
+        .service-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--accent);
+            opacity: 0.3;
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .service-tag {
+            font-family: 'Montserrat', sans-serif;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid var(--border-dim);
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-tag {
+            border-color: var(--border);
+        }
+
+        /* Approach Section */
+        .approach-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(201, 162, 39, 0.015) 50%, transparent 100%);
+            padding: 8rem 0;
+        }
+
+        .approach-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border: 1px solid var(--border-dim);
+        }
+
+        .approach-card {
+            padding: 4rem 3rem;
+            text-align: center;
+            border-right: 1px solid var(--border-dim);
+            transition: all 0.4s ease;
+        }
+
+        .approach-card:last-child {
+            border-right: none;
+        }
+
+        .approach-card:hover {
+            background: rgba(201, 162, 39, 0.02);
+        }
+
+        .approach-step {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 4.5rem;
+            font-weight: 300;
+            color: var(--accent);
+            opacity: 0.2;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .approach-card:hover .approach-step {
+            opacity: 0.5;
+        }
+
+        .approach-card h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .approach-card p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.9;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            padding: 5rem 0;
+            overflow: hidden;
+        }
+
+        .partners-track-wrapper {
+            position: relative;
+        }
+
+        .partners-track-wrapper::before,
+        .partners-track-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 200px;
+            z-index: 10;
+        }
+
+        .partners-track-wrapper::before {
+            left: 0;
+            background: linear-gradient(90deg, var(--primary) 0%, transparent 100%);
+        }
+
+        .partners-track-wrapper::after {
+            right: 0;
+            background: linear-gradient(-90deg, var(--primary) 0%, transparent 100%);
+        }
+
+        .partners-track {
+            display: flex;
+            gap: 6rem;
+            animation: partnerScroll 45s linear infinite;
+            width: max-content;
+            padding: 2rem 0;
+        }
+
+        @keyframes partnerScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .partner-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-dim);
+            letter-spacing: 4px;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .partner-name:hover {
+            color: var(--accent);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.6s ease;
+            filter: grayscale(100%) brightness(0.6);
+        }
+
+        .project-card:hover img {
+            transform: scale(1.08);
+            filter: grayscale(0%) brightness(0.8);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 9, 6, 0.95) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+        }
+
+        .project-type {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            color: var(--accent);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .project-card h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.25rem;
+        }
+
+        .project-location {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 300;
+        }
+
+        /* What Makes Us Section */
+        .exceptional-section {
+            padding: 10rem 3rem;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .exceptional-section h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .exceptional-section h2 .highlight {
+            display: block;
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .exceptional-section p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.9;
+            max-width: 650px;
+            margin: 0 auto 4rem;
+        }
+
+        .exceptional-metrics {
+            display: flex;
+            justify-content: center;
+            gap: 6rem;
+            padding-top: 4rem;
+            border-top: 1px solid var(--border-dim);
+        }
+
+        .exceptional-metric {
+            text-align: center;
+        }
+
+        .exceptional-metric .value {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .exceptional-metric .label {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--secondary);
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .contact-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .contact-info h3 .highlight {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .contact-info>p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-dim);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--border);
+        }
+
+        .contact-item-icon {
+            font-size: 1.25rem;
+            width: 50px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .contact-item-text span {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .contact-item-text strong {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        .contact-form-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border-dim);
+            padding: 3rem;
+        }
+
+        .form-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .form-header h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-dim);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            padding: 5rem 0 2rem;
+            border-top: 1px solid var(--border-dim);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .footer-column h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-dim);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .footer-licenses {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-licenses span {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        /* AI Assistant */
+        .ai-assistant {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+        }
+
+        .ai-toggle {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .ai-toggle:hover {
+            background: var(--accent-light);
+        }
+
+        .ai-toggle svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary);
+        }
+
+        .ai-toggle .close-icon {
+            display: none;
+        }
+
+        .ai-assistant.open .ai-toggle .chat-icon {
+            display: none;
+        }
+
+        .ai-assistant.open .ai-toggle .close-icon {
+            display: block;
+        }
+
+        .ai-chat-window {
+            position: absolute;
+            bottom: 75px;
+            right: 0;
+            width: 400px;
+            height: 520px;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .ai-assistant.open .ai-chat-window {
+            display: flex;
+            animation: chatSlideUp 0.3s ease;
+        }
+
+        @keyframes chatSlideUp {
             from {
                 opacity: 0;
-                transform: translateY(16px);
+                transform: translateY(20px);
             }
 
             to {
@@ -215,1407 +1045,999 @@
             }
         }
 
-        .hero h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2.8rem, 7vw, 5.5rem);
-            font-weight: 300;
-            line-height: 1.1;
-            margin-bottom: 28px;
-        }
-
-        .hero h1 .line1 {
-            display: block;
-            color: var(--text-primary);
-            opacity: 0;
-            animation: fadeIn 0.8s ease 0.4s forwards;
-        }
-
-        .hero h1 .line2 {
-            display: block;
-            color: var(--gold-primary);
-            font-weight: 400;
-            opacity: 0;
-            animation: fadeIn 0.8s ease 0.6s forwards;
-        }
-
-        .hero-subtitle {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            max-width: 520px;
-            margin-bottom: 56px;
-            font-weight: 300;
-            line-height: 1.8;
-            opacity: 0;
-            animation: fadeIn 0.8s ease 0.8s forwards;
-        }
-
-        .hero-stats {
+        .ai-chat-header {
+            padding: 1.5rem;
+            background: var(--secondary);
+            border-bottom: 1px solid var(--border-dim);
             display: flex;
-            gap: 64px;
-            opacity: 0;
-            animation: fadeIn 0.8s ease 1s forwards;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-value {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 3rem;
-            font-weight: 300;
-            color: var(--gold-primary);
-        }
-
-        .stat-label {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            margin-top: 8px;
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 8px;
-            opacity: 0;
-            animation: fadeIn 0.8s ease 1.2s forwards;
+            gap: 1rem;
         }
 
-        .scroll-indicator span {
-            font-size: 0.6rem;
+        .ai-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .ai-header-text h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .ai-header-text span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
+            letter-spacing: 1px;
+            font-weight: 300;
         }
 
-        .scroll-arrow {
-            width: 16px;
-            height: 16px;
-            border-right: 1px solid var(--gold-muted);
-            border-bottom: 1px solid var(--gold-muted);
-            transform: rotate(45deg);
-            animation: bounce 2s ease-in-out infinite;
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: auto;
         }
 
-        @keyframes bounce {
+        .ai-status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
 
             0%,
             100% {
-                transform: rotate(45deg) translateY(0);
+                opacity: 1;
             }
 
             50% {
-                transform: rotate(45deg) translateY(4px);
+                opacity: 0.5;
             }
         }
 
-        .deal-section {
-            padding: 80px 24px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .deal-card {
-            background: var(--black-soft);
-            border: 1px solid var(--border-subtle);
-            padding: 56px 48px;
-            text-align: center;
-            position: relative;
-        }
-
-        .deal-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-        }
-
-        .deal-badge {
-            display: inline-block;
-            background: var(--gold-primary);
-            color: var(--black-deep);
-            padding: 6px 16px;
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            margin-bottom: 28px;
-        }
-
-        .deal-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.2rem;
-            font-weight: 400;
-            color: var(--text-primary);
-            margin-bottom: 16px;
-        }
-
-        .deal-description {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 40px;
-            max-width: 480px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.7;
-        }
-
-        .countdown-container {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-
-        .countdown-item {
-            background: var(--black-medium);
-            border: 1px solid var(--border-subtle);
-            padding: 20px 24px;
-            min-width: 80px;
-        }
-
-        .countdown-value {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
-            font-weight: 400;
-            color: var(--gold-primary);
-        }
-
-        .countdown-label {
-            font-size: 0.55rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-top: 4px;
-        }
-
-        .deal-cta {
-            display: inline-block;
-            background: var(--gold-primary);
-            color: var(--black-deep);
-            padding: 14px 40px;
-            font-family: 'Sora', sans-serif;
-            font-weight: 500;
-            font-size: 0.7rem;
-            text-decoration: none;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-        }
-
-        .deal-cta:hover {
-            background: var(--gold-light);
-        }
-
-        .search-section {
-            padding: 32px 24px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .search-container {
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 16px 20px 16px 48px;
-            background: var(--black-soft);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-primary);
-            font-family: 'Sora', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 300;
-            outline: none;
-            transition: border-color 0.3s ease;
-        }
-
-        .search-input:focus {
-            border-color: var(--gold-muted);
-        }
-
-        .search-input::placeholder {
-            color: var(--text-muted);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 16px;
-            height: 16px;
-            stroke: var(--gold-muted);
-        }
-
-        .category-filters {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-            padding: 32px 24px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .filter-btn {
-            padding: 8px 20px;
-            background: transparent;
-            border: 1px solid var(--border-subtle);
-            color: var(--text-muted);
-            font-family: 'Sora', sans-serif;
+        .ai-status span {
+            font-family: 'Montserrat', sans-serif;
             font-size: 0.65rem;
-            font-weight: 400;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .filter-btn:hover {
-            border-color: var(--gold-muted);
-            color: var(--gold-primary);
-        }
-
-        .filter-btn.active {
-            background: var(--gold-primary);
-            border-color: var(--gold-primary);
-            color: var(--black-deep);
+            color: #4ade80;
+            letter-spacing: 1px;
             font-weight: 500;
         }
 
-        .services-section {
-            padding: 48px 24px 100px;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 64px;
-        }
-
-        .section-header h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.2rem;
-            font-weight: 400;
-            margin-bottom: 12px;
-            color: var(--text-primary);
-        }
-
-        .section-header p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            font-weight: 300;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-            gap: 20px;
-        }
-
-        .service-card {
-            position: relative;
-            background: var(--black-soft);
-            border: 1px solid var(--border-subtle);
-            padding: 36px;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(24px);
-        }
-
-        .service-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .service-card:hover::before {
-            opacity: 1;
-        }
-
-        .service-card:hover {
-            border-color: var(--border-accent);
-            transform: translateY(-2px);
-        }
-
-        .card-icon {
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, var(--gold-primary), var(--gold-muted));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-        }
-
-        .card-icon svg {
-            width: 22px;
-            height: 22px;
-            stroke: var(--black-deep);
-            stroke-width: 1.5;
-        }
-
-        .card-category {
-            display: inline-block;
-            padding: 3px 10px;
-            background: rgba(201, 168, 97, 0.1);
-            font-size: 0.55rem;
-            font-weight: 500;
-            color: var(--gold-primary);
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            margin-bottom: 14px;
-        }
-
-        .card-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.4rem;
-            font-weight: 500;
-            margin-bottom: 10px;
-            color: var(--text-primary);
-        }
-
-        .card-description {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            line-height: 1.7;
-            margin-bottom: 24px;
-            font-weight: 300;
-        }
-
-        .card-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--gold-primary);
-            font-weight: 500;
-            text-decoration: none;
-            font-size: 0.7rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transition: gap 0.3s ease;
-        }
-
-        .card-link:hover {
-            gap: 12px;
-        }
-
-        .card-link svg {
-            width: 14px;
-            height: 14px;
-            stroke: currentColor;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 80px 24px;
-            grid-column: 1 / -1;
-        }
-
-        .empty-state svg {
-            width: 56px;
-            height: 56px;
-            stroke: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .empty-state h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.4rem;
-            font-weight: 400;
-            margin-bottom: 8px;
-            color: var(--text-secondary);
-        }
-
-        .empty-state p {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        footer {
-            padding: 64px 24px;
-            text-align: center;
-            border-top: 1px solid var(--border-subtle);
-            position: relative;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 160px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-        }
-
-        .footer-logo {
-            height: 32px;
-            margin-bottom: 24px;
-            opacity: 0.9;
-        }
-
-        .footer-tagline {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1rem;
-            color: var(--gold-primary);
-            margin-bottom: 32px;
-            letter-spacing: 0.08em;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-bottom: 32px;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.7rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--gold-primary);
-        }
-
-        .footer-contact {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        .footer-contact a {
-            color: var(--gold-primary);
-            text-decoration: none;
-        }
-
-        .footer-copyright {
-            margin-top: 40px;
-            color: var(--text-muted);
-            font-size: 0.7rem;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.92);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal {
-            background: var(--black-soft);
-            border: 1px solid var(--border-subtle);
-            width: 90%;
-            max-width: 440px;
-            max-height: 90vh;
-            overflow-y: auto;
-            transform: scale(0.96);
-            transition: transform 0.3s ease;
-            position: relative;
-        }
-
-        .modal-overlay.active .modal {
-            transform: scale(1);
-        }
-
-        .modal::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-        }
-
-        .modal-header {
-            padding: 28px 32px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .modal-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.3rem;
-            font-weight: 400;
-            color: var(--text-primary);
-        }
-
-        .modal-close {
-            background: transparent;
-            border: 1px solid var(--border-subtle);
-            width: 36px;
-            height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: border-color 0.3s ease;
-        }
-
-        .modal-close:hover {
-            border-color: var(--gold-muted);
-        }
-
-        .modal-close svg {
-            width: 16px;
-            height: 16px;
-            stroke: var(--text-secondary);
-        }
-
-        .modal-body {
-            padding: 32px;
-        }
-
-        .login-form,
-        .admin-form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            margin-bottom: 8px;
-        }
-
-        .form-group input,
-        .form-group select {
-            width: 100%;
-            padding: 14px 16px;
-            background: var(--black-medium);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-primary);
-            font-family: 'Sora', sans-serif;
-            font-size: 0.85rem;
-            outline: none;
-            transition: border-color 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus {
-            border-color: var(--gold-muted);
-        }
-
-        .submit-btn {
-            background: var(--gold-primary);
-            color: var(--black-deep);
-            padding: 14px 28px;
-            border: none;
-            font-family: 'Sora', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .submit-btn:hover {
-            background: var(--gold-light);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            border: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            padding: 14px 28px;
-            font-family: 'Sora', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 400;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--gold-muted);
-            color: var(--gold-primary);
-        }
-
-        .error-message {
-            color: #c75050;
-            font-size: 0.8rem;
-            padding: 12px;
-            background: rgba(199, 80, 80, 0.1);
-            border: 1px solid rgba(199, 80, 80, 0.3);
-            display: none;
-        }
-
-        .error-message.show {
-            display: block;
-        }
-
-        .success-message {
-            color: var(--gold-primary);
-            font-size: 0.8rem;
-            padding: 12px;
-            background: rgba(201, 168, 97, 0.1);
-            border: 1px solid rgba(201, 168, 97, 0.3);
-            display: none;
-        }
-
-        .success-message.show {
-            display: block;
-        }
-
-        .admin-modal .modal {
-            max-width: 800px;
-        }
-
-        .admin-tabs {
-            display: flex;
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 0 32px;
-        }
-
-        .admin-tab {
-            padding: 16px 24px;
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-family: 'Sora', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 400;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .admin-tab::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: var(--gold-primary);
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .admin-tab:hover {
-            color: var(--text-secondary);
-        }
-
-        .admin-tab.active {
-            color: var(--gold-primary);
-        }
-
-        .admin-tab.active::after {
-            transform: scaleX(1);
-        }
-
-        .tab-content {
-            display: none;
-            padding: 32px;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .form-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 8px;
-        }
-
-        .admin-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-height: 360px;
-            overflow-y: auto;
-        }
-
-        .admin-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 16px;
-            background: var(--black-medium);
-            border: 1px solid var(--border-subtle);
-            transition: border-color 0.3s ease;
-        }
-
-        .admin-item:hover {
-            border-color: var(--border-accent);
-        }
-
-        .admin-item-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--gold-primary), var(--gold-muted));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .admin-item-icon svg {
-            width: 18px;
-            height: 18px;
-            stroke: var(--black-deep);
-        }
-
-        .admin-item-content {
+        .ai-chat-messages {
             flex: 1;
-            min-width: 0;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
         }
 
-        .admin-item-title {
-            font-weight: 500;
+        .ai-message {
+            max-width: 85%;
+            padding: 1rem 1.25rem;
+            font-family: 'Montserrat', sans-serif;
             font-size: 0.9rem;
-            margin-bottom: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            font-weight: 300;
+            line-height: 1.7;
         }
 
-        .admin-item-category {
-            font-size: 0.65rem;
-            color: var(--gold-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+        .ai-message.bot {
+            background: var(--secondary);
+            border: 1px solid var(--border-dim);
+            align-self: flex-start;
         }
 
-        .admin-item-actions {
+        .ai-message.user {
+            background: var(--accent);
+            color: var(--primary);
+            align-self: flex-end;
+            font-weight: 400;
+        }
+
+        .ai-message.typing {
             display: flex;
             gap: 6px;
+            padding: 1rem 1.5rem;
         }
 
-        .admin-item-btn {
-            padding: 8px;
+        .ai-message.typing span {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: typingBounce 1.4s ease-in-out infinite;
+        }
+
+        .ai-message.typing span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .ai-message.typing span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingBounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+
+            30% {
+                transform: translateY(-6px);
+                opacity: 1;
+            }
+        }
+
+        .ai-quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0 1.5rem 1rem;
+        }
+
+        .ai-quick-btn {
+            font-family: 'Montserrat', sans-serif;
+            padding: 0.5rem 1rem;
             background: transparent;
-            border: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
             cursor: pointer;
             transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: 500;
         }
 
-        .admin-item-btn:hover {
-            border-color: var(--gold-muted);
-            color: var(--gold-primary);
+        .ai-quick-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
         }
 
-        .admin-item-btn.delete:hover {
-            border-color: #c75050;
-            color: #c75050;
+        .ai-chat-input {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-dim);
+            display: flex;
+            gap: 0.75rem;
+            background: var(--secondary);
         }
 
-        .admin-item-btn svg {
-            width: 14px;
-            height: 14px;
+        .ai-chat-input input {
+            flex: 1;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-dim);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
         }
 
-        .toast {
-            position: fixed;
-            bottom: 32px;
-            right: 32px;
-            padding: 14px 24px;
-            background: var(--black-soft);
-            border: 1px solid var(--gold-muted);
-            color: var(--gold-primary);
-            font-size: 0.8rem;
+        .ai-chat-input input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .ai-chat-input button {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border: none;
+            cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 12px;
-            z-index: 3000;
-            transform: translateY(80px);
-            opacity: 0;
+            justify-content: center;
             transition: all 0.3s ease;
         }
 
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
+        .ai-chat-input button:hover {
+            background: var(--accent-light);
         }
 
-        .toast svg {
+        .ai-chat-input button svg {
             width: 18px;
             height: 18px;
-            stroke: currentColor;
+            fill: var(--primary);
         }
 
-        .loading-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--black-deep);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
+        /* Responsive */
+        @media (max-width: 1200px) {
 
-        .loading-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .loader {
-            width: 48px;
-            height: 48px;
-            border: 1px solid var(--border-subtle);
-            border-top-color: var(--gold-primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .loading-text {
-            margin-top: 24px;
-            font-size: 0.65rem;
-            color: var(--gold-muted);
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--black-deep);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--gold-muted);
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 16px 20px;
-                flex-direction: column;
-                gap: 16px;
+            .services-grid,
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            nav {
-                gap: 16px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .hero {
-                padding: 140px 20px 60px;
-            }
-
-            .hero-stats {
-                flex-direction: column;
-                gap: 32px;
-            }
-
-            .services-section {
-                padding: 32px 16px 64px;
-            }
-
-            .services-grid {
+            .approach-grid {
                 grid-template-columns: 1fr;
             }
 
-            .category-filters {
-                padding: 20px 16px;
+            .approach-card {
+                border-right: none;
+                border-bottom: 1px solid var(--border-dim);
             }
 
-            .modal-body {
-                padding: 24px 20px;
+            .approach-card:last-child {
+                border-bottom: none;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-metrics,
+            .exceptional-metrics {
+                flex-wrap: wrap;
+                gap: 3rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            .section {
+                padding: 5rem 1.5rem;
+            }
+
+            .services-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-metrics,
+            .exceptional-metrics {
+                flex-direction: column;
+                gap: 2rem;
             }
 
             .form-row {
                 grid-template-columns: 1fr;
             }
 
-            .admin-tabs {
-                flex-wrap: wrap;
-                padding: 0 20px;
+            .footer-grid {
+                grid-template-columns: 1fr;
             }
 
-            .countdown-container {
-                flex-wrap: wrap;
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
             }
 
-            .deal-section {
-                padding: 48px 16px;
+            .footer-licenses {
+                flex-direction: column;
+                gap: 0.5rem;
             }
 
-            .deal-card {
-                padding: 36px 20px;
+            .ai-chat-window {
+                width: calc(100vw - 2rem);
+                right: -1rem;
+                height: 60vh;
             }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
         }
     </style>
 </head>
 
 <body>
-    <div id="loadingScreen" class="loading-screen" style="display: none;">
-        <div class="spinner"></div>
-    </div>
-
-    <div class="bg-pattern"></div>
+    <!-- Background -->
     <div class="bg-gradient"></div>
-    <div class="accent-line"></div>
 
-    <div class="main-container">
-        <header>
-            <div class="logo-container">
-                <a href="index.html">
-                    <img src="https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png"
-                        alt="3D Technology Services">
-                </a>
-                <div class="logo-divider"></div>
-                <span class="logo-text">Executive Service</span>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAABDCAMAAABwbuo+AAABAGlDQ1BpY2MAABiVY2BgPMEABCwGDAy5eSVFQe5OChGRUQrsDxgYgRAMEpOLCxhwA6Cqb9cgai/r4lGHC3CmpBYnA+kPQKxSBLQcaKQIkC2SDmFrgNhJELYNiF1eUlACZAeA2EUhQc5AdgqQrZGOxE5CYicXFIHU9wDZNrk5pckIdzPwpOaFBgNpDiCWYShmCGJwZ3AC+R+iJH8RA4PFVwYG5gkIsaSZDAzbWxkYJG4hxFQWMDDwtzAwbDuPEEOESUFiUSJYiAWImdLSGBg+LWdg4I1kYBC+wMDAFQ0LCBxuUwC7zZ0hHwjTGXIYUoEingx5DMkMekCWEYMBgyGDGQCm1j8/yRb+6wAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACJVBMVEX///9Vd2Z3mYh3iIhmiIhmiHdEZmZEVVVmmYhVZma7zIiqu4iZqoh3mXdEd3eZzJm7zHeqzIiZu4gRRETd3Wb/3UTu3UTu3VXMzHciiHeqzHfu3WbM3XdEZlUARFVVmXfuzET/3TO73XeIqogAMzMid3e7u1X/zESIu4gRVVV3iFXdqiLuqiLduzPuuzPuzDMRRFVEd2bMqjP/zDMiVVURZmaZmTPMmSK7mSLMqiLduyKZu2ZmiFXMmRG7mRG7zGYziHcAREQzd2a7mTPuuyL/uyLMu0QAM0QRZlWZmURVmWZViFUzd1XdmSKImUQiZlWIiES7iBG7iCJmd0SZiDMAIjOZdyKqdxGZdxFmZjN3d0SqiCKqiBEiVUREZkRVZjOIdzNEZjNVZkRmdzOIdyKqdyJ3dzMAVVURVUQzVUQRM0RVd3dmd3d3qpmqzJmZzKqIu5l3u6oiVWZ3u4jd3VXdzFVmqnciZnf/3VUAiJkRiJkRmZkRVWYiiIgRiIh3qne7qjMzZlWqu2ZEd1XuqjOqqkQiiJkimZkid4gzZkRVd1WqmTN3iEQimaozqqoziJlEiFUzmaoiZmYRZncid2YziGZVd0QzVVV3dyJ3mWYAVWYAiIgRd4hEiHcAd4hEmYiZu3fuzFX/uzN3mZmIqplEqplViIiZu5m73YjMzIjdzGaqqlXM3YiZiER3mVVmdyLdmRF3ZjNmZkQRIjMzZmYzZncAmZnZqIiRAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAHdElNRQfqAQYWOQ0LnsrtAAAIP0lEQVR42u2ajXvTRBzHszGkTkVrGVPcCpNNDMEtsJask1UKlYFzbq2YdC5LB+u6TRgqirikDurLahFUpiKvvqLi+xv07/Mul5e7vTVt2HP1efp91iVN7n7N75N7/d0xTFVVVVUVFdXUrllTB7QWyT51dBF8au4h7K2r8+i3ytXatffSRoJUW+9W993/AMZm/YPurD1U7324toY2FYbxeTY0uNTGxke8Hsvgo5vc2mt8rMlb20wbjH/zlhZXamiBvjy+1agArW1PbAOXXNjT2TQ9SZsMu53bwbnSU+0dwJUmD49A79zlzhyw1wnobNgaoAsmuJsThC4XEgQh1N3R2fB0EIHeIwg9Ydf2Ghqe2UuVS2Tffs4VF109XPTZA/t6ocGDh1yCBgoLXHtn+3N+mmDYPSHXfsDXzHGhPh7Ya31+f78be2HLHvcCSxPMwKAgxNwqHo8Bh16Ejvj6uoR4aYIWFpMWhMM0G5mXAqIkSQn3AkaGIBj+5WGpDMly3CothuLiSCs9ML2KKIp3gUsiIYpJHzA4Mlou2Hic4BIbHg346IHxDSiKcuQuKHlUGYmAJoZVjii2imbTUySTYylIhgAjj6cpcmF8ft4Wq8s4N7+uJN786Dn8wJFe/8SE36//m3AiP0rHBpKiJONk4vL4UZpgKkR8ZDI5LpFgxKkqGKDWkRQBZlgaHXmF9kNVhNgxoirJ0hjVYcxyaj527HiJgpPI5uMLsjkPHwAwMaImKTxtCEtp+kSpetXDMOtewy54vSdOvL7X8SCNTeMFJialaHbWy+rkG29uBGp0rI2n3jrNMOu9jW9bV4BObZ4AxmZUVSuqTOAwPjWRpTTre0dzkLFkzcy6AJM5s62lpNhSx9ksaBLa3m3AsrW078/ywJgT79TMe10YGL2zDq4CFf23XIAJHvo/2u1QMIQixNIsYND2QTTabcVVhHh6ElycA2ByUMs9KLzzIYxWYGAkMc/PWndzmmEipxl2cthnBeWWSKpq5XPphVPksPOgSkySkgCBH4UwBEH3MSaNJyOOf/LgIAkmHeBdvNjVEn9OKCkWAV7wFGCQ6RM48q07BtO77yM8jCMnxthKHMWw50sDMyyl4EQpOIjHdmRwEYaaLnxcXJ/wnwr9dt64lFD4totOcpasCzkXYAYOh2OyDP6Wkh5/IQuMLA3x4K3P4289bgzRLjhpDz9jz+NMY5I44J9bpabXRRPTmhdXjNFIYL5HzmsSCigwEzuFfrxjERVYYHJzueLKfL6AaZrNOMhWjlxwYSJKKiWKYooI1JhxG3gQxWECDGhiQIkJLu5YnP7ixBe7MDCg2b5ENd67LBg2kM3ms19O5afyCzWVz+bz2eZRcl6ThsPUeSIMLkuXnXcswSvdHFGTshUJplgkhr86IGJg4GgMtCb8vv39RHWAPTijXpu5BjSzgtTrmRsHopwQxkFnVHDnGhg068KTL2nr2lJ3lrr41fXVJMdewquSUWnYPgGvSrKYhZ21k2Fv29ffbNkhWGBAk3WUr8Rhb3EFBsnOepSFNWmwHwMTjh/Wa1KOuYDpYi53kRRIctpz4tvvQE0K26CVyGkGtpR2TtRy2qcLzpxedNNXOygwN84S8xppCMwVe/WOxQYjDAadWaup9TZ2RvttMHBURHFmXePx1NV9Pz3tWbRBpXZ6Bd2crls77W0nR7gwdOInhmhdPaErP/zomb5JaAlrN3/yNm1sIeyBARCcY9HS9C1T9bdKUn39z79gjsQlSRwBfmT24KOYLmHXr5scGPutaUMjmJtz2HK3LIk0w+D8mcbyN7B0RnuwQUdiiAdg5n8n1nrh6rNTa+14Nx+T6dYk9o+OhpZOXfauFP2ss6g6oiGMC5pALtwcIAhctAMl3wa0vK2Obi5EckErd7QUPMR1c1x/KBRatD8lFBJWUIjDe2VQkRJJHygwV/tC5O4PoQekXdESJryBSaRhzaQle5rvZitLDJSXxJ+TcJQaHOT+WmlCjqI7YXgSDoeN7+GFMR9QXhIp58GKVZD/nOB+Wwx0A7xf6EcvMQssU7C4JFJKhGKBYTLbQ6WFXBZ7obuRGNO5MDwRsi0XC+SS91FdHZjfLcBtLLESt7LYW1p0KolUchK5AUO2XXEErBx78WEdi/j3VIQql0jzsDw8Xs5GFiQUiUgNTfmM5cJAGnrm0qCYVnw83fVH3z9udwuJqcvJER+fQfZgaMvYPlSuUqlkftKfoYoFgFGG3CmpjLAT9tvtHRhzafBIPsD6qa9W/8uygeK7X4psjMmcxkBnXJmDO2zYzEnaWIBO3r595zapO1C3l9LCO3fmF7kQsBOWo3naPKqqqqqqqqrq/yG0gIMOxld40E+x44x93czELE5uXYH/Nc1KSKS1EhhHN4unq0oGOsAYCy9agQCiFuD5LAOfXl+bsZzXP3quGdXIYniPvmhEQg3RUwtWAg0l0FTrpytPGoO9bhOW4aMBA71qzfQX+VlgNHNbm6aa7pkpNNKOah7MAmaRo+398jLKN1yus55TX7srGAVdNQuDZpcK/Cu6ZCG17aFvqEbpJODBzGCsDqpapdYk4/WTJQY+re4QfHDwb8a4iYMB90GKOcM/m5FWUK2vBhcTooY1UlZhK1QqGfTk5vOic9UApqJXqoPBmxjkq5HV/MYwVkbVrleoRBR0zAW78UIJ5uChQJvAcmAYVORRm6mqpl9Gm6mi9hGVHCPZDNalIMfNAgPvaKrZ5xSswlgoMGYTbXeCc1bfVJGyulL0tnVHZ9H1Wfw+nky1ioTR5lqbi1EbYzg8q6edM+m8Y1uye+uK7ZOqqqoqB/oPabi1LFnKDB0AAAAedEVYdGljYzpjb3B5cmlnaHQAR29vZ2xlIEluYy4gMjAxNqwLMzgAAAAUdEVYdGljYzpkZXNjcmlwdGlvbgBzUkdCupBzBwAAAABJRU5ErkJggg=="
+                    alt="3D Technology Services">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#approach">Approach</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="tel:9168599111" class="nav-phone">(916) 859-9111</a>
+                <a href="division9/index.html" class="btn btn-outline"
+                    style="border-color:var(--accent); color:var(--accent); margin-right:10px;">Service Department</a>
+                <a href="#contact" class="btn btn-primary">Request Quote</a>
             </div>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="#servicesGrid">Services</a>
-                <a href="why3d.html">About</a>
-                <a href="customer.html">Contact</a>
-                <button class="admin-toggle" id="adminToggle">Admin Access</button>
-            </nav>
-        </header>
+        </div>
+    </nav>
 
-        <section class="hero">
-            <div class="hero-badge"><span>Exclusive Access</span></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <div class="hero-tag-dot"></div>
+                <span>Trusted Since 1998</span>
+            </div>
             <h1>
-                <span class="line1">What Makes Us</span>
-                <span class="line2">Exceptional</span>
+                <span class="line">Enterprise Technology</span>
+                <span class="line"><span class="highlight">Integration</span></span>
             </h1>
-            <p class="hero-subtitle">Discover the exclusive services and solutions that set 3D Technology Services
-                apart. Your gateway to cutting-edge technology excellence.</p>
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <div class="stat-value" id="serviceCount">0</div>
-                    <div class="stat-label">Special Services</div>
+            <p class="hero-description">
+                We design, deliver, and defend mission-critical technology infrastructure for organizations that demand
+                excellence. Turnkey solutions across 11 states.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Start Your Project</a>
+                <a href="#services" class="btn btn-outline">Explore Services</a>
+            </div>
+            <div class="hero-metrics">
+                <div class="metric">
+                    <div class="metric-value">27</div>
+                    <div class="metric-label">Years Excellence</div>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-value" id="categoryCount">0</div>
-                    <div class="stat-label">Categories</div>
+                <div class="metric">
+                    <div class="metric-value">11</div>
+                    <div class="metric-label">States Covered</div>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-value">24/7</div>
-                    <div class="stat-label">Support</div>
+                <div class="metric">
+                    <div class="metric-value">500+</div>
+                    <div class="metric-label">Projects</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">24/7</div>
+                    <div class="metric-label">Support</div>
                 </div>
             </div>
-            <div class="scroll-indicator">
-                <span>Explore</span>
-                <div class="scroll-arrow"></div>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="deal-section">
-            <div class="deal-card">
-                <div class="deal-badge">Limited Time Offer</div>
-                <h2 class="deal-title">Security System Bundle</h2>
-                <p class="deal-description">Get a complete security camera system with professional installation, 30-day
-                    recording, and 24/7 monitoring — all at 20% off this month only!</p>
-                <div class="countdown-container">
-                    <div class="countdown-item">
-                        <div class="countdown-value" id="countdown-days">00</div>
-                        <div class="countdown-label">Days</div>
-                    </div>
-                    <div class="countdown-item">
-                        <div class="countdown-value" id="countdown-hours">00</div>
-                        <div class="countdown-label">Hours</div>
-                    </div>
-                    <div class="countdown-item">
-                        <div class="countdown-value" id="countdown-minutes">00</div>
-                        <div class="countdown-label">Minutes</div>
-                    </div>
-                    <div class="countdown-item">
-                        <div class="countdown-value" id="countdown-seconds">00</div>
-                        <div class="countdown-label">Seconds</div>
-                    </div>
+    <!-- What Makes Us Exceptional -->
+    <section class="exceptional-section">
+        <div class="section-tag">
+            <div class="section-tag-dot"></div>
+            <span>Exclusive Access</span>
+        </div>
+        <h2>
+            What Makes Us
+            <span class="highlight">Exceptional</span>
+        </h2>
+        <p>
+            Discover the exclusive services and solutions that set 3D Technology Services apart. Your gateway to
+            cutting-edge technology excellence.
+        </p>
+        <div class="exceptional-metrics">
+            <div class="exceptional-metric">
+                <div class="value">14</div>
+                <div class="label">Special Services</div>
+            </div>
+            <div class="exceptional-metric">
+                <div class="value">14</div>
+                <div class="label">Categories</div>
+            </div>
+            <div class="exceptional-metric">
+                <div class="value">24/7</div>
+                <div class="label">Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="section-header">
+            <div class="section-tag">
+                <div class="section-tag-dot"></div>
+                <span>Our Services</span>
+            </div>
+            <h2>
+                Complete Technology
+                <span class="highlight">Solutions</span>
+            </h2>
+            <p class="section-desc">
+                End-to-end technology infrastructure under one roof. No finger-pointing, no gaps in coverage.
+            </p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-number">01</div>
+                <h3>Security Systems</h3>
+                <p>Enterprise-grade surveillance, access control, and threat detection solutions.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Video Surveillance</span>
+                    <span class="service-tag">Access Control</span>
+                    <span class="service-tag">VMS</span>
                 </div>
-                <a href="customer.html" class="deal-cta">Claim This Deal</a>
             </div>
-        </section>
-
-        <section class="search-section">
-            <div class="search-container">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.35-4.35" />
-                </svg>
-                <input type="text" class="search-input" id="searchInput" placeholder="Search services...">
+            <div class="service-card">
+                <div class="service-number">02</div>
+                <h3>Structured Cabling</h3>
+                <p>BICSI-certified copper and fiber infrastructure built to the highest standards.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Cat6A</span>
+                    <span class="service-tag">Fiber Optic</span>
+                    <span class="service-tag">Data Center</span>
+                </div>
             </div>
-        </section>
+            <div class="service-card">
+                <div class="service-number">03</div>
+                <h3>Audio & Video</h3>
+                <p>Professional AV solutions for collaboration, communication, and presentation.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Conferencing</span>
+                    <span class="service-tag">Digital Signage</span>
+                    <span class="service-tag">Control</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-number">04</div>
+                <h3>Networking</h3>
+                <p>Enterprise networking including wireless infrastructure and security appliances.</p>
+                <div class="service-tags">
+                    <span class="service-tag">WiFi 6E</span>
+                    <span class="service-tag">Switching</span>
+                    <span class="service-tag">Firewall</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-number">05</div>
+                <h3>Fire & Life Safety</h3>
+                <p>Code-compliant fire alarm and mass notification systems.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Fire Alarm</span>
+                    <span class="service-tag">Mass Notification</span>
+                    <span class="service-tag">Emergency</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-number">06</div>
+                <h3>Service & Support</h3>
+                <p>Proactive monitoring and rapid response maintenance programs.</p>
+                <div class="service-tags">
+                    <span class="service-tag">24/7 Support</span>
+                    <span class="service-tag">Preventive</span>
+                    <span class="service-tag">SLA</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <div class="category-filters" id="categoryFilters"></div>
-
-        <section class="services-section">
+    <!-- Approach Section -->
+    <section class="approach-section" id="approach">
+        <div class="approach-content">
             <div class="section-header">
-                <h2>Our Exclusive Solutions</h2>
-                <p>Tailored technology services designed for your success</p>
+                <div class="section-tag">
+                    <div class="section-tag-dot"></div>
+                    <span>Our Methodology</span>
+                </div>
+                <h2>
+                    The 3D
+                    <span class="highlight">Approach</span>
+                </h2>
+                <p class="section-desc">
+                    A systematic methodology perfected over 27 years of critical deployments.
+                </p>
             </div>
-            <div class="services-grid" id="servicesGrid"></div>
-        </section>
-
-        <footer>
-            <img src="https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png" alt="3D Technology Services"
-                class="footer-logo">
-            <p class="footer-tagline">Design. Deliver. Defend.</p>
-            <div class="footer-links">
-                <a href="index.html">Main Website</a>
-                <a href="#servicesGrid">Services</a>
-                <a href="why3d.html">About Us</a>
-                <a href="customer.html">Contact</a>
-            </div>
-            <p class="footer-contact"><a href="tel:9168599111">(916) 859-9111</a> | <a
-                    href="/cdn-cgi/l/email-protection#93fafdf5fcd3a0f7e7e0fabdf0fcfe"><span class="__cf_email__"
-                        data-cfemail="fa93949c95bac99e8e8993d4999597">[email&#160;protected]</span></a></p>
-            <p class="footer-copyright">© 2025 3D Technology Services. All rights reserved.</p>
-        </footer>
-    </div>
-
-    <div class="modal-overlay" id="loginModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h3 class="modal-title">Admin Access</h3>
-                <button class="modal-close" id="closeLogin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.5">
-                        <path d="M18 6L6 18M6 6l12 12" />
-                    </svg></button>
-            </div>
-            <div class="modal-body">
-                <form class="login-form" id="loginForm">
-                    <div class="error-message" id="loginError"></div>
-                    <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" id="loginPassword" required>
-                    </div>
-                    <button type="submit" class="submit-btn">Authenticate</button>
-                </form>
+            <div class="approach-grid">
+                <div class="approach-card">
+                    <div class="approach-step">01</div>
+                    <h3>Design</h3>
+                    <p>Deep consultation to understand your unique requirements. Custom-engineered solutions with
+                        transparent milestones and clear roadmaps.</p>
+                </div>
+                <div class="approach-card">
+                    <div class="approach-step">02</div>
+                    <h3>Deliver</h3>
+                    <p>Precision execution with pre-staged components. Systematic deployment that minimizes operational
+                        disruption.</p>
+                </div>
+                <div class="approach-card">
+                    <div class="approach-step">03</div>
+                    <h3>Defend</h3>
+                    <p>Active monitoring and proactive maintenance. Peak system performance guaranteed with rapid
+                        response support.</p>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="modal-overlay admin-modal" id="adminModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h3 class="modal-title">Administration</h3>
-                <button class="modal-close" id="closeAdmin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.5">
-                        <path d="M18 6L6 18M6 6l12 12" />
-                    </svg></button>
-            </div>
-            <div class="admin-tabs">
-                <button class="admin-tab active" data-tab="services">Add Service</button>
-                <button class="admin-tab" data-tab="manage">Manage</button>
-                <button class="admin-tab" data-tab="password">Tech Portal Security</button>
-            </div>
-            <div class="tab-content active" id="servicesTab">
-                <form class="admin-form" id="adminForm">
-                    <input type="hidden" id="editingId">
-                    <div class="form-row">
-                        <div class="form-group"><label>Service Name</label><input type="text" id="serviceName" required>
-                        </div>
-                        <div class="form-group"><label>Category</label><input type="text" id="serviceCategory" required>
-                        </div>
-                    </div>
-                    <div class="form-group"><label>Description</label><input type="text" id="serviceDescription"
-                            required></div>
-                    <div class="form-group"><label>URL</label><input type="url" id="serviceUrl" required></div>
-                    <div class="form-group"><label>Icon</label><input type="text" id="serviceIcon"
-                            placeholder="document, portal, oncall, firmware, certification, star, casestudy, enterprise, calculator, government, trust">
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" class="submit-btn" id="submitBtn">Add Service</button>
-                        <button type="button" class="btn-secondary" id="cancelEdit">Cancel</button>
-                    </div>
-                </form>
-            </div>
-            <div class="tab-content" id="manageTab">
-                <div class="admin-list" id="adminList"></div>
-            </div>
-            <div class="tab-content" id="passwordTab">
-                <form class="admin-form" id="passwordForm">
-                    <div class="error-message" id="passwordError"></div>
-                    <div class="success-message" id="passwordSuccess">Technician Password updated successfully.</div>
-                    <p style="margin-bottom:15px; color:#aaa; font-size:0.9rem;">Set the access password for the 3D
-                        Technician Portal (Tech Brain).</p>
-                    <div class="form-group"><label>New Technician Password</label><input type="password"
-                            id="newPassword" required placeholder="Enter new password"></div>
-                    <button type="submit" class="submit-btn">Update Password</button>
-                </form>
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="partners-track-wrapper">
+            <div class="partners-track">
+                <span class="partner-name">Genetec</span>
+                <span class="partner-name">Milestone</span>
+                <span class="partner-name">Axis</span>
+                <span class="partner-name">Avigilon</span>
+                <span class="partner-name">Cisco</span>
+                <span class="partner-name">Hubbell</span>
+                <span class="partner-name">Pelco</span>
+                <span class="partner-name">Siemens</span>
+                <span class="partner-name">Hanwha</span>
+                <span class="partner-name">Verkada</span>
+                <span class="partner-name">Meraki</span>
+                <span class="partner-name">DMP</span>
+                <span class="partner-name">Genetec</span>
+                <span class="partner-name">Milestone</span>
+                <span class="partner-name">Axis</span>
+                <span class="partner-name">Avigilon</span>
+                <span class="partner-name">Cisco</span>
+                <span class="partner-name">Hubbell</span>
+                <span class="partner-name">Pelco</span>
+                <span class="partner-name">Siemens</span>
+                <span class="partner-name">Hanwha</span>
+                <span class="partner-name">Verkada</span>
+                <span class="partner-name">Meraki</span>
+                <span class="partner-name">DMP</span>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="toast" id="toast">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M20 6L9 17l-5-5" />
-        </svg>
-        <span id="toastMessage"></span>
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="section-header">
+            <div class="section-tag">
+                <div class="section-tag-dot"></div>
+                <span>Our Work</span>
+            </div>
+            <h2>
+                Featured
+                <span class="highlight">Projects</span>
+            </h2>
+            <p class="section-desc">
+                Critical infrastructure protected. Operations secured.
+            </p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=600&h=450&fit=crop"
+                    alt="EV Manufacturing">
+                <div class="project-overlay">
+                    <div class="project-type">Enterprise Security</div>
+                    <h4>Major EV Manufacturer</h4>
+                    <div class="project-location">Buffalo, Texas</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&h=450&fit=crop"
+                    alt="Water Treatment">
+                <div class="project-overlay">
+                    <div class="project-type">Critical Infrastructure</div>
+                    <h4>Water Treatment Facility</h4>
+                    <div class="project-location">Sacramento, California</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&h=450&fit=crop" alt="Transit">
+                <div class="project-overlay">
+                    <div class="project-type">Public Transit</div>
+                    <h4>Regional Transit Authority</h4>
+                    <div class="project-location">Sacramento, California</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&h=450&fit=crop"
+                    alt="Education">
+                <div class="project-overlay">
+                    <div class="project-type">Education</div>
+                    <h4>K-12 School District</h4>
+                    <div class="project-location">El Dorado Hills, California</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=600&h=450&fit=crop"
+                    alt="Railway">
+                <div class="project-overlay">
+                    <div class="project-type">Transportation</div>
+                    <h4>National Railway</h4>
+                    <div class="project-location">San Jose, California</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=450&fit=crop"
+                    alt="Corporate">
+                <div class="project-overlay">
+                    <div class="project-type">Corporate</div>
+                    <h4>Fortune 500 Headquarters</h4>
+                    <div class="project-location">Livermore, California</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-content">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="section-tag">
+                        <div class="section-tag-dot"></div>
+                        <span>Get in Touch</span>
+                    </div>
+                    <h3>
+                        Let's Build Something
+                        <span class="highlight">Exceptional</span>
+                    </h3>
+                    <p>Ready to deploy enterprise-grade technology infrastructure? Our team is standing by to discuss
+                        your project.</p>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📍</div>
+                            <div class="contact-item-text">
+                                <span>Headquarters</span>
+                                <strong>11365 Sunrise Gold Circle, Rancho Cordova, CA 95742</strong>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📞</div>
+                            <div class="contact-item-text">
+                                <span>Phone</span>
+                                <strong>(916) 859-9111 | Toll-Free: (800) 733-3453</strong>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">✉️</div>
+                            <div class="contact-item-text">
+                                <span>Email</span>
+                                <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                                        data-cfemail="7d14131b123d4e19090e14531e1210">[email&#160;protected]</a></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <div class="form-header">
+                        <h4>Request a Consultation</h4>
+                        <p>Complete the form and we'll respond within 24 hours.</p>
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" name="phone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Needed</label>
+                            <select name="service">
+                                <option value="">Select a service...</option>
+                                <option value="security">Security Systems</option>
+                                <option value="cabling">Structured Cabling</option>
+                                <option value="av">Audio & Video</option>
+                                <option value="networking">Networking</option>
+                                <option value="fire">Fire & Life Safety</option>
+                                <option value="service">Service & Maintenance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Project Details</label>
+                            <textarea name="message" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                            Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="data:image/png;base64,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"
+                            alt="3D Technology Services">
+                    </a>
+                    <p>Enterprise technology integration since 1998. Protecting critical infrastructure across 11
+                        states.</p>
+                    <div class="footer-social">
+                        <a href="https://www.linkedin.com/company/3d-datacom" target="_blank">in</a>
+                        <a href="https://www.facebook.com/3DDATACOM/" target="_blank">f</a>
+                        <a href="https://twitter.com/3ddatacom" target="_blank">𝕏</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Security Systems</a></li>
+                        <li><a href="#services">Structured Cabling</a></li>
+                        <li><a href="#services">Audio & Video</a></li>
+                        <li><a href="#services">Networking</a></li>
+                        <li><a href="#services">Fire & Life Safety</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#">Partners</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Locations</h4>
+                    <ul>
+                        <li><a href="#">Rancho Cordova, CA</a></li>
+                        <li><a href="#">Fresno, CA</a></li>
+                        <li><a href="#">Livermore, CA</a></li>
+                        <li><a href="#">Sparks, NV</a></li>
+                        <li><a href="#">McCall, ID</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 3D Technology Services, Inc. All rights reserved.</p>
+                <div class="footer-licenses">
+                    <span>CA #757157</span>
+                    <span>NV #0049045</span>
+                    <span>AZ #332533</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant" id="aiAssistant">
+        <button class="ai-toggle" onclick="toggleChat()">
+            <svg class="chat-icon" viewBox="0 0 24 24">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 2.98.97 4.29L1 23l6.71-1.97C9.02 21.64 10.46 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+            </svg>
+            <svg class="close-icon" viewBox="0 0 24 24">
+                <path
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+        </button>
+        <div class="ai-chat-window">
+            <div class="ai-chat-header">
+                <div class="ai-avatar">✦</div>
+                <div class="ai-header-text">
+                    <h4>3D Assistant</h4>
+                    <span>Technology Advisor</span>
+                </div>
+                <div class="ai-status">
+                    <div class="ai-status-dot"></div>
+                    <span>Online</span>
+                </div>
+            </div>
+            <div class="ai-chat-messages" id="chatMessages">
+                <div class="ai-message bot">
+                    Welcome to 3D Technology Services. I'm here to help you discover our solutions:<br><br>
+                    • Security Systems<br>
+                    • Structured Cabling<br>
+                    • Audio & Video<br>
+                    • Networking<br>
+                    • Fire & Life Safety<br><br>
+                    How may I assist you today?
+                </div>
+            </div>
+            <div class="ai-quick-actions">
+                <button class="ai-quick-btn" onclick="sendQuickMessage('Security systems')">Security</button>
+                <button class="ai-quick-btn" onclick="sendQuickMessage('Cabling solutions')">Cabling</button>
+                <button class="ai-quick-btn" onclick="sendQuickMessage('Request a quote')">Quote</button>
+                <button class="ai-quick-btn" onclick="sendQuickMessage('Office locations')">Locations</button>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="chatInput" placeholder="Ask a question..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
     </div>
 
     <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
     <script>
-        const defaultServices = [
-            { id: '1', name: 'Service Contract Generator', category: 'Service Contract Generator', description: 'Streamlined contract creation for service agreements. Generate professional documentation in minutes.', url: 'sla.html', icon: 'document' },
-            { id: '2', name: 'Service Ticket Input Portal', category: 'Service Ticket Input Portal', description: 'Simple online portal allowing non-contract clients to create service tickets, submit issue details, upload files, and instantly notify support, improving communication, response speed, and overall service experience.', url: 'customer.html', icon: 'portal' },
-            { id: '3', name: 'Enterprise Support Portal', category: 'Enterprise Support Portal', description: 'A secure, streamlined service gateway providing priority support, ticket creation, and system insights exclusively for customers covered under an active 3D Service Contract.', url: 'customer.html', icon: 'portal' },
-            { id: '4', name: 'Firmware & Licensing Status', category: 'Firmware & Licensing', description: 'Monitor equipment firmware versions and license compliance across your infrastructure.', url: 'firmware.html', icon: 'firmware' },
-            { id: '5', name: 'Upcoming Tech Certifications', category: 'Tech Certifications', description: 'Professional development opportunities and certification programs for your team.', url: 'certification.html', icon: 'certification' },
-
-            { id: '7', name: 'Why 3D Technology Services', category: 'Why 3D', description: 'Discover what sets us apart. Learn about our commitment to excellence, innovation, and client success.', url: 'why3d.html', icon: 'why3d' },
-            { id: '8', name: 'Case Studies with Metrics', category: 'Case Studies with Metrics', description: 'In-depth service case studies showcasing measurable results, proven ROI, and real customer outcomes achieved through 3DTSI’s national maintenance, monitoring, and support solutions.', url: 'case.html', icon: 'casestudy' },
-            { id: '9', name: 'Enterprise Client Logos', category: 'Enterprise Client Logos', description: 'Showcasing nationally recognized enterprise clients that trust 3DTSI for critical systems, service excellence, advanced support, and long-term technology partnership.', url: 'logos.html', icon: 'enterprise' },
-            { id: '10', name: 'ROI Calculator', category: 'ROI Calculator', description: 'Access verified SOC 2 and compliance documents demonstrating 3DTSI’s commitment to security, data protection, operational integrity, and industry-standard governance for enterprise clients.', url: 'roi.html', icon: 'calculator' },
-            { id: '11', name: 'Government Experience', category: 'Government Experience', description: 'Extensive government project experience showcasing secure system deployments, compliance expertise, reliable service delivery, and proven performance across federal, state, and municipal agencies.', url: 'government.html', icon: 'government' },
-            { id: '12', name: 'Brand Authority & Trust', category: 'Brand Authority & Trust', description: 'Demonstrating 3DTSI’s proven reputation through certifications, customer testimonials, industry partnerships, and consistent performance that builds long-term enterprise trust and confidence.', url: 'brand.html', icon: 'trust' },
-            { id: '13', name: '3D Specials & Promotions', category: '3D Specials', description: 'Exclusive limited-time offers on security systems, cabling, and technology solutions.', url: 'no-specials.html', icon: 'star' },
-            { id: '14', name: '3D Service Podcast', category: 'Internal Audio', description: '3D Service strategy podcast, the new 3D way!', url: 'podcast.html', icon: 'star' },
-            { id: '15', name: '3D Technician Portal', category: 'Technical Support', description: 'Secure access to AI-powered diagnostics, field Q&A, and technical resources. Authorized personnel only.', url: 'tech-brain.html', icon: 'firmware' }
-        ];
-
-        const icons = {
-            why3d: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
-            document: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
-            oncall: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
-            portal: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>',
-            firmware: '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>',
-            certification: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
-            star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
-            casestudy: '<path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/>',
-            enterprise: '<path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>',
-            calculator: '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
-            government: '<path d="M3 21h18"/><path d="M4 21V10l8-7 8 7v11"/><path d="M9 21v-8h6v8"/><path d="M3 10h18"/><rect x="10" y="3" width="4" height="3"/>',
-            trust: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
-            default: '<circle cx="12" cy="12" r="10"/>'
+        // AI Knowledge Base
+        const knowledgeBase = {
+            company: {
+                name: "3D Technology Services",
+                founded: 1998,
+                phone: "(916) 859-9111",
+                tollFree: "(800) 733-3453",
+                email: "info@3dtsi.com",
+                coverage: "11 states"
+            },
+            locations: [
+                { city: "Rancho Cordova", state: "CA", phone: "(916) 859-9111" },
+                { city: "Fresno", state: "CA", phone: "(559) 291-6199" },
+                { city: "Livermore", state: "CA", phone: "(925) 455-1884" },
+                { city: "Sparks", state: "NV", phone: "(775) 451-5980" },
+                { city: "McCall", state: "ID", phone: "(208) 893-9706" }
+            ]
         };
 
-        let services = [], activeFilter = 'all', searchQuery = '', isAuthenticated = false;
+        function generateAIResponse(userMessage) {
+            const msg = userMessage.toLowerCase();
 
-        const servicesGrid = document.getElementById('servicesGrid');
-        const categoryFilters = document.getElementById('categoryFilters');
-        const searchInput = document.getElementById('searchInput');
-        const adminToggle = document.getElementById('adminToggle');
-        const loginModal = document.getElementById('loginModal');
-        const adminModal = document.getElementById('adminModal');
-        const loginForm = document.getElementById('loginForm');
-        const adminForm = document.getElementById('adminForm');
-        const passwordForm = document.getElementById('passwordForm');
-        const adminList = document.getElementById('adminList');
-        const toast = document.getElementById('toast');
-        const loadingScreen = document.getElementById('loadingScreen');
-
-        const setPassword = pwd => localStorage.setItem('adminPassword', pwd);
-        const loadServices = () => { const s = localStorage.getItem('services_v11'); services = s ? JSON.parse(s) : [...defaultServices]; };
-        const saveServices = () => localStorage.setItem('services_v11', JSON.stringify(services));
-        const generateId = () => Date.now().toString(36) + Math.random().toString(36).substr(2);
-        const getIcon = name => icons[name] || icons.default;
-
-        // Security Service: SHA-256 Hashing & XSS Prevention
-        const escapeHtml = (unsafe) => {
-            return unsafe
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-        async function verifyPassword(input) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(input);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-            // Hash for '56AG62ccg60??!!'
-            return hashHex === 'bed5ff8b0ac65f1845fcfa485db3b7d97312d5fc5bbcae78975c7b386c22acc6';
-        }
-
-        function renderServices() {
-            const filtered = services.filter(s => (activeFilter === 'all' || s.category === activeFilter) && (s.name.toLowerCase().includes(searchQuery.toLowerCase()) || s.description.toLowerCase().includes(searchQuery.toLowerCase())));
-            if (!filtered.length) { servicesGrid.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><h3>No Services Found</h3><p>Try adjusting your search or filter.</p></div>'; return; }
-            servicesGrid.innerHTML = filtered.map((s, i) => `<div class="service-card" style="transition-delay:${i * 0.08}s"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${getIcon(s.icon)}</svg></div><span class="card-category">${escapeHtml(s.category)}</span><h3 class="card-title">${escapeHtml(s.name)}</h3><p class="card-description">${escapeHtml(s.description)}</p><a href="${escapeHtml(s.url)}" target="_blank" class="card-link">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>`).join('');
-            setTimeout(() => document.querySelectorAll('.service-card').forEach((c, i) => setTimeout(() => c.classList.add('visible'), i * 80)), 100);
-        }
-
-        function renderCategoryFilters() {
-            const cats = ['all', ...new Set(services.map(s => s.category))];
-            categoryFilters.innerHTML = cats.map(c => `<button class="filter-btn ${activeFilter === c ? 'active' : ''}" data-category="${c}">${c === 'all' ? 'All Services' : c}</button>`).join('');
-        }
-
-        function renderAdminList() {
-            adminList.innerHTML = services.map(s => `<div class="admin-item"><div class="admin-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${getIcon(s.icon)}</svg></div><div class="admin-item-content"><div class="admin-item-title">${s.name}</div><div class="admin-item-category">${s.category}</div></div><div class="admin-item-actions"><button class="admin-item-btn edit-btn" data-id="${s.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="admin-item-btn delete delete-btn" data-id="${s.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></div>`).join('');
-        }
-
-        function animateCounters() {
-            const sc = document.getElementById('serviceCount'), cc = document.getElementById('categoryCount');
-            const cats = new Set(services.map(s => s.category)).size;
-            const animate = (el, end) => { let start = null; const step = t => { if (!start) start = t; const p = Math.min((t - start) / 1200, 1); el.textContent = Math.floor(p * end); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
-            animate(sc, services.length); animate(cc, cats);
-        }
-
-        function updateCountdown() {
-            const now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59), diff = end - now;
-            const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
-            document.getElementById('countdown-days').textContent = String(d).padStart(2, '0');
-            document.getElementById('countdown-hours').textContent = String(h).padStart(2, '0');
-            document.getElementById('countdown-minutes').textContent = String(m).padStart(2, '0');
-            document.getElementById('countdown-seconds').textContent = String(s).padStart(2, '0');
-        }
-
-        const showToast = msg => { document.getElementById('toastMessage').textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3000); };
-        const showLoginModal = () => loginModal.classList.add('active');
-        const hideLoginModal = () => { loginModal.classList.remove('active'); loginForm.reset(); document.getElementById('loginError').classList.remove('show'); };
-        const showAdminModal = () => { adminModal.classList.add('active'); renderAdminList(); };
-        const hideAdminModal = () => { adminModal.classList.remove('active'); resetForm(); };
-        const resetForm = () => { adminForm.reset(); document.getElementById('editingId').value = ''; document.getElementById('submitBtn').textContent = 'Add Service'; };
-
-        function init() {
-            // Initialize Tech Portal Hash if missing (Default: 3Dt$1)
-            if (!localStorage.getItem('tech_portal_hash')) {
-                localStorage.setItem('tech_portal_hash', '0a9bb43f16d8f2a12132bf4edd217746eab8d896b4754fd5a797ba3b192a1e84');
+            if (msg.includes('security') || msg.includes('camera') || msg.includes('surveillance')) {
+                return `<strong>Security Systems</strong><br><br>` +
+                    `Our enterprise security solutions include:<br><br>` +
+                    `• IP Video Surveillance<br>` +
+                    `• Access Control Systems<br>` +
+                    `• Video Management (VMS)<br>` +
+                    `• Intrusion Detection<br><br>` +
+                    `We partner with Genetec, Milestone, Axis, and Avigilon.<br><br>` +
+                    `Would you like to schedule a consultation?`;
             }
 
-            loadServices(); renderServices(); renderCategoryFilters(); animateCounters(); updateCountdown(); setInterval(updateCountdown, 1000);
-            setTimeout(() => loadingScreen.classList.add('hidden'), 800);
+            if (msg.includes('cabling') || msg.includes('cable') || msg.includes('fiber')) {
+                return `<strong>Structured Cabling</strong><br><br>` +
+                    `BICSI-certified infrastructure solutions:<br><br>` +
+                    `• Cat6A Copper Cabling<br>` +
+                    `• Fiber Optic Systems<br>` +
+                    `• Data Center Design<br>` +
+                    `• 25-Year Warranty Options<br><br>` +
+                    `Our RCDD certified team ensures the highest standards.`;
+            }
 
-            searchInput.addEventListener('input', e => { searchQuery = e.target.value; renderServices(); });
-            categoryFilters.addEventListener('click', e => { if (e.target.classList.contains('filter-btn')) { activeFilter = e.target.dataset.category; renderCategoryFilters(); renderServices(); } });
-            adminToggle.addEventListener('click', () => isAuthenticated ? showAdminModal() : showLoginModal());
-            document.getElementById('closeLogin').addEventListener('click', hideLoginModal);
-            document.getElementById('closeAdmin').addEventListener('click', hideAdminModal);
+            if (msg.includes('quote') || msg.includes('pricing') || msg.includes('cost')) {
+                return `<strong>Request a Quote</strong><br><br>` +
+                    `We'd be happy to discuss your project.<br><br>` +
+                    `📞 ${knowledgeBase.company.phone}<br>` +
+                    `📞 ${knowledgeBase.company.tollFree} (Toll-Free)<br>` +
+                    `✉️ ${knowledgeBase.company.email}<br><br>` +
+                    `Or complete the contact form for a response within 24 hours.`;
+            }
 
-            document.querySelectorAll('.admin-tab').forEach(tab => tab.addEventListener('click', () => {
-                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                tab.classList.add('active');
-                document.getElementById(`${tab.dataset.tab}Tab`).classList.add('active');
-            }));
+            if (msg.includes('location') || msg.includes('office') || msg.includes('where')) {
+                let response = `<strong>Our Locations</strong><br><br>`;
+                knowledgeBase.locations.forEach(loc => {
+                    response += `${loc.city}, ${loc.state}<br>${loc.phone}<br><br>`;
+                });
+                return response;
+            }
 
-            loginForm.addEventListener('submit', async e => {
-                e.preventDefault();
-                const input = document.getElementById('loginPassword').value;
-                if (await verifyPassword(input)) { isAuthenticated = true; hideLoginModal(); showAdminModal(); showToast('Welcome, Administrator'); }
-                else { document.getElementById('loginError').textContent = 'Incorrect password.'; document.getElementById('loginError').classList.add('show'); }
-            });
+            if (msg.includes('about') || msg.includes('company')) {
+                return `<strong>About 3D Technology Services</strong><br><br>` +
+                    `Founded in 1998, we're a trusted systems integrator serving ${knowledgeBase.company.coverage}.<br><br>` +
+                    `Our approach: <em>Design. Deliver. Defend.</em><br><br>` +
+                    `We provide turnkey technology solutions for enterprises of all sizes.`;
+            }
 
-            /* Tech Password Management */
-            passwordForm.addEventListener('submit', async e => {
-                e.preventDefault();
-                const newPwd = document.getElementById('newPassword').value;
-                if (newPwd.length < 4) {
-                    document.getElementById('passwordError').textContent = 'Password needs to be at least 4 characters.';
-                    document.getElementById('passwordError').classList.add('show');
-                    return;
-                }
-
-                // Hash and Save
-                const hash = await verifyPassword(newPwd); // Use verifyPassword logic to get hash effectively? 
-                // Wait, verifyPassword returns boolean. Need to extract hash logic.
-                const encoder = new TextEncoder();
-                const data = encoder.encode(newPwd);
-                const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-                const hashArray = Array.from(new Uint8Array(hashBuffer));
-                const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-                localStorage.setItem('tech_portal_hash', hashHex);
-
-                document.getElementById('passwordError').classList.remove('show');
-                document.getElementById('passwordSuccess').classList.add('show');
-                setTimeout(() => document.getElementById('passwordSuccess').classList.remove('show'), 3000);
-                passwordForm.reset();
-            });
-
-            adminForm.addEventListener('submit', e => {
-                e.preventDefault();
-                const id = document.getElementById('editingId').value;
-                const data = { id: id || generateId(), name: document.getElementById('serviceName').value, category: document.getElementById('serviceCategory').value, description: document.getElementById('serviceDescription').value, url: document.getElementById('serviceUrl').value, icon: document.getElementById('serviceIcon').value || 'default' };
-                if (id) { const idx = services.findIndex(s => s.id === id); if (idx !== -1) { services[idx] = data; showToast('Service updated'); } }
-                else { services.push(data); showToast('Service added'); }
-                saveServices(); renderServices(); renderCategoryFilters(); renderAdminList(); animateCounters(); resetForm();
-            });
-
-            document.getElementById('cancelEdit').addEventListener('click', resetForm);
-
-            adminList.addEventListener('click', e => {
-                const editBtn = e.target.closest('.edit-btn'), delBtn = e.target.closest('.delete-btn');
-                if (editBtn) {
-                    const s = services.find(x => x.id === editBtn.dataset.id);
-                    if (s) { document.getElementById('serviceName').value = s.name; document.getElementById('serviceCategory').value = s.category; document.getElementById('serviceDescription').value = s.description; document.getElementById('serviceUrl').value = s.url; document.getElementById('serviceIcon').value = s.icon; document.getElementById('editingId').value = s.id; document.getElementById('submitBtn').textContent = 'Update Service'; document.querySelector('[data-tab="services"]').click(); }
-                }
-                if (delBtn && confirm('Delete this service?')) { services = services.filter(x => x.id !== delBtn.dataset.id); saveServices(); renderServices(); renderCategoryFilters(); renderAdminList(); animateCounters(); showToast('Service deleted'); }
-            });
-
-            document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (adminModal.classList.contains('active')) hideAdminModal(); if (loginModal.classList.contains('active')) hideLoginModal(); } });
-            loginModal.addEventListener('click', e => { if (e.target === loginModal) hideLoginModal(); });
-            adminModal.addEventListener('click', e => { if (e.target === adminModal) hideAdminModal(); });
+            return `Thank you for your interest. I can help with:<br><br>` +
+                `• Security Systems<br>` +
+                `• Structured Cabling<br>` +
+                `• Audio & Video<br>` +
+                `• Networking<br>` +
+                `• Fire & Life Safety<br><br>` +
+                `What would you like to learn more about?`;
         }
 
-        init();
-    </script>
-</body>
+        function toggleChat() {
+            document.getElementById('aiAssistant').classList.toggle('open');
+        }
 
-</html>
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+            showTyping();
+
+            setTimeout(() => {
+                hideTyping();
+                addMessage(generateAIResponse(message), 'bot');
+            }, 800 + Math.random() * 600);
+        }
+
+        function sendQuickMessage(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+
+        function addMessage(text, type) {
+            const messages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `ai-message ${type}`;
+            messageDiv.innerHTML = text;
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function showTyping() {
+            const messages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'ai-message bot typing';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = '<span></span><span></span><span></span>';
+            messages.appendChild(typingDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function hideTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') sendMessage();
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry. Our team will respond within 24 hours.');
+            this.reset();
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card, .approach-card, .project-card').forEach

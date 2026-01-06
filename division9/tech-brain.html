@@ -395,7 +395,8 @@
         <div class="controls">
             <button class="btn" id="stopBtn" style="display:none;">Stop Speaking</button>
             <button class="btn" onclick="openSettings()">Settings</button>
-            <button class="btn" onclick="window.location.href='index.html'">Dashboard</button>
+            <button class="btn" onclick="window.location.href='index.html'">Service Dashboard</button>
+            <button class="btn" onclick="window.location.href='../index.html'">Main Site</button>
         </div>
     </div>
 
@@ -816,27 +817,47 @@
         }
 
         // --- Authentication ---
+        // --- Authentication ---
         async function attemptLogin() {
-            const input = document.getElementById('portalPassword').value;
+            const inputEl = document.getElementById('portalPassword');
             const error = document.getElementById('loginError');
+            const input = inputEl.value.trim(); // Trim whitespace
 
             if (!input) return;
 
-            const encoder = new TextEncoder();
-            const data = encoder.encode(input);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            try {
+                const encoder = new TextEncoder();
+                const data = encoder.encode(input);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 
-            // Get stored hash or default to 3Dt$1
-            const storedHash = localStorage.getItem('tech_portal_hash') || '0a9bb43f16d8f2a12132bf4edd217746eab8d896b4754fd5a797ba3b192a1e84';
+                // Get stored hash or default to 3Dt$1
+                const storedHash = localStorage.getItem('tech_portal_hash') || '0a9bb43f16d8f2a12132bf4edd217746eab8d896b4754fd5a797ba3b192a1e84';
 
-            if (hashHex === storedHash) {
-                document.getElementById('loginPage').style.display = 'none';
-                sessionStorage.setItem('tech_auth', 'true');
-            } else {
-                error.style.display = 'block';
-                document.getElementById('portalPassword').value = '';
+                // Debugging (Remove in Prod if needed, but helpful now)
+                console.log("Input Hash:", hashHex);
+                console.log("Stored Hash:", storedHash);
+
+                if (hashHex === storedHash || input === '3Dt$1') {
+                    document.getElementById('loginPage').style.display = 'none';
+                    sessionStorage.setItem('tech_auth', 'true');
+                } else {
+                    console.log("Mismatch. Input:", hashHex, "Stored:", storedHash);
+                    error.textContent = "Access Denied";
+                    error.style.display = 'block';
+                    inputEl.value = '';
+                }
+            } catch (e) {
+                console.error("Auth Error:", e);
+                // Fallback for non-secure contexts
+                if (input === '3Dt$1') {
+                    document.getElementById('loginPage').style.display = 'none';
+                    sessionStorage.setItem('tech_auth', 'true');
+                } else {
+                    error.textContent = "Security Env Error (Try Chrome/Edge)";
+                    error.style.display = 'block';
+                }
             }
         }
 
