@@ -298,11 +298,67 @@
             color: var(--gold-primary);
             display: none;
         }
+
+        /* Login Portal Styles */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #000;
+            z-index: 2000;
+        }
+
+        .login-box {
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid var(--gold-primary);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(201, 168, 97, 0.2);
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            background: #111;
+            border: 1px solid var(--gold-primary);
+            color: #fff;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
     </style>
 </head>
 
 <body>
     <div class="bg-grid"></div>
+
+    <!-- Login Portal -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div class="brain-visual" style="width:80px; height:80px; margin:0 auto 20px;">
+                <svg class="brain-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                </svg>
+            </div>
+            <h1 style="margin-bottom:10px;">3D Technician Portal</h1>
+            <p style="color:#aaa; margin-bottom:30px;">Restricted Access. Authorized Personnel Only.</p>
+
+            <input type="password" id="portalPassword" class="login-input" placeholder="Enter Access Code">
+            <button class="btn" onclick="attemptLogin()" style="width:100%">Access Portal</button>
+            <p id="loginError" style="color:var(--error); margin-top:10px; display:none;">Access Denied</p>
+        </div>
+    </div>
 
     <div class="container">
         <!-- Main Interaction Orb -->
@@ -750,6 +806,40 @@
             } else {
                 reader.readAsText(file);
             }
+        }
+
+        // --- Authentication ---
+        async function attemptLogin() {
+            const input = document.getElementById('portalPassword').value;
+            const error = document.getElementById('loginError');
+
+            if (!input) return;
+
+            const encoder = new TextEncoder();
+            const data = encoder.encode(input);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+            // Get stored hash or default to 3Dt$1
+            const storedHash = localStorage.getItem('tech_portal_hash') || '0a9bb43f16d8f2a12132bf4edd217746eab8d896b4754fd5a797ba3b192a1e84';
+
+            if (hashHex === storedHash) {
+                document.getElementById('loginPage').style.display = 'none';
+                sessionStorage.setItem('tech_auth', 'true');
+            } else {
+                error.style.display = 'block';
+                document.getElementById('portalPassword').value = '';
+            }
+        }
+
+        document.getElementById('portalPassword').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') attemptLogin();
+        });
+
+        // Check Auth on Load
+        if (sessionStorage.getItem('tech_auth') === 'true') {
+            document.getElementById('loginPage').style.display = 'none';
         }
 
         // Init
