@@ -116,8 +116,11 @@
         }
 
         .logo-container img {
-            height: 38px;
-            width: auto;
+            height: 38px !important;
+            width: auto !important;
+            max-width: none !important;
+            object-fit: contain;
+            flex-shrink: 0;
             filter: brightness(1.1);
         }
 
