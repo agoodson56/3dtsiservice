@@ -2393,6 +2393,16 @@
       }
     }
 
+    // Force clear old logo from legacy usage
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLogo = localStorage.getItem('companyLogo');
+      if (savedLogo && savedLogo.includes('3dtsispecials.com')) {
+        localStorage.removeItem('companyLogo');
+        document.getElementById('companyLogo').value = 'media/logo222444.png';
+        document.getElementById('logoPreview').src = 'media/logo222444.png';
+      }
+    });
+
     // ============================================
     // VALIDATION
     // ============================================
@@ -4927,7 +4937,7 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyWebsite: 'www.3dtsi.com',
           companyAddress: '11365 Sunrise Gold Circle Rancho Cordova, CA 95742',
           companyLicenses: 'CSLB# 757157 – NV# 0049045 – AZ# 332533',
-          companyLogo: 'https://www.3dtsispecials.com/images/logo.png'
+          companyLogo: 'media/logo222444.png'
         },
         'Livermore Office': {
           companyName: '3D Technology Services',
@@ -4935,7 +4945,7 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyWebsite: 'www.3dtsi.com',
           companyAddress: '7616 Las Positas Road, Livermore, CA 94551',
           companyLicenses: 'CSLB# 757157 – NV# 0049045 – AZ# 332533',
-          companyLogo: 'https://www.3dtsispecials.com/images/logo.png'
+          companyLogo: 'media/logo222444.png'
         },
         'Nevada Office - Sparks': {
           companyName: '3D Technology Services',
@@ -4943,7 +4953,7 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyWebsite: 'www.3dtsi.com',
           companyAddress: '1430 Greg Street, Suite 511, Sparks, Nevada 89431',
           companyLicenses: 'CSLB# 757157 – NV# 0049045 – AZ# 332533',
-          companyLogo: 'https://www.3dtsispecials.com/images/logo.png'
+          companyLogo: 'media/logo222444.png'
         },
         'Idaho Office - McCall': {
           companyName: '3D Technology Services',
@@ -4951,7 +4961,7 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyWebsite: 'www.3dtsi.com',
           companyAddress: '411 Deinhard Lane, Ste F #331, McCall, ID 83638',
           companyLicenses: 'CSLB# 757157 – NV# 0049045 – AZ# 332533',
-          companyLogo: 'https://www.3dtsispecials.com/images/logo.png'
+          companyLogo: 'media/logo222444.png'
         }
       };
 
