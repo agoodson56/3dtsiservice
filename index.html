@@ -1421,22 +1421,21 @@
 
     <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
     <script>
-        const defaultServices = [
-            { id: '1', name: 'Service Contract Generator', category: 'Service Contract Generator', description: 'Streamlined contract creation for service agreements. Generate professional documentation in minutes.', url: 'SLA.html', icon: 'document' },
-            { id: '2', name: 'Service Ticket Input Portal', category: 'Service Ticket Input Portal', description: 'Simple online portal allowing non-contract clients to create service tickets, submit issue details, upload files, and instantly notify support, improving communication, response speed, and overall service experience.', url: 'customer.html', icon: 'portal' },
-            { id: '3', name: 'Enterprise Support Portal', category: 'Enterprise Support Portal', description: 'A secure, streamlined service gateway providing priority support, ticket creation, and system insights exclusively for customers covered under an active 3D Service Contract.', url: 'customer.html', icon: 'portal' },
-            { id: '4', name: 'Firmware & Licensing Status', category: 'Firmware & Licensing', description: 'Monitor equipment firmware versions and license compliance across your infrastructure.', url: 'firmware.html', icon: 'firmware' },
-            { id: '5', name: 'Upcoming Tech Certifications', category: 'Tech Certifications', description: 'Professional development opportunities and certification programs for your team.', url: 'certification.html', icon: 'certification' },
+        { id: '1', name: 'Service Contract Generator', category: 'Service Contract Generator', description: 'Streamlined contract creation for service agreements. Generate professional documentation in minutes.', url: 'sla.html', icon: 'document' },
+        { id: '2', name: 'Service Ticket Input Portal', category: 'Service Ticket Input Portal', description: 'Simple online portal allowing non-contract clients to create service tickets, submit issue details, upload files, and instantly notify support, improving communication, response speed, and overall service experience.', url: 'customer.html', icon: 'portal' },
+        { id: '3', name: 'Enterprise Support Portal', category: 'Enterprise Support Portal', description: 'A secure, streamlined service gateway providing priority support, ticket creation, and system insights exclusively for customers covered under an active 3D Service Contract.', url: 'customer.html', icon: 'portal' },
+        { id: '4', name: 'Firmware & Licensing Status', category: 'Firmware & Licensing', description: 'Monitor equipment firmware versions and license compliance across your infrastructure.', url: 'firmware.html', icon: 'firmware' },
+        { id: '5', name: 'Upcoming Tech Certifications', category: 'Tech Certifications', description: 'Professional development opportunities and certification programs for your team.', url: 'certification.html', icon: 'certification' },
 
-            { id: '7', name: 'Why 3D Technology Services', category: 'Why 3D', description: 'Discover what sets us apart. Learn about our commitment to excellence, innovation, and client success.', url: 'why3d.html', icon: 'why3d' },
-            { id: '8', name: 'Case Studies with Metrics', category: 'Case Studies with Metrics', description: 'In-depth service case studies showcasing measurable results, proven ROI, and real customer outcomes achieved through 3DTSI’s national maintenance, monitoring, and support solutions.', url: 'case.html', icon: 'casestudy' },
-            { id: '9', name: 'Enterprise Client Logos', category: 'Enterprise Client Logos', description: 'Showcasing nationally recognized enterprise clients that trust 3DTSI for critical systems, service excellence, advanced support, and long-term technology partnership.', url: 'logos.html', icon: 'enterprise' },
-            { id: '10', name: 'ROI Calculator', category: 'ROI Calculator', description: 'Access verified SOC 2 and compliance documents demonstrating 3DTSI’s commitment to security, data protection, operational integrity, and industry-standard governance for enterprise clients.', url: 'roi.html', icon: 'calculator' },
-            { id: '11', name: 'Government Experience', category: 'Government Experience', description: 'Extensive government project experience showcasing secure system deployments, compliance expertise, reliable service delivery, and proven performance across federal, state, and municipal agencies.', url: 'government.html', icon: 'government' },
-            { id: '12', name: 'Brand Authority & Trust', category: 'Brand Authority & Trust', description: 'Demonstrating 3DTSI’s proven reputation through certifications, customer testimonials, industry partnerships, and consistent performance that builds long-term enterprise trust and confidence.', url: 'brand.html', icon: 'trust' },
-            { id: '13', name: '3D Specials & Promotions', category: '3D Specials', description: 'Exclusive limited-time offers on security systems, cabling, and technology solutions.', url: 'no-specials.html', icon: 'star' },
-            { id: '14', name: '3D Service Podcast', category: 'Internal Audio', description: '3D Service strategy podcast, the new 3D way!', url: 'podcast.html', icon: 'star' },
-            { id: '15', name: 'Tech Brain (Beta)', category: 'AI Tools', description: 'Interactive AI service assistant. Audible Q&A for field technical support and troubleshooting.', url: 'tech-brain.html', icon: 'firmware' }
+        { id: '7', name: 'Why 3D Technology Services', category: 'Why 3D', description: 'Discover what sets us apart. Learn about our commitment to excellence, innovation, and client success.', url: 'why3d.html', icon: 'why3d' },
+        { id: '8', name: 'Case Studies with Metrics', category: 'Case Studies with Metrics', description: 'In-depth service case studies showcasing measurable results, proven ROI, and real customer outcomes achieved through 3DTSI’s national maintenance, monitoring, and support solutions.', url: 'case.html', icon: 'casestudy' },
+        { id: '9', name: 'Enterprise Client Logos', category: 'Enterprise Client Logos', description: 'Showcasing nationally recognized enterprise clients that trust 3DTSI for critical systems, service excellence, advanced support, and long-term technology partnership.', url: 'logos.html', icon: 'enterprise' },
+        { id: '10', name: 'ROI Calculator', category: 'ROI Calculator', description: 'Access verified SOC 2 and compliance documents demonstrating 3DTSI’s commitment to security, data protection, operational integrity, and industry-standard governance for enterprise clients.', url: 'roi.html', icon: 'calculator' },
+        { id: '11', name: 'Government Experience', category: 'Government Experience', description: 'Extensive government project experience showcasing secure system deployments, compliance expertise, reliable service delivery, and proven performance across federal, state, and municipal agencies.', url: 'government.html', icon: 'government' },
+        { id: '12', name: 'Brand Authority & Trust', category: 'Brand Authority & Trust', description: 'Demonstrating 3DTSI’s proven reputation through certifications, customer testimonials, industry partnerships, and consistent performance that builds long-term enterprise trust and confidence.', url: 'brand.html', icon: 'trust' },
+        { id: '13', name: '3D Specials & Promotions', category: '3D Specials', description: 'Exclusive limited-time offers on security systems, cabling, and technology solutions.', url: 'no-specials.html', icon: 'star' },
+        { id: '14', name: '3D Service Podcast', category: 'Internal Audio', description: '3D Service strategy podcast, the new 3D way!', url: 'podcast.html', icon: 'star' },
+        { id: '15', name: 'Tech Brain (Beta)', category: 'AI Tools', description: 'Interactive AI service assistant. Audible Q&A for field technical support and troubleshooting.', url: 'tech-brain.html', icon: 'firmware' }
         ];
 
         const icons = {
@@ -1471,8 +1470,8 @@
         const loadingScreen = document.getElementById('loadingScreen');
 
         const setPassword = pwd => localStorage.setItem('adminPassword', pwd);
-        const loadServices = () => { const s = localStorage.getItem('services_v10'); services = s ? JSON.parse(s) : [...defaultServices]; };
-        const saveServices = () => localStorage.setItem('services_v10', JSON.stringify(services));
+        const loadServices = () => { const s = localStorage.getItem('services_v11'); services = s ? JSON.parse(s) : [...defaultServices]; };
+        const saveServices = () => localStorage.setItem('services_v11', JSON.stringify(services));
         const generateId = () => Date.now().toString(36) + Math.random().toString(36).substr(2);
         const getIcon = name => icons[name] || icons.default;
 
