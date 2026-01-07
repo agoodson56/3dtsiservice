@@ -6,7 +6,7 @@ module.exports = defineConfig({
         rollupOptions: {
             input: {
                 main: resolve(__dirname, 'index.html'),
-                'division9/index': resolve(__dirname, 'division9/index.html'),
+                'division9/index9': resolve(__dirname, 'division9/index9.html'),
                 'division9/specials_portal': resolve(__dirname, 'division9/3dtsiholidayspecial.html'),
                 'division9/specials_portal_new': resolve(__dirname, 'division9/3dtsinewyearslaspecial.html'),
                 'division9/brand': resolve(__dirname, 'division9/brand.html'),
