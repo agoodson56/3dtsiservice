@@ -2136,8 +2136,42 @@
         // Form submission
         document.getElementById('contactForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            alert('Thank you for your inquiry. Our team will respond within 24 hours.');
-            this.reset();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = 'Sending...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            // Add configuration for FormSubmit
+            data['_subject'] = `New Service Inquiry: ${data.service || 'General'}`;
+            data['_cc'] = 'agoodson@3dtsi.com';
+            data['_template'] = 'table';
+            data['_captcha'] = 'false';
+
+            fetch("https://formsubmit.co/ajax/service@3dtsi.com", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    alert('Thank you for your inquiry. Our team will respond within 24 hours.');
+                    document.getElementById('contactForm').reset();
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('There was an error sending your message. Please try again or call us directly.');
+                })
+                .finally(() => {
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                });
         });
 
         // Intersection Observer for animations
