@@ -452,6 +452,53 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             transition: all 0.3s ease;
+            position: relative;
+            cursor: help;
+        }
+
+        .service-tag:hover::after {
+            content: attr(data-definition);
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            padding: 1rem;
+            background: rgba(15, 13, 10, 0.98);
+            color: #ffffff;
+            border: 1px solid rgba(201, 162, 39, 0.4);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 300;
+            line-height: 1.5;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+            white-space: normal;
+        }
+
+        /* Tooltip Arrow */
+        .service-tag:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%) translateY(100%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: rgba(201, 162, 39, 0.4) transparent transparent transparent;
+            z-index: 1000;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
         }
 
         .service-card:hover .service-tag {
