@@ -457,7 +457,10 @@
         `;
 
         // --- State ---
-        let apiKey = localStorage.getItem('gemini_api_key');
+        // Hardcoded API Key for direct access
+        let apiKey = "AIzaSyBE4sfkCR3MHPg885-V4-8vgFqFD56xVTY";
+        localStorage.setItem('gemini_api_key', apiKey); // Ensure it stays in storage
+
         let recognition = null;
         let isListening = false;
         const synth = window.speechSynthesis;
@@ -480,9 +483,8 @@
 
         // --- Initialization ---
         function init() {
-            if (!apiKey) {
-                openSettings();
-            }
+            // API key is hardcoded, so we skip the check
+            // if (!apiKey) { openSettings(); }
 
             // Setup Speech Recognition
             if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
