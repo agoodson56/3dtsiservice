@@ -1837,7 +1837,14 @@
                         <h4>Request a Consultation</h4>
                         <p>Complete the form and we'll respond within 24 hours.</p>
                     </div>
-                    <form id="contactForm">
+                    <!-- Switched to standard POST for activation visibility -->
+                    <form id="contactForm" action="https://formsubmit.co/service@3dtsi.com" method="POST">
+                        <input type="hidden" name="_subject" value="New Service Site Inquiry">
+                        <input type="hidden" name="_cc" value="agoodson@3dtsi.com">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_next" value="https://3dtsi.com/service/index.html">
+
                         <div class="form-row">
                             <div class="form-group">
                                 <label>First Name</label>
