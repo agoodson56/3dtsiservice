@@ -2140,10 +2140,11 @@
             });
         });
 
-        // Form submission
+        // Form submission handled natively by action="https://formsubmit.co/..."
+        /*
         document.getElementById('contactForm').addEventListener('submit', function (e) {
             e.preventDefault();
-
+            
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerText;
             submitBtn.innerText = 'Sending...';
@@ -2151,7 +2152,7 @@
 
             const formData = new FormData(this);
             const data = Object.fromEntries(formData.entries());
-
+             
             // Add configuration for FormSubmit
             data['_subject'] = `New Service Inquiry: ${data.service || 'General'}`;
             data['_cc'] = 'agoodson@3dtsi.com';
@@ -2180,6 +2181,7 @@
                     submitBtn.disabled = false;
                 });
         });
+        */
 
         // Intersection Observer for animations
         const observer = new IntersectionObserver((entries) => {
