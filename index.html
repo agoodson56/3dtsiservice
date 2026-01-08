@@ -2057,4 +2057,9 @@
             });
         }, { threshold: 0.1 });
 
-        document.querySelectorAll('.service-card, .approach-card, .project-card').forEach
+        document
+            .querySelectorAll('.service-card, .approach-card, .project-card')
+            .forEach(card => {
+                observer.observe(card);
+            });
+    </script>
