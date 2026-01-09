@@ -26,7 +26,8 @@ module.exports = defineConfig({
                 'division9/why3d': resolve(__dirname, 'division9/why3d.html'),
                 'division9/strategic_it': resolve(__dirname, 'division9/strategic-it.html'),
                 'division9/enterprise_solutions': resolve(__dirname, 'division9/enterprise-solutions.html'),
-                'division9/digital_transformation': resolve(__dirname, 'division9/digital-transformation.html')
+                'division9/digital_transformation': resolve(__dirname, 'division9/digital-transformation.html'),
+                'division9/service_blueprint': resolve(__dirname, 'division9/service-blueprint.html')
             }
         }
     }
