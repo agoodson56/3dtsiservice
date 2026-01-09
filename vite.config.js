@@ -23,7 +23,10 @@ module.exports = defineConfig({
                 'division9/roi': resolve(__dirname, 'division9/roi.html'),
                 'division9/sla': resolve(__dirname, 'division9/sla.html'),
                 'division9/tech_brain': resolve(__dirname, 'division9/tech-brain.html'),
-                'division9/why3d': resolve(__dirname, 'division9/why3d.html')
+                'division9/why3d': resolve(__dirname, 'division9/why3d.html'),
+                'division9/strategic_it': resolve(__dirname, 'division9/strategic-it.html'),
+                'division9/enterprise_solutions': resolve(__dirname, 'division9/enterprise-solutions.html'),
+                'division9/digital_transformation': resolve(__dirname, 'division9/digital-transformation.html')
             }
         }
     }
