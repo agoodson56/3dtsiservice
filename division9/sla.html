@@ -4251,14 +4251,18 @@ This is a simplified email notification. Full proposal is available in the syste
         );
 
         console.log('Signed proposal sent successfully:', response);
-        // Save to database
-        statusDiv.innerHTML = '<span style="color: #1F979D;">💾 Saving to database...</span>';
-        const dbResult = await saveProposalToPHP(customerSigData, companySigData);
 
-        if (dbResult.success) {
-          statusDiv.innerHTML = `<span style="color: #27ae60;">✅ Success! Email sent and saved to database (ID: ${dbResult.proposalId})</span>`;
-        } else {
-          statusDiv.innerHTML = '<span style="color: #f39c12;">⚠️ Email sent, but database save failed. Contact admin.</span>';
+        // Show success message immediately since email was sent
+        statusDiv.innerHTML = '<span style="color: #27ae60;">✅ Success! Signed proposal has been emailed.</span>';
+
+        // Attempt database save silently (won't work on static hosting like Cloudflare Pages)
+        try {
+          const dbResult = await saveProposalToPHP(customerSigData, companySigData);
+          if (dbResult.success) {
+            statusDiv.innerHTML = `<span style="color: #27ae60;">✅ Success! Email sent and saved to database (ID: ${dbResult.proposalId})</span>`;
+          }
+        } catch (dbError) {
+          console.log('Database save not available (static hosting):', dbError);
         }
       } catch (error) {
         console.error('Submission failed:', error);
