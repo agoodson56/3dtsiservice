@@ -1579,6 +1579,74 @@
         const hideAdminModal = () => { adminModal.classList.remove('active'); resetForm(); };
         const resetForm = () => { adminForm.reset(); document.getElementById('editingId').value = ''; document.getElementById('submitBtn').textContent = 'Add Service'; };
 
+        /* Multi-Portal Password Management - Global function for onclick handler */
+        async function updateAllPasswords() {
+            const techPwd = document.getElementById('newTechPassword').value;
+            const firmwarePwd = document.getElementById('newFirmwarePassword').value;
+            const certPwd = document.getElementById('newCertPassword').value;
+
+            let updated = [];
+
+            // Helper to hash passwords (for Tech Brain and Firmware which use SHA-256)
+            async function hashPassword(password) {
+                const encoder = new TextEncoder();
+                const data = encoder.encode(password);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+
+            // Tech Brain Portal (SHA-256 hash)
+            if (techPwd && techPwd.length >= 4) {
+                const hash = await hashPassword(techPwd);
+                localStorage.setItem('tech_portal_hash', hash);
+                updated.push('Tech Brain');
+            } else if (techPwd && techPwd.length < 4) {
+                document.getElementById('passwordError').textContent = 'Tech Brain password needs at least 4 characters.';
+                document.getElementById('passwordError').classList.add('show');
+                return;
+            }
+
+            // Firmware Portal (SHA-256 hash)
+            if (firmwarePwd && firmwarePwd.length >= 4) {
+                const hash = await hashPassword(firmwarePwd);
+                localStorage.setItem('firmware_portal_hash', hash);
+                updated.push('Firmware');
+            } else if (firmwarePwd && firmwarePwd.length < 4) {
+                document.getElementById('passwordError').textContent = 'Firmware password needs at least 4 characters.';
+                document.getElementById('passwordError').classList.add('show');
+                return;
+            }
+
+            // Certification Portal (plaintext - matching existing certification.html logic)
+            if (certPwd && certPwd.length >= 4) {
+                localStorage.setItem('pagePassword', certPwd);
+                updated.push('Certification');
+            } else if (certPwd && certPwd.length < 4) {
+                document.getElementById('passwordError').textContent = 'Certification password needs at least 4 characters.';
+                document.getElementById('passwordError').classList.add('show');
+                return;
+            }
+
+            // Show result
+            if (updated.length > 0) {
+                document.getElementById('passwordError').classList.remove('show');
+                document.getElementById('passwordSuccess').classList.add('show');
+                document.getElementById('toastMessage').textContent = 'Updated: ' + updated.join(', ');
+                document.getElementById('toast').classList.add('show');
+                setTimeout(() => document.getElementById('toast').classList.remove('show'), 3000);
+                setTimeout(() => document.getElementById('passwordSuccess').classList.remove('show'), 3000);
+
+                // Clear fields
+                document.getElementById('newTechPassword').value = '';
+                document.getElementById('newFirmwarePassword').value = '';
+                document.getElementById('newCertPassword').value = '';
+            } else {
+                document.getElementById('passwordError').textContent = 'Enter at least one new password to update.';
+                document.getElementById('passwordError').classList.add('show');
+            }
+        }
+
         function init() {
             // Initialize Tech Portal Hash if missing (Default: 3Dt$1)
             if (!localStorage.getItem('tech_portal_hash')) {
@@ -1607,72 +1675,6 @@
                 if (await verifyPassword(input)) { isAuthenticated = true; hideLoginModal(); showAdminModal(); showToast('Welcome, Administrator'); }
                 else { document.getElementById('loginError').textContent = 'Incorrect password.'; document.getElementById('loginError').classList.add('show'); }
             });
-
-            /* Multi-Portal Password Management */
-            async function updateAllPasswords() {
-                const techPwd = document.getElementById('newTechPassword').value;
-                const firmwarePwd = document.getElementById('newFirmwarePassword').value;
-                const certPwd = document.getElementById('newCertPassword').value;
-
-                let updated = [];
-
-                // Helper to hash passwords (for Tech Brain and Firmware which use SHA-256)
-                async function hashPassword(password) {
-                    const encoder = new TextEncoder();
-                    const data = encoder.encode(password);
-                    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-                    const hashArray = Array.from(new Uint8Array(hashBuffer));
-                    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-                }
-
-                // Tech Brain Portal (SHA-256 hash)
-                if (techPwd && techPwd.length >= 4) {
-                    const hash = await hashPassword(techPwd);
-                    localStorage.setItem('tech_portal_hash', hash);
-                    updated.push('Tech Brain');
-                } else if (techPwd && techPwd.length < 4) {
-                    document.getElementById('passwordError').textContent = 'Tech Brain password needs at least 4 characters.';
-                    document.getElementById('passwordError').classList.add('show');
-                    return;
-                }
-
-                // Firmware Portal (SHA-256 hash)
-                if (firmwarePwd && firmwarePwd.length >= 4) {
-                    const hash = await hashPassword(firmwarePwd);
-                    localStorage.setItem('firmware_portal_hash', hash);
-                    updated.push('Firmware');
-                } else if (firmwarePwd && firmwarePwd.length < 4) {
-                    document.getElementById('passwordError').textContent = 'Firmware password needs at least 4 characters.';
-                    document.getElementById('passwordError').classList.add('show');
-                    return;
-                }
-
-                // Certification Portal (plaintext - matching existing certification.html logic)
-                if (certPwd && certPwd.length >= 4) {
-                    localStorage.setItem('pagePassword', certPwd);
-                    updated.push('Certification');
-                } else if (certPwd && certPwd.length < 4) {
-                    document.getElementById('passwordError').textContent = 'Certification password needs at least 4 characters.';
-                    document.getElementById('passwordError').classList.add('show');
-                    return;
-                }
-
-                // Show result
-                if (updated.length > 0) {
-                    document.getElementById('passwordError').classList.remove('show');
-                    document.getElementById('passwordSuccess').classList.add('show');
-                    showToast(`Updated: ${updated.join(', ')}`);
-                    setTimeout(() => document.getElementById('passwordSuccess').classList.remove('show'), 3000);
-
-                    // Clear fields
-                    document.getElementById('newTechPassword').value = '';
-                    document.getElementById('newFirmwarePassword').value = '';
-                    document.getElementById('newCertPassword').value = '';
-                } else {
-                    document.getElementById('passwordError').textContent = 'Enter at least one new password to update.';
-                    document.getElementById('passwordError').classList.add('show');
-                }
-            }
 
             adminForm.addEventListener('submit', e => {
                 e.preventDefault();
