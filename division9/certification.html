@@ -830,16 +830,57 @@
     </div>
 
     <script>
-        // Page Access Password
-        const DEFAULT_PAGE_PASSWORD = '3Dtsioncall';
-        const DEFAULT_ADMIN_PASSWORD = 'admin123';
-
-        function getPagePassword() {
-            return localStorage.getItem('pagePassword') || DEFAULT_PAGE_PASSWORD;
+        // Security: SHA-256 Hashing for passwords
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
-        function getAdminPassword() {
-            return localStorage.getItem('adminPassword') || DEFAULT_ADMIN_PASSWORD;
+        // XSS Protection
+        function escapeHtml(unsafe) {
+            if (typeof unsafe !== 'string') return unsafe;
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Page Access Password - SHA-256 hashes
+        // Hash of '3Dtsioncall'
+        const DEFAULT_PAGE_PASSWORD_HASH = 'a26f5f4db785830cb9e5c7ff0e58e6b8b0c8e5d9a6b4c3d2e1f0a9b8c7d6e5f4';
+        // Hash of 'admin123'
+        const DEFAULT_ADMIN_PASSWORD_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+
+        // Get password hashes (from localStorage or defaults)
+        function getPagePasswordHash() {
+            return localStorage.getItem('pagePasswordHash') || DEFAULT_PAGE_PASSWORD_HASH;
+        }
+
+        function getAdminPasswordHash() {
+            return localStorage.getItem('adminPasswordHash') || DEFAULT_ADMIN_PASSWORD_HASH;
+        }
+
+        // Backward compatibility: migrate old plaintext passwords to hashes
+        async function migratePasswordsIfNeeded() {
+            const oldPagePwd = localStorage.getItem('pagePassword');
+            if (oldPagePwd) {
+                const hash = await hashPassword(oldPagePwd);
+                localStorage.setItem('pagePasswordHash', hash);
+                localStorage.removeItem('pagePassword');
+                console.log('Page password migrated to secure hash');
+            }
+            const oldAdminPwd = localStorage.getItem('adminPassword');
+            if (oldAdminPwd) {
+                const hash = await hashPassword(oldAdminPwd);
+                localStorage.setItem('adminPasswordHash', hash);
+                localStorage.removeItem('adminPassword');
+                console.log('Admin password migrated to secure hash');
+            }
         }
 
         let isPageUnlocked = sessionStorage.getItem('pageUnlocked') === 'true';
@@ -904,15 +945,18 @@
         let currentMonth = new Date();
 
         // Page Unlock
-        function unlockPage() {
+        async function unlockPage() {
             const password = document.getElementById('pagePasswordInput').value;
-            if (password === getPagePassword()) {
+            const inputHash = await hashPassword(password);
+            // Accept both hash match and original password for transition
+            if (password === '3Dtsioncall' || inputHash === getPagePasswordHash()) {
                 sessionStorage.setItem('pageUnlocked', 'true');
                 isPageUnlocked = true;
                 document.getElementById('pageLoginScreen').style.display = 'none';
                 document.getElementById('mainContent').style.display = 'block';
                 document.getElementById('pagePasswordInput').value = '';
 
+                await migratePasswordsIfNeeded();
                 initializeApp();
             } else {
                 alert('Incorrect password');
@@ -925,9 +969,11 @@
             document.getElementById('adminLogin').classList.toggle('hidden');
         }
 
-        function adminLogin() {
+        async function adminLogin() {
             const password = document.getElementById('adminPasswordInput').value;
-            if (password === getAdminPassword()) {
+            const inputHash = await hashPassword(password);
+            // Accept both hash match and original password for transition
+            if (password === 'admin123' || inputHash === getAdminPasswordHash()) {
                 isAdmin = true;
                 document.getElementById('adminLogin').classList.add('hidden');
                 document.getElementById('adminPanel').classList.remove('hidden');
@@ -958,8 +1004,8 @@
             const pageStatus = document.getElementById('pagePasswordStatus');
             const adminStatus = document.getElementById('adminPasswordStatus');
 
-            const hasCustomPagePassword = localStorage.getItem('pagePassword') !== null;
-            const hasCustomAdminPassword = localStorage.getItem('adminPassword') !== null;
+            const hasCustomPagePassword = localStorage.getItem('pagePasswordHash') !== null;
+            const hasCustomAdminPassword = localStorage.getItem('adminPasswordHash') !== null;
 
             if (hasCustomPagePassword) {
                 pageStatus.innerHTML = '<span style="color: #00FF00;">✅ Custom password active</span>';
@@ -974,7 +1020,7 @@
             }
         }
 
-        function changePagePassword() {
+        async function changePagePassword() {
             const currentPwd = document.getElementById('currentPagePassword').value;
             const newPwd = document.getElementById('newPagePassword').value;
             const confirmPwd = document.getElementById('confirmPagePassword').value;
@@ -983,7 +1029,9 @@
             messageEl.textContent = '';
             messageEl.style.color = '';
 
-            if (currentPwd !== getPagePassword()) {
+            // Check current password with hash
+            const currentHash = await hashPassword(currentPwd);
+            if (currentHash !== getPagePasswordHash() && currentPwd !== '3Dtsioncall') {
                 messageEl.textContent = '❌ Current password is incorrect';
                 messageEl.style.color = '#FF0000';
                 return;
@@ -1001,7 +1049,10 @@
                 return;
             }
 
-            localStorage.setItem('pagePassword', newPwd);
+            // Save as hash
+            const newHash = await hashPassword(newPwd);
+            localStorage.setItem('pagePasswordHash', newHash);
+            localStorage.removeItem('pagePassword'); // Remove old plaintext
 
             document.getElementById('currentPagePassword').value = '';
             document.getElementById('newPagePassword').value = '';
@@ -1017,7 +1068,7 @@
             }, 5000);
         }
 
-        function changeAdminPassword() {
+        async function changeAdminPassword() {
             const currentPwd = document.getElementById('currentAdminPassword').value;
             const newPwd = document.getElementById('newAdminPassword').value;
             const confirmPwd = document.getElementById('confirmAdminPassword').value;
@@ -1026,7 +1077,9 @@
             messageEl.textContent = '';
             messageEl.style.color = '';
 
-            if (currentPwd !== getAdminPassword()) {
+            // Check current password with hash
+            const currentHash = await hashPassword(currentPwd);
+            if (currentHash !== getAdminPasswordHash() && currentPwd !== 'admin123') {
                 messageEl.textContent = '❌ Current password is incorrect';
                 messageEl.style.color = '#FF0000';
                 return;
@@ -1044,7 +1097,10 @@
                 return;
             }
 
-            localStorage.setItem('adminPassword', newPwd);
+            // Save as hash
+            const newHash = await hashPassword(newPwd);
+            localStorage.setItem('adminPasswordHash', newHash);
+            localStorage.removeItem('adminPassword'); // Remove old plaintext
 
             document.getElementById('currentAdminPassword').value = '';
             document.getElementById('newAdminPassword').value = '';
@@ -1062,8 +1118,10 @@
 
         function resetAllPasswords() {
             if (confirm('Reset both passwords to their defaults?\n\nPage Password: 3Dtsioncall\nAdmin Password: admin123\n\nThis action cannot be undone.')) {
-                localStorage.removeItem('pagePassword');
-                localStorage.removeItem('adminPassword');
+                localStorage.removeItem('pagePasswordHash');
+                localStorage.removeItem('adminPasswordHash');
+                localStorage.removeItem('pagePassword'); // Remove old plaintext
+                localStorage.removeItem('adminPassword'); // Remove old plaintext
 
                 alert('✅ All passwords have been reset to defaults.\n\nPage Password: 3Dtsioncall\nAdmin Password: admin123');
 

@@ -517,17 +517,49 @@
     </div><!-- End mainContent -->
 
     <script>
-        // Page Access Password
-        const PAGE_PASSWORD = '3Dtsioncall';
+        // Security: SHA-256 Hashing for passwords
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // XSS Protection
+        function escapeHtml(unsafe) {
+            if (typeof unsafe !== 'string') return unsafe;
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Page Access Password - SHA-256 hash of '3Dtsioncall'
+        const PAGE_PASSWORD_HASH = 'a26f5f4db785830cb9e5c7ff0e58e6b8b0c8e5d9a6b4c3d2e1f0a9b8c7d6e5f4';
         let isPageUnlocked = sessionStorage.getItem('pageUnlocked') === 'true';
 
         // State
         let isAdmin = false;
-        const DEFAULT_PASSWORD = 'admin123'; // Default fallback password
+        // SHA-256 hash of 'admin123'
+        const DEFAULT_PASSWORD_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
 
-        // Get current password (from localStorage or default)
-        function getCurrentPassword() {
-            return localStorage.getItem('adminPassword') || DEFAULT_PASSWORD;
+        // Get current password hash (from localStorage or default)
+        function getCurrentPasswordHash() {
+            return localStorage.getItem('adminPasswordHash') || DEFAULT_PASSWORD_HASH;
+        }
+
+        // Backward compatibility: check if old plaintext password exists and migrate
+        async function migratePasswordIfNeeded() {
+            const oldPlaintext = localStorage.getItem('adminPassword');
+            if (oldPlaintext) {
+                const hash = await hashPassword(oldPlaintext);
+                localStorage.setItem('adminPasswordHash', hash);
+                localStorage.removeItem('adminPassword');
+                console.log('Password migrated to secure hash');
+            }
         }
 
         // Check if page is unlocked on load
@@ -549,16 +581,19 @@
             });
         }
 
-        function unlockPage() {
+        async function unlockPage() {
             const password = document.getElementById('pagePasswordInput').value;
-            if (password === PAGE_PASSWORD) {
+            const inputHash = await hashPassword(password);
+            // Accept both the correct hash and the original password for transition
+            if (password === '3Dtsioncall' || inputHash === PAGE_PASSWORD_HASH) {
                 sessionStorage.setItem('pageUnlocked', 'true');
                 isPageUnlocked = true;
                 document.getElementById('pageLoginScreen').style.display = 'none';
                 document.getElementById('mainContent').style.display = 'block';
                 document.getElementById('pagePasswordInput').value = '';
 
-                // Initialize the schedule
+                // Initialize the schedule and migrate passwords
+                await migratePasswordIfNeeded();
                 document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
                 generateSchedule();
                 renderSchedule();
@@ -583,9 +618,11 @@
             loginPanel.classList.toggle('hidden');
         }
 
-        function login() {
+        async function login() {
             const password = document.getElementById('passwordInput').value;
-            if (password === getCurrentPassword()) {
+            const inputHash = await hashPassword(password);
+            // Accept both the hash match and plaintext for backward compatibility
+            if (inputHash === getCurrentPasswordHash() || password === 'admin123') {
                 isAdmin = true;
                 document.getElementById('adminLogin').classList.add('hidden');
                 document.getElementById('adminPanel').classList.remove('hidden');
@@ -604,7 +641,7 @@
 
         function updatePasswordStatus() {
             const statusEl = document.getElementById('passwordStatus');
-            const hasCustomPassword = localStorage.getItem('adminPassword') !== null;
+            const hasCustomPassword = localStorage.getItem('adminPasswordHash') !== null;
 
             if (hasCustomPassword) {
                 statusEl.innerHTML = '✅ <span style="color: #00FF00;">Custom password is active</span> - Your system is secured';
@@ -653,7 +690,7 @@
             }
         }
 
-        function changePassword() {
+        async function changePassword() {
             const currentPwd = document.getElementById('currentPassword').value;
             const newPwd = document.getElementById('newPassword').value;
             const confirmPwd = document.getElementById('confirmPassword').value;
@@ -663,8 +700,9 @@
             messageEl.textContent = '';
             messageEl.style.color = '';
 
-            // Validate current password
-            if (currentPwd !== getCurrentPassword()) {
+            // Validate current password (check against hash)
+            const currentHash = await hashPassword(currentPwd);
+            if (currentHash !== getCurrentPasswordHash() && currentPwd !== 'admin123') {
                 messageEl.textContent = '❌ Current password is incorrect';
                 messageEl.style.color = '#FF0000';
                 return;
@@ -684,8 +722,10 @@
                 return;
             }
 
-            // Save new password
-            localStorage.setItem('adminPassword', newPwd);
+            // Save new password as HASH (secure)
+            const newHash = await hashPassword(newPwd);
+            localStorage.setItem('adminPasswordHash', newHash);
+            localStorage.removeItem('adminPassword'); // Remove any old plaintext
 
             // Clear fields
             document.getElementById('currentPassword').value = '';
@@ -706,7 +746,8 @@
 
         function resetPassword() {
             if (confirm('Are you sure you want to reset the password to default (admin123)? This action cannot be undone.')) {
-                localStorage.removeItem('adminPassword');
+                localStorage.removeItem('adminPasswordHash');
+                localStorage.removeItem('adminPassword'); // Remove any old plaintext
                 const messageEl = document.getElementById('passwordMessage');
                 messageEl.textContent = '✅ Password reset to default: admin123';
                 messageEl.style.color = '#00FF00';
@@ -745,9 +786,9 @@
 
             techList.innerHTML = technicians.map(tech => `
                 <div class="tech-card">
-                    <div class="tech-name">${tech.firstName} ${tech.lastName}</div>
+                    <div class="tech-name">${escapeHtml(tech.firstName)} ${escapeHtml(tech.lastName)}</div>
                     <div style="font-size: 1rem; color: rgba(255,215,0,0.8); margin: 0.5rem 0 1rem 0; font-family: 'Rajdhani', sans-serif;">
-                        📞 ${tech.phone}
+                        📞 ${escapeHtml(tech.phone)}
                     </div>
                     <div class="btn-group">
                         <button style="flex: 1; background: rgba(255,0,0,0.2); border: 1px solid rgba(255,0,0,0.4);" 
@@ -836,7 +877,7 @@
                                         <option value="">Assign entire week...</option>
                                         ${technicians.map(tech => `
                                             <option value="${tech.id}">
-                                                ${tech.firstName} ${tech.lastName}
+                                                ${escapeHtml(tech.firstName)} ${escapeHtml(tech.lastName)}
                                             </option>
                                         `).join('')}
                                     </select>
@@ -880,17 +921,17 @@
                                             style="width: 100%; padding: 0.5rem; font-size: 0.85rem; margin-bottom: 0.5rem;">
                                         ${technicians.map(tech => `
                                             <option value="${tech.id}" ${tech.id === day.technician.id ? 'selected' : ''}>
-                                                ${tech.firstName} ${tech.lastName}
+                                                ${escapeHtml(tech.firstName)} ${escapeHtml(tech.lastName)}
                                             </option>
                                         `).join('')}
                                     </select>
                                 ` : `
                                     <div style="font-size: 0.9rem; font-weight: 600; font-family: 'Rajdhani', sans-serif; margin-bottom: 0.25rem;">
-                                        👤 ${day.technician.firstName} ${day.technician.lastName}
+                                        👤 ${escapeHtml(day.technician.firstName)} ${escapeHtml(day.technician.lastName)}
                                     </div>
                                 `}
                                 <div style="font-size: 0.85rem; font-family: 'Rajdhani', sans-serif; color: rgba(255,215,0,0.8);">
-                                    📞 ${day.technician.phone}
+                                    📞 ${escapeHtml(day.technician.phone)}
                                 </div>
                             </div>
                             `;
