@@ -1329,8 +1329,8 @@
       <div class="form-grid">
         <div class="form-group full-width">
           <label>Company Logo URL</label>
-          <input type="url" id="companyLogo" value="media/logo222444.png" placeholder="https://example.com/logo.png"
-            oninput="previewLogo()">
+          <input type="url" id="companyLogo" value="https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png"
+            placeholder="https://example.com/logo.png" oninput="previewLogo()">
           <div class="helper-text">Paste a URL to your company logo</div>
         </div>
         <div class="form-group">
@@ -2417,7 +2417,7 @@
             // We check for the specific domain to avoid overwriting valid external URLs user might have added.
             if (profiles[key].companyLogo && profiles[key].companyLogo.includes('3dtsispecials.com')) {
               console.log(`Fixing legacy logo in profile: ${key}`);
-              profiles[key].companyLogo = 'media/logo222444.png';
+              profiles[key].companyLogo = 'https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png';
               modified = true;
             }
           });
@@ -2435,8 +2435,8 @@
         const previewEl = document.getElementById('logoPreview');
         if (currentEl && currentEl.value.includes('3dtsispecials.com')) {
           console.log('Force-correcting logo field value');
-          currentEl.value = 'media/logo222444.png';
-          if (previewEl) previewEl.src = 'media/logo222444.png';
+          currentEl.value = 'https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png';
+          if (previewEl) previewEl.src = 'https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png';
         }
       }, 500); // 500ms delay to ensure it runs after other load scripts
     });
@@ -4975,7 +4975,7 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyWebsite: 'www.3dtsi.com',
           companyAddress: '11365 Sunrise Gold Circle Rancho Cordova, CA 95742',
           companyLicenses: 'CSLB# 757157 – NV# 0049045 – AZ# 332533',
-          companyLogo: 'media/logo222444.png'
+          companyLogo: 'https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png'
         },
         'Livermore Office': {
           companyName: '3D Technology Services',
@@ -4983,7 +4983,7 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyWebsite: 'www.3dtsi.com',
           companyAddress: '7616 Las Positas Road, Livermore, CA 94551',
           companyLicenses: 'CSLB# 757157 – NV# 0049045 – AZ# 332533',
-          companyLogo: 'media/logo222444.png'
+          companyLogo: 'https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png'
         },
         'Nevada Office - Sparks': {
           companyName: '3D Technology Services',
@@ -4991,7 +4991,7 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyWebsite: 'www.3dtsi.com',
           companyAddress: '1430 Greg Street, Suite 511, Sparks, Nevada 89431',
           companyLicenses: 'CSLB# 757157 – NV# 0049045 – AZ# 332533',
-          companyLogo: 'media/logo222444.png'
+          companyLogo: 'https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png'
         },
         'Idaho Office - McCall': {
           companyName: '3D Technology Services',
@@ -4999,7 +4999,7 @@ This is an unsigned proposal for review. Customer should review all tier options
           companyWebsite: 'www.3dtsi.com',
           companyAddress: '411 Deinhard Lane, Ste F #331, McCall, ID 83638',
           companyLicenses: 'CSLB# 757157 – NV# 0049045 – AZ# 332533',
-          companyLogo: 'media/logo222444.png'
+          companyLogo: 'https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png'
         }
       };
 
