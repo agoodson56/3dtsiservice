@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Transformation | 3D TSI</title>
+    <meta name="description"
+        content="Accelerate innovation with digital transformation. Cloud migration, AI automation, legacy modernization, and emerging technology adoption strategies.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -25,7 +27,6 @@
             --gray-dark: #555;
             --gray: #666;
             --gray-light: #777;
-            --gray-lighter: #888;
             --white: #ffffff;
         }
 
@@ -34,15 +35,13 @@
             background: linear-gradient(180deg, var(--black) 0%, var(--black-light) 50%, #0d0d0d 100%);
             color: var(--white);
             font-family: 'Cormorant Garamond', Georgia, serif;
-            position: relative;
             overflow-x: hidden;
         }
 
         .grid-overlay {
             position: fixed;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
+            background-image: linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px);
             background-size: 60px 60px;
             pointer-events: none;
@@ -89,7 +88,6 @@
         .logo-container img {
             height: 38px !important;
             width: auto !important;
-            max-width: none !important;
             object-fit: contain;
         }
 
@@ -123,7 +121,6 @@
             text-transform: uppercase;
             font-family: 'Helvetica Neue', sans-serif;
             transition: color 0.3s ease;
-            font-weight: 400;
         }
 
         header.executive-header nav a:hover {
@@ -163,22 +160,23 @@
             z-index: 1;
         }
 
-        .corner-tl {
+        .corner-tl,
+        .corner-br {
             position: absolute;
-            top: 100px;
-            left: 40px;
             width: 80px;
             height: 80px;
+        }
+
+        .corner-tl {
+            top: 100px;
+            left: 40px;
             border-left: 1px solid rgba(212, 175, 55, 0.3);
             border-top: 1px solid rgba(212, 175, 55, 0.3);
         }
 
         .corner-br {
-            position: absolute;
             bottom: 40px;
             right: 40px;
-            width: 80px;
-            height: 80px;
             border-right: 1px solid rgba(212, 175, 55, 0.3);
             border-bottom: 1px solid rgba(212, 175, 55, 0.3);
         }
@@ -212,7 +210,6 @@
             font-weight: 300;
             line-height: 1.1;
             margin-bottom: 32px;
-            letter-spacing: -1px;
         }
 
         h1 span {
@@ -231,7 +228,7 @@
         }
 
         .content-section {
-            padding: 120px 60px;
+            padding: 100px 60px;
             position: relative;
             z-index: 1;
         }
@@ -243,13 +240,12 @@
 
         .section-header {
             text-align: center;
-            margin-bottom: 80px;
+            margin-bottom: 60px;
         }
 
         .section-header h2 {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 300;
-            line-height: 1.2;
         }
 
         .section-header h2 span {
@@ -257,14 +253,60 @@
             font-style: italic;
         }
 
+        .section-intro {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+            font-size: 16px;
+            color: var(--gray-light);
+            line-height: 1.8;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        .stats-banner {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 40px 24px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-value {
+            font-size: 42px;
+            color: var(--gold);
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--gray);
+            text-transform: uppercase;
+            font-family: 'Helvetica Neue', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .stat-desc {
+            font-size: 13px;
+            color: var(--gray-light);
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
+            gap: 30px;
         }
 
         .service-card {
-            padding: 48px 40px;
+            padding: 40px 32px;
             border: 1px solid rgba(212, 175, 55, 0.15);
             background: rgba(0, 0, 0, 0.3);
             transition: all 0.4s ease;
@@ -273,34 +315,54 @@
         .service-card:hover {
             border-color: rgba(212, 175, 55, 0.5);
             background: rgba(212, 175, 55, 0.05);
-            transform: translateY(-8px);
+            transform: translateY(-5px);
         }
 
         .service-icon {
-            font-size: 32px;
-            color: var(--gold);
-            margin-bottom: 24px;
-            opacity: 0.8;
+            font-size: 28px;
+            margin-bottom: 20px;
         }
 
         .service-card h3 {
-            font-size: 22px;
-            font-weight: 400;
-            margin-bottom: 16px;
-            letter-spacing: 0.5px;
+            font-size: 20px;
+            margin-bottom: 12px;
         }
 
-        .service-card p {
+        .service-card>p {
             font-size: 14px;
             color: var(--gray-light);
-            line-height: 1.8;
+            line-height: 1.7;
             font-family: 'Helvetica Neue', sans-serif;
-            font-weight: 300;
+            margin-bottom: 16px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding-top: 16px;
+        }
+
+        .service-card ul li {
+            font-size: 13px;
+            color: var(--gray);
+            font-family: 'Helvetica Neue', sans-serif;
+            padding: 6px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .service-card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 10px;
         }
 
         .benefits-section {
-            padding: 120px 60px;
-            background: linear-gradient(180deg, rgba(212, 175, 55, 0.02) 0%, transparent 100%);
+            padding: 100px 60px;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.03) 0%, transparent 100%);
             position: relative;
             z-index: 1;
         }
@@ -322,7 +384,7 @@
             font-size: 48px;
             color: var(--gold);
             font-weight: 300;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         .benefit-label {
@@ -333,23 +395,74 @@
             font-family: 'Helvetica Neue', sans-serif;
         }
 
+        .journey-section {
+            padding: 100px 60px;
+        }
+
+        .journey-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .journey-step {
+            padding: 32px 24px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .journey-step::after {
+            content: '→';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        .journey-step:last-child::after {
+            display: none;
+        }
+
+        .journey-number {
+            font-size: 36px;
+            color: var(--gold);
+            opacity: 0.4;
+            margin-bottom: 12px;
+        }
+
+        .journey-step h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .journey-step p {
+            font-size: 12px;
+            color: var(--gray-light);
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
         .cta-section {
-            padding: 160px 60px;
+            padding: 120px 60px;
             text-align: center;
             position: relative;
             z-index: 1;
         }
 
         .cta-content {
-            max-width: 800px;
+            max-width: 700px;
             margin: 0 auto;
         }
 
         .cta-content h2 {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 300;
-            margin-bottom: 24px;
-            line-height: 1.2;
+            margin-bottom: 20px;
         }
 
         .cta-content h2 span {
@@ -360,10 +473,9 @@
         .cta-content p {
             font-size: 16px;
             color: var(--gray-light);
-            margin-bottom: 48px;
+            margin-bottom: 40px;
             line-height: 1.8;
             font-family: 'Helvetica Neue', sans-serif;
-            font-weight: 300;
         }
 
         .btn-gold {
@@ -405,7 +517,6 @@
         .footer-logo img {
             height: 36px;
             width: auto;
-            object-fit: contain;
             opacity: 0.8;
         }
 
@@ -417,20 +528,30 @@
         }
 
         @media (max-width: 1024px) {
-            .benefits-grid {
+
+            .stats-banner,
+            .benefits-grid,
+            .journey-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .hero,
+            .journey-step::after {
+                display: none;
+            }
+
             .content-section,
             .benefits-section,
-            .cta-section {
-                padding: 80px 30px;
+            .cta-section,
+            .journey-section {
+                padding: 60px 30px;
             }
         }
 
         @media (max-width: 768px) {
-            .benefits-grid {
+
+            .stats-banner,
+            .benefits-grid,
+            .journey-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -447,7 +568,6 @@
     <div class="grid-overlay"></div>
     <div class="top-line"></div>
 
-    <!-- Navigation -->
     <header class="executive-header">
         <div class="logo-container">
             <a href="index9.html">
@@ -470,17 +590,45 @@
     <section class="hero">
         <div class="corner-tl"></div>
         <div class="corner-br"></div>
-
         <div class="hero-content">
             <div class="eyebrow">Digital Transformation</div>
-            <h1>
-                Accelerate <span>Innovation</span><br>
-                with Modernization
-            </h1>
+            <h1>Accelerate <span>Innovation</span><br>with Modernization</h1>
             <p class="hero-text">
                 Comprehensive modernization strategies that revolutionize how your organization operates.
-                From legacy system migration to emerging technology adoption, we drive meaningful change.
+                From legacy system migration to emerging technology adoption, we drive meaningful change
+                with 85% of executives recognizing modernization as critical for AI integration.
             </p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="content-section"
+        style="background: linear-gradient(180deg, rgba(212, 175, 55, 0.02) 0%, transparent 100%);">
+        <div class="content-container">
+            <div class="section-header">
+                <h2>The Digital <span>Imperative</span></h2>
+            </div>
+            <p class="section-intro">
+                Global cloud spending is projected to reach $678.8 billion in 2024—a 20.4% increase year over year.
+                Organizations that embrace digital transformation gain decisive competitive advantages.
+            </p>
+            <div class="stats-banner">
+                <div class="stat-card">
+                    <div class="stat-value">73%</div>
+                    <div class="stat-label">Hybrid Cloud</div>
+                    <div class="stat-desc">Enterprises using hybrid cloud strategies in 2024</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">53%</div>
+                    <div class="stat-label">AI Adoption</div>
+                    <div class="stat-desc">Organizations adopting AI/ML in the coming year</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">88%</div>
+                    <div class="stat-label">Containers</div>
+                    <div class="stat-desc">IT companies using container technologies</div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -494,38 +642,76 @@
                 <div class="service-card">
                     <div class="service-icon">🔄</div>
                     <h3>Legacy Modernization</h3>
-                    <p>Breathe new life into legacy systems. We modernize aging infrastructure while preserving your
-                        critical business logic and data.</p>
+                    <p>Breathe new life into legacy systems. 85% of senior executives are concerned existing technology
+                        will hinder AI integration. We modernize aging infrastructure while preserving critical business
+                        logic.</p>
+                    <ul>
+                        <li>Application assessment & rationalization</li>
+                        <li>Rehosting, replatforming, refactoring</li>
+                        <li>Technical debt reduction</li>
+                        <li>Microservices decomposition</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">☁️</div>
                     <h3>Cloud Migration</h3>
-                    <p>Seamless migration to cloud platforms with hybrid and multi-cloud strategies tailored to your
-                        specific requirements.</p>
+                    <p>Seamless migration to cloud platforms. More than half of companies have migrated a majority of
+                        their IT environments. We design hybrid and multi-cloud strategies tailored to your
+                        requirements.</p>
+                    <ul>
+                        <li>Cloud readiness assessment</li>
+                        <li>Hybrid & multi-cloud architecture</li>
+                        <li>Workload optimization</li>
+                        <li>Cost management & FinOps</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">🤖</div>
                     <h3>AI & Automation</h3>
-                    <p>Leverage artificial intelligence and machine learning to automate processes, gain insights, and
-                        enhance decision-making.</p>
+                    <p>Leverage artificial intelligence and RPA to automate processes and enhance decision-making.
+                        Agentic AI is creating "virtual coworkers" that execute multi-step workflows autonomously.</p>
+                    <ul>
+                        <li>Robotic Process Automation (RPA)</li>
+                        <li>AI-powered analytics</li>
+                        <li>Intelligent document processing</li>
+                        <li>Agentic AI implementation</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">📱</div>
                     <h3>Mobile & IoT</h3>
-                    <p>Connect your workforce and assets with mobile solutions and IoT platforms that enable real-time
-                        visibility and control.</p>
+                    <p>Connect your workforce and assets with mobile solutions and IoT platforms. AI and robotics are
+                        converging to solve real-world problems with unprecedented efficiency.</p>
+                    <ul>
+                        <li>Mobile application development</li>
+                        <li>IoT sensor integration</li>
+                        <li>Edge computing solutions</li>
+                        <li>Real-time asset tracking</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">🔌</div>
                     <h3>API Integration</h3>
-                    <p>Break down silos with robust API strategies that enable seamless data flow across your enterprise
-                        ecosystem.</p>
+                    <p>Break down data silos with robust API strategies that enable seamless data flow across your
+                        enterprise ecosystem. Create composable architectures for maximum agility.</p>
+                    <ul>
+                        <li>API design & development</li>
+                        <li>Integration platform as a Service (iPaaS)</li>
+                        <li>Event-driven architecture</li>
+                        <li>API security & governance</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">📊</div>
                     <h3>Analytics & BI</h3>
                     <p>Transform raw data into actionable intelligence with advanced analytics, dashboards, and business
-                        intelligence solutions.</p>
+                        intelligence solutions. Enable data-driven decision making at every level.</p>
+                    <ul>
+                        <li>Data warehouse modernization</li>
+                        <li>Real-time dashboards</li>
+                        <li>Predictive analytics</li>
+                        <li>Self-service BI platforms</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -556,6 +742,35 @@
         </div>
     </section>
 
+    <!-- Transformation Journey -->
+    <section class="journey-section">
+        <div class="section-header">
+            <h2>Your <span>Journey</span></h2>
+        </div>
+        <div class="journey-grid">
+            <div class="journey-step">
+                <div class="journey-number">01</div>
+                <h3>Assess</h3>
+                <p>Evaluate current state and define transformation goals</p>
+            </div>
+            <div class="journey-step">
+                <div class="journey-number">02</div>
+                <h3>Strategize</h3>
+                <p>Develop roadmap with priorities, timelines, and quick wins</p>
+            </div>
+            <div class="journey-step">
+                <div class="journey-number">03</div>
+                <h3>Execute</h3>
+                <p>Implement changes iteratively with continuous feedback</p>
+            </div>
+            <div class="journey-step">
+                <div class="journey-number">04</div>
+                <h3>Scale</h3>
+                <p>Expand successful initiatives across the organization</p>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="cta-content">
@@ -568,7 +783,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-logo">

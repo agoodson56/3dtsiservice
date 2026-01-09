@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enterprise Solutions | 3D TSI</title>
+    <meta name="description"
+        content="Scalable enterprise technology solutions for Fortune 500 operations. Data centers, network architecture, video surveillance, access control, and disaster recovery.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -25,7 +27,6 @@
             --gray-dark: #555;
             --gray: #666;
             --gray-light: #777;
-            --gray-lighter: #888;
             --white: #ffffff;
         }
 
@@ -34,15 +35,13 @@
             background: linear-gradient(180deg, var(--black) 0%, var(--black-light) 50%, #0d0d0d 100%);
             color: var(--white);
             font-family: 'Cormorant Garamond', Georgia, serif;
-            position: relative;
             overflow-x: hidden;
         }
 
         .grid-overlay {
             position: fixed;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
+            background-image: linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px);
             background-size: 60px 60px;
             pointer-events: none;
@@ -89,7 +88,6 @@
         .logo-container img {
             height: 38px !important;
             width: auto !important;
-            max-width: none !important;
             object-fit: contain;
         }
 
@@ -123,7 +121,6 @@
             text-transform: uppercase;
             font-family: 'Helvetica Neue', sans-serif;
             transition: color 0.3s ease;
-            font-weight: 400;
         }
 
         header.executive-header nav a:hover {
@@ -163,22 +160,23 @@
             z-index: 1;
         }
 
-        .corner-tl {
+        .corner-tl,
+        .corner-br {
             position: absolute;
-            top: 100px;
-            left: 40px;
             width: 80px;
             height: 80px;
+        }
+
+        .corner-tl {
+            top: 100px;
+            left: 40px;
             border-left: 1px solid rgba(212, 175, 55, 0.3);
             border-top: 1px solid rgba(212, 175, 55, 0.3);
         }
 
         .corner-br {
-            position: absolute;
             bottom: 40px;
             right: 40px;
-            width: 80px;
-            height: 80px;
             border-right: 1px solid rgba(212, 175, 55, 0.3);
             border-bottom: 1px solid rgba(212, 175, 55, 0.3);
         }
@@ -212,7 +210,6 @@
             font-weight: 300;
             line-height: 1.1;
             margin-bottom: 32px;
-            letter-spacing: -1px;
         }
 
         h1 span {
@@ -231,7 +228,7 @@
         }
 
         .content-section {
-            padding: 120px 60px;
+            padding: 100px 60px;
             position: relative;
             z-index: 1;
         }
@@ -243,13 +240,12 @@
 
         .section-header {
             text-align: center;
-            margin-bottom: 80px;
+            margin-bottom: 60px;
         }
 
         .section-header h2 {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 300;
-            line-height: 1.2;
         }
 
         .section-header h2 span {
@@ -257,14 +253,24 @@
             font-style: italic;
         }
 
+        .section-intro {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+            font-size: 16px;
+            color: var(--gray-light);
+            line-height: 1.8;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
+            gap: 30px;
         }
 
         .service-card {
-            padding: 48px 40px;
+            padding: 40px 32px;
             border: 1px solid rgba(212, 175, 55, 0.15);
             background: rgba(0, 0, 0, 0.3);
             transition: all 0.4s ease;
@@ -273,34 +279,54 @@
         .service-card:hover {
             border-color: rgba(212, 175, 55, 0.5);
             background: rgba(212, 175, 55, 0.05);
-            transform: translateY(-8px);
+            transform: translateY(-5px);
         }
 
         .service-icon {
-            font-size: 32px;
-            color: var(--gold);
-            margin-bottom: 24px;
-            opacity: 0.8;
+            font-size: 28px;
+            margin-bottom: 20px;
         }
 
         .service-card h3 {
-            font-size: 22px;
-            font-weight: 400;
-            margin-bottom: 16px;
-            letter-spacing: 0.5px;
+            font-size: 20px;
+            margin-bottom: 12px;
         }
 
-        .service-card p {
+        .service-card>p {
             font-size: 14px;
             color: var(--gray-light);
-            line-height: 1.8;
+            line-height: 1.7;
             font-family: 'Helvetica Neue', sans-serif;
-            font-weight: 300;
+            margin-bottom: 16px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding-top: 16px;
+        }
+
+        .service-card ul li {
+            font-size: 13px;
+            color: var(--gray);
+            font-family: 'Helvetica Neue', sans-serif;
+            padding: 6px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .service-card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 10px;
         }
 
         .benefits-section {
-            padding: 120px 60px;
-            background: linear-gradient(180deg, rgba(212, 175, 55, 0.02) 0%, transparent 100%);
+            padding: 100px 60px;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.03) 0%, transparent 100%);
             position: relative;
             z-index: 1;
         }
@@ -322,7 +348,7 @@
             font-size: 48px;
             color: var(--gold);
             font-weight: 300;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         .benefit-label {
@@ -333,23 +359,79 @@
             font-family: 'Helvetica Neue', sans-serif;
         }
 
+        .architecture-section {
+            padding: 100px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .arch-layer {
+            padding: 40px 32px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .arch-layer h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--gold);
+        }
+
+        .arch-layer p {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.6;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        .compliance-section {
+            padding: 80px 60px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .compliance-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .compliance-badge {
+            padding: 16px 32px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
         .cta-section {
-            padding: 160px 60px;
+            padding: 120px 60px;
             text-align: center;
             position: relative;
             z-index: 1;
         }
 
         .cta-content {
-            max-width: 800px;
+            max-width: 700px;
             margin: 0 auto;
         }
 
         .cta-content h2 {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 300;
-            margin-bottom: 24px;
-            line-height: 1.2;
+            margin-bottom: 20px;
         }
 
         .cta-content h2 span {
@@ -360,10 +442,9 @@
         .cta-content p {
             font-size: 16px;
             color: var(--gray-light);
-            margin-bottom: 48px;
+            margin-bottom: 40px;
             line-height: 1.8;
             font-family: 'Helvetica Neue', sans-serif;
-            font-weight: 300;
         }
 
         .btn-gold {
@@ -405,7 +486,6 @@
         .footer-logo img {
             height: 36px;
             width: auto;
-            object-fit: contain;
             opacity: 0.8;
         }
 
@@ -417,20 +497,23 @@
         }
 
         @media (max-width: 1024px) {
-            .benefits-grid {
+
+            .benefits-grid,
+            .architecture-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .hero,
             .content-section,
             .benefits-section,
             .cta-section {
-                padding: 80px 30px;
+                padding: 60px 30px;
             }
         }
 
         @media (max-width: 768px) {
-            .benefits-grid {
+
+            .benefits-grid,
+            .architecture-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -447,7 +530,6 @@
     <div class="grid-overlay"></div>
     <div class="top-line"></div>
 
-    <!-- Navigation -->
     <header class="executive-header">
         <div class="logo-container">
             <a href="index9.html">
@@ -470,17 +552,46 @@
     <section class="hero">
         <div class="corner-tl"></div>
         <div class="corner-br"></div>
-
         <div class="hero-content">
             <div class="eyebrow">Enterprise Solutions</div>
-            <h1>
-                Scalable Systems for<br>
-                <span>Fortune 500 Operations</span>
-            </h1>
+            <h1>Scalable Systems for<br><span>Fortune 500 Operations</span></h1>
             <p class="hero-text">
-                Purpose-built technology architecture designed to handle the complexity and scale
-                of enterprise demands. From data centers to distributed systems, we deliver reliability at scale.
+                Purpose-built technology architecture designed to handle the complexity and scale of enterprise demands.
+                From data centers to distributed systems, we deliver reliability, security, and 99.99% uptime at scale.
             </p>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="architecture-section"
+        style="background: linear-gradient(180deg, rgba(212, 175, 55, 0.02) 0%, transparent 100%);">
+        <div class="content-container">
+            <div class="section-header">
+                <h2>Enterprise <span>Architecture</span></h2>
+            </div>
+            <p class="section-intro">
+                We implement Cisco's proven multilayer infrastructure architecture, providing port density,
+                connectivity,
+                and security services across core, aggregation, and access layers for maximum scalability and
+                redundancy.
+            </p>
+            <div class="architecture-grid">
+                <div class="arch-layer">
+                    <h3>Core Layer</h3>
+                    <p>High-speed backbone providing fast transport between distribution layer modules with full
+                        redundancy and failover capabilities.</p>
+                </div>
+                <div class="arch-layer">
+                    <h3>Aggregation Layer</h3>
+                    <p>Policy enforcement, security services, and traffic optimization. Includes firewalls, load
+                        balancers, and intrusion prevention.</p>
+                </div>
+                <div class="arch-layer">
+                    <h3>Access Layer</h3>
+                    <p>Connection point for end devices with port security, VLAN assignment, and network access control
+                        (NAC) integration.</p>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -495,37 +606,73 @@
                     <div class="service-icon">🏢</div>
                     <h3>Data Center Solutions</h3>
                     <p>Design, deployment, and management of high-availability data center infrastructure with redundant
-                        power, cooling, and network connectivity.</p>
+                        power, cooling, and network connectivity meeting Tier III/IV standards.</p>
+                    <ul>
+                        <li>Redundant power (N+1, 2N configurations)</li>
+                        <li>Precision cooling systems</li>
+                        <li>Spine-Leaf network architecture</li>
+                        <li>Hot/cold aisle containment</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">🌐</div>
                     <h3>Network Architecture</h3>
                     <p>Enterprise-grade network design with SD-WAN, MPLS, and hybrid connectivity solutions for global
-                        operations.</p>
+                        operations with network segmentation and Zero Trust principles.</p>
+                    <ul>
+                        <li>SD-WAN implementation</li>
+                        <li>MPLS & hybrid connectivity</li>
+                        <li>Network segmentation & micro-segmentation</li>
+                        <li>Next-generation firewalls (NGFWs)</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">🔄</div>
                     <h3>Disaster Recovery</h3>
                     <p>Business continuity and disaster recovery planning with automated failover, data replication, and
-                        recovery testing.</p>
+                        regular recovery testing to minimize downtime and data loss.</p>
+                    <ul>
+                        <li>Automated failover systems</li>
+                        <li>Real-time data replication</li>
+                        <li>Recovery time objectives (RTO) planning</li>
+                        <li>Regular DR testing & validation</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">📹</div>
                     <h3>Video Surveillance</h3>
-                    <p>Enterprise video surveillance systems with AI-powered analytics, centralized management, and 24/7
-                        monitoring capabilities.</p>
+                    <p>Enterprise video surveillance with AI-powered analytics, facial recognition, and 24/7 real-time
+                        monitoring. Strategic camera placement ensures complete facility coverage.</p>
+                    <ul>
+                        <li>AI-powered facial recognition</li>
+                        <li>Thermal & low-light cameras</li>
+                        <li>Centralized video management (VMS)</li>
+                        <li>Redundant storage with encryption</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">🚪</div>
                     <h3>Access Control</h3>
-                    <p>Unified physical security platforms integrating access control, visitor management, and identity
-                        verification systems.</p>
+                    <p>Unified physical security with multifactor authentication, biometric verification, and tiered
+                        access policies. Anti-tailgating systems and mantrap configurations for high-security areas.</p>
+                    <ul>
+                        <li>Biometric authentication (fingerprint, retinal)</li>
+                        <li>Role-based access control (RBAC)</li>
+                        <li>Mantrap & anti-tailgating systems</li>
+                        <li>Visitor management integration</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">📊</div>
                     <h3>Infrastructure Monitoring</h3>
-                    <p>Real-time monitoring and alerting for all critical systems with predictive analytics and
-                        automated remediation.</p>
+                    <p>Real-time monitoring and alerting for critical systems with predictive analytics, automated
+                        remediation, and comprehensive SIEM integration for security events.</p>
+                    <ul>
+                        <li>24/7 NOC monitoring</li>
+                        <li>SIEM integration</li>
+                        <li>Predictive analytics & alerting</li>
+                        <li>Automated incident response</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -550,11 +697,25 @@
                 <div class="benefit-label">Enterprise Clients</div>
             </div>
             <div class="benefit-item">
-                <div class="benefit-value">
-                    < 4hr</div>
-                        <div class="benefit-label">Response Time</div>
-                </div>
+                <div class="benefit-value">&lt;4hr</div>
+                <div class="benefit-label">Response Time</div>
             </div>
+        </div>
+    </section>
+
+    <!-- Compliance Section -->
+    <section class="compliance-section">
+        <div class="section-header">
+            <h2>Compliance <span>Standards</span></h2>
+        </div>
+        <div class="compliance-grid">
+            <div class="compliance-badge">SOC 2</div>
+            <div class="compliance-badge">ISO 27001</div>
+            <div class="compliance-badge">HIPAA</div>
+            <div class="compliance-badge">PCI DSS</div>
+            <div class="compliance-badge">GDPR</div>
+            <div class="compliance-badge">FedRAMP</div>
+        </div>
     </section>
 
     <!-- CTA Section -->
@@ -569,7 +730,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-logo">

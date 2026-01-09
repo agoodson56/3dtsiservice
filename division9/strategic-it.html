@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Strategic IT Consulting | 3D TSI</title>
+    <meta name="description"
+        content="Transform your technology infrastructure with executive-level IT consulting. Strategic roadmapping, cybersecurity architecture, cloud strategy, and AI integration services.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -25,7 +27,6 @@
             --gray-dark: #555;
             --gray: #666;
             --gray-light: #777;
-            --gray-lighter: #888;
             --white: #ffffff;
         }
 
@@ -34,15 +35,13 @@
             background: linear-gradient(180deg, var(--black) 0%, var(--black-light) 50%, #0d0d0d 100%);
             color: var(--white);
             font-family: 'Cormorant Garamond', Georgia, serif;
-            position: relative;
             overflow-x: hidden;
         }
 
         .grid-overlay {
             position: fixed;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
+            background-image: linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px);
             background-size: 60px 60px;
             pointer-events: none;
@@ -89,7 +88,6 @@
         .logo-container img {
             height: 38px !important;
             width: auto !important;
-            max-width: none !important;
             object-fit: contain;
         }
 
@@ -123,7 +121,6 @@
             text-transform: uppercase;
             font-family: 'Helvetica Neue', sans-serif;
             transition: color 0.3s ease;
-            font-weight: 400;
         }
 
         header.executive-header nav a:hover {
@@ -163,22 +160,23 @@
             z-index: 1;
         }
 
-        .corner-tl {
+        .corner-tl,
+        .corner-br {
             position: absolute;
-            top: 100px;
-            left: 40px;
             width: 80px;
             height: 80px;
+        }
+
+        .corner-tl {
+            top: 100px;
+            left: 40px;
             border-left: 1px solid rgba(212, 175, 55, 0.3);
             border-top: 1px solid rgba(212, 175, 55, 0.3);
         }
 
         .corner-br {
-            position: absolute;
             bottom: 40px;
             right: 40px;
-            width: 80px;
-            height: 80px;
             border-right: 1px solid rgba(212, 175, 55, 0.3);
             border-bottom: 1px solid rgba(212, 175, 55, 0.3);
         }
@@ -212,7 +210,6 @@
             font-weight: 300;
             line-height: 1.1;
             margin-bottom: 32px;
-            letter-spacing: -1px;
         }
 
         h1 span {
@@ -231,7 +228,7 @@
         }
 
         .content-section {
-            padding: 120px 60px;
+            padding: 100px 60px;
             position: relative;
             z-index: 1;
         }
@@ -243,13 +240,12 @@
 
         .section-header {
             text-align: center;
-            margin-bottom: 80px;
+            margin-bottom: 60px;
         }
 
         .section-header h2 {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 300;
-            line-height: 1.2;
         }
 
         .section-header h2 span {
@@ -257,14 +253,74 @@
             font-style: italic;
         }
 
+        .section-intro {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+            font-size: 16px;
+            color: var(--gray-light);
+            line-height: 1.8;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .method-step {
+            text-align: center;
+            padding: 40px 24px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            background: rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .method-step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        .method-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            font-size: 48px;
+            color: var(--gold);
+            font-weight: 300;
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .method-step h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .method-step p {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.6;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
+            gap: 30px;
         }
 
         .service-card {
-            padding: 48px 40px;
+            padding: 40px 32px;
             border: 1px solid rgba(212, 175, 55, 0.15);
             background: rgba(0, 0, 0, 0.3);
             transition: all 0.4s ease;
@@ -273,34 +329,54 @@
         .service-card:hover {
             border-color: rgba(212, 175, 55, 0.5);
             background: rgba(212, 175, 55, 0.05);
-            transform: translateY(-8px);
+            transform: translateY(-5px);
         }
 
         .service-icon {
-            font-size: 32px;
-            color: var(--gold);
-            margin-bottom: 24px;
-            opacity: 0.8;
+            font-size: 28px;
+            margin-bottom: 20px;
         }
 
         .service-card h3 {
-            font-size: 22px;
-            font-weight: 400;
-            margin-bottom: 16px;
-            letter-spacing: 0.5px;
+            font-size: 20px;
+            margin-bottom: 12px;
         }
 
-        .service-card p {
+        .service-card>p {
             font-size: 14px;
             color: var(--gray-light);
-            line-height: 1.8;
+            line-height: 1.7;
             font-family: 'Helvetica Neue', sans-serif;
-            font-weight: 300;
+            margin-bottom: 16px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding-top: 16px;
+        }
+
+        .service-card ul li {
+            font-size: 13px;
+            color: var(--gray);
+            font-family: 'Helvetica Neue', sans-serif;
+            padding: 6px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .service-card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 10px;
         }
 
         .benefits-section {
-            padding: 120px 60px;
-            background: linear-gradient(180deg, rgba(212, 175, 55, 0.02) 0%, transparent 100%);
+            padding: 100px 60px;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.03) 0%, transparent 100%);
             position: relative;
             z-index: 1;
         }
@@ -322,7 +398,7 @@
             font-size: 48px;
             color: var(--gold);
             font-weight: 300;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         .benefit-label {
@@ -333,23 +409,50 @@
             font-family: 'Helvetica Neue', sans-serif;
         }
 
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .industry-card {
+            text-align: center;
+            padding: 40px 24px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .industry-card .service-icon {
+            font-size: 36px;
+        }
+
+        .industry-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .industry-card p {
+            font-size: 13px;
+            color: var(--gray-light);
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
         .cta-section {
-            padding: 160px 60px;
+            padding: 120px 60px;
             text-align: center;
             position: relative;
             z-index: 1;
         }
 
         .cta-content {
-            max-width: 800px;
+            max-width: 700px;
             margin: 0 auto;
         }
 
         .cta-content h2 {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 300;
-            margin-bottom: 24px;
-            line-height: 1.2;
+            margin-bottom: 20px;
         }
 
         .cta-content h2 span {
@@ -360,10 +463,9 @@
         .cta-content p {
             font-size: 16px;
             color: var(--gray-light);
-            margin-bottom: 48px;
+            margin-bottom: 40px;
             line-height: 1.8;
             font-family: 'Helvetica Neue', sans-serif;
-            font-weight: 300;
         }
 
         .btn-gold {
@@ -405,7 +507,6 @@
         .footer-logo img {
             height: 36px;
             width: auto;
-            object-fit: contain;
             opacity: 0.8;
         }
 
@@ -417,19 +518,30 @@
         }
 
         @media (max-width: 1024px) {
+
+            .methodology-grid,
             .benefits-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .hero,
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .method-step::after {
+                display: none;
+            }
+
             .content-section,
             .benefits-section,
             .cta-section {
-                padding: 80px 30px;
+                padding: 60px 30px;
             }
         }
 
         @media (max-width: 768px) {
+
+            .methodology-grid,
             .benefits-grid {
                 grid-template-columns: 1fr;
             }
@@ -447,7 +559,6 @@
     <div class="grid-overlay"></div>
     <div class="top-line"></div>
 
-    <!-- Navigation -->
     <header class="executive-header">
         <div class="logo-container">
             <a href="index9.html">
@@ -470,17 +581,53 @@
     <section class="hero">
         <div class="corner-tl"></div>
         <div class="corner-br"></div>
-
         <div class="hero-content">
             <div class="eyebrow">Strategic IT Consulting</div>
-            <h1>
-                Transform Your Technology<br>
-                <span>Infrastructure</span>
-            </h1>
+            <h1>Transform Your Technology<br><span>Infrastructure</span></h1>
             <p class="hero-text">
                 Executive-level guidance and proven methodologies to optimize your technology investments,
-                reduce operational complexity, and drive measurable business outcomes.
+                reduce operational complexity, and drive measurable business outcomes. We align IT strategy
+                with your business goals using SMART objectives.
             </p>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section class="content-section"
+        style="background: linear-gradient(180deg, rgba(212, 175, 55, 0.02) 0%, transparent 100%);">
+        <div class="content-container">
+            <div class="section-header">
+                <h2>Our <span>Methodology</span></h2>
+            </div>
+            <p class="section-intro">
+                We follow a proven four-phase approach that ensures your technology investments deliver measurable ROI.
+                Our consultative model moves beyond transactional IT support to become a true strategic partner.
+            </p>
+            <div class="methodology-grid">
+                <div class="method-step">
+                    <div class="step-number">01</div>
+                    <h3>Discover</h3>
+                    <p>Comprehensive analysis of your current infrastructure, identifying gaps, risks, and optimization
+                        opportunities.</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">02</div>
+                    <h3>Design</h3>
+                    <p>Custom technology roadmaps with milestones, ROI projections, and timelines aligned to your
+                        business goals.</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">03</div>
+                    <h3>Deploy</h3>
+                    <p>Expert implementation with minimal disruption, leveraging automation and best-practice
+                        frameworks.</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">04</div>
+                    <h3>Optimize</h3>
+                    <p>Continuous monitoring, refinement, and evolution to ensure relevance as your business grows.</p>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -488,44 +635,81 @@
     <section class="content-section">
         <div class="content-container">
             <div class="section-header">
-                <h2>Our <span>Consulting Services</span></h2>
+                <h2>Consulting <span>Services</span></h2>
             </div>
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">📊</div>
                     <h3>Technology Assessment</h3>
-                    <p>Comprehensive analysis of your current infrastructure, identifying gaps, risks, and opportunities
-                        for optimization and modernization.</p>
+                    <p>Comprehensive evaluation of your IT infrastructure, applications, and processes. We identify
+                        technical debt, security vulnerabilities, and modernization opportunities while benchmarking
+                        against industry standards.</p>
+                    <ul>
+                        <li>Infrastructure health analysis</li>
+                        <li>Application portfolio rationalization</li>
+                        <li>Security posture evaluation</li>
+                        <li>Cost optimization opportunities</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">🎯</div>
                     <h3>Strategic Roadmapping</h3>
-                    <p>Custom technology roadmaps aligned with your business objectives, complete with milestones, ROI
-                        projections, and implementation timelines.</p>
+                    <p>Development of multi-year technology roadmaps aligned with business objectives. We create SMART
+                        goals (Specific, Measurable, Achievable, Relevant, Time-bound) with clear milestones.</p>
+                    <ul>
+                        <li>3-5 year strategic planning</li>
+                        <li>Budget forecasting & TCO analysis</li>
+                        <li>Vendor evaluation & selection</li>
+                        <li>Risk mitigation strategies</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">🔐</div>
                     <h3>Security Architecture</h3>
-                    <p>Design and implementation of enterprise security frameworks that protect your assets while
-                        enabling operational agility.</p>
+                    <p>Design and implementation of Zero Trust security frameworks with multi-factor authentication,
+                        endpoint protection, and proactive threat detection to stay ahead of evolving cyber threats.</p>
+                    <ul>
+                        <li>Zero Trust implementation</li>
+                        <li>Multi-factor authentication (MFA)</li>
+                        <li>Security awareness training</li>
+                        <li>Incident response planning</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">⚙️</div>
                     <h3>Process Optimization</h3>
-                    <p>Streamline IT operations with best-practice frameworks, automation strategies, and continuous
-                        improvement methodologies.</p>
+                    <p>Streamline IT operations through automation, ITIL best practices, and continuous improvement
+                        methodologies. Reduce manual effort while improving service quality.</p>
+                    <ul>
+                        <li>ITIL framework implementation</li>
+                        <li>Workflow automation</li>
+                        <li>Service catalog development</li>
+                        <li>SLA optimization</li>
+                    </ul>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">☁️</div>
                     <h3>Cloud Strategy</h3>
-                    <p>Navigate the cloud landscape with confidence. We design migration strategies that minimize risk
-                        and maximize value.</p>
+                    <p>Navigate the cloud landscape with confidence. 73% of enterprises use hybrid cloud strategies. We
+                        design migration plans that minimize risk while maximizing flexibility and cost savings.</p>
+                    <ul>
+                        <li>Hybrid & multi-cloud architecture</li>
+                        <li>Cloud cost optimization</li>
+                        <li>Migration planning & execution</li>
+                        <li>Cloud-native development</li>
+                    </ul>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon">📈</div>
-                    <h3>Digital Enablement</h3>
-                    <p>Leverage emerging technologies to create competitive advantages and transform customer
-                        experiences.</p>
+                    <div class="service-icon">🤖</div>
+                    <h3>AI & Data Strategy</h3>
+                    <p>Leverage AI and advanced analytics to gain actionable insights and automate processes. Over 53%
+                        of organizations are adopting AI/ML to drive competitive advantage.</p>
+                    <ul>
+                        <li>AI readiness assessment</li>
+                        <li>Data governance frameworks</li>
+                        <li>Predictive analytics implementation</li>
+                        <li>Business intelligence solutions</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -556,19 +740,46 @@
         </div>
     </section>
 
+    <!-- Industries Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-header">
+                <h2>Industries <span>We Serve</span></h2>
+            </div>
+            <div class="industries-grid">
+                <div class="industry-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>Healthcare</h3>
+                    <p>HIPAA-compliant solutions for hospitals, clinics, and healthcare networks requiring secure
+                        patient data management.</p>
+                </div>
+                <div class="industry-card">
+                    <div class="service-icon">🏛️</div>
+                    <h3>Government</h3>
+                    <p>Federal and state agency solutions meeting FedRAMP, FISMA, and other compliance requirements.</p>
+                </div>
+                <div class="industry-card">
+                    <div class="service-icon">🏭</div>
+                    <h3>Manufacturing</h3>
+                    <p>Industrial IoT, OT/IT convergence, and supply chain optimization for modern manufacturing
+                        operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="cta-content">
             <h2>Ready to <span>Transform</span>?</h2>
             <p>
                 Schedule a complimentary strategy session with our consulting team.
-                Let's discuss how we can accelerate your technology transformation.
+                Let's discuss how we can accelerate your technology transformation and achieve measurable ROI.
             </p>
             <a href="customer.html" class="btn-gold">Schedule Consultation</a>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-logo">
