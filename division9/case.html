@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Case Studies | 3D Technology Services</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --black: #0a0a0a;
@@ -72,16 +75,28 @@
         }
 
         .nav-logo {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--gold);
-            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 16px;
         }
 
-        .nav-logo span {
-            color: var(--text-primary);
-            font-weight: 300;
+        .nav-logo img {
+            height: 38px;
+        }
+
+        .nav-logo-divider {
+            width: 1px;
+            height: 24px;
+            background: linear-gradient(180deg, transparent, var(--gold), transparent);
+        }
+
+        .nav-logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
         }
 
         .nav-links {
@@ -100,7 +115,8 @@
             cursor: pointer;
         }
 
-        .nav-links a:hover, .nav-links a.active {
+        .nav-links a:hover,
+        .nav-links a.active {
             color: var(--gold);
         }
 
@@ -937,6 +953,7 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -944,8 +961,15 @@
         }
 
         @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
         }
 
         .fade-in {
@@ -1013,7 +1037,9 @@
                 margin: 20px;
             }
 
-            .modal-header, .modal-body, .modal-footer {
+            .modal-header,
+            .modal-body,
+            .modal-footer {
                 padding-left: 30px;
                 padding-right: 30px;
             }
@@ -1055,11 +1081,17 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Navigation -->
     <nav class="nav" id="nav">
         <div class="nav-container">
-            <a href="#" class="nav-logo">3D <span>Technology Services</span></a>
+            <a href="index9.html" class="nav-logo">
+                <img src="https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png"
+                    alt="3D Technology Services">
+                <div class="nav-logo-divider"></div>
+                <span class="nav-logo-text">EXECUTIVE</span>
+            </a>
             <ul class="nav-links">
                 <li><a href="#hero">Home</a></li>
                 <li><a href="#case-studies" class="active">Case Studies</a></li>
@@ -1078,7 +1110,8 @@
                     <strong>Delivered with Precision</strong>
                 </h1>
                 <p class="hero-description">
-                    Transforming critical infrastructure for government, healthcare, transportation, and commercial clients across California, Nevada, Arizona, and Idaho.
+                    Transforming critical infrastructure for government, healthcare, transportation, and commercial
+                    clients across California, Nevada, Arizona, and Idaho.
                 </p>
                 <div class="stats-bar">
                     <div class="stat-item">
@@ -1102,11 +1135,16 @@
     <section class="filter-section">
         <div class="container">
             <div class="filter-container">
-                <button class="filter-btn active" data-filter="all">All Projects <span class="filter-count">6</span></button>
-                <button class="filter-btn" data-filter="transportation">Transportation <span class="filter-count">3</span></button>
-                <button class="filter-btn" data-filter="government">Government <span class="filter-count">1</span></button>
-                <button class="filter-btn" data-filter="manufacturing">Manufacturing <span class="filter-count">1</span></button>
-                <button class="filter-btn" data-filter="education">Education <span class="filter-count">1</span></button>
+                <button class="filter-btn active" data-filter="all">All Projects <span
+                        class="filter-count">6</span></button>
+                <button class="filter-btn" data-filter="transportation">Transportation <span
+                        class="filter-count">3</span></button>
+                <button class="filter-btn" data-filter="government">Government <span
+                        class="filter-count">1</span></button>
+                <button class="filter-btn" data-filter="manufacturing">Manufacturing <span
+                        class="filter-count">1</span></button>
+                <button class="filter-btn" data-filter="education">Education <span
+                        class="filter-count">1</span></button>
             </div>
         </div>
     </section>
@@ -1125,24 +1163,35 @@
                 <!-- Case 1: EV Manufacturing -->
                 <div class="case-card fade-in" data-category="manufacturing" data-id="1">
                     <div class="case-card-expand" onclick="event.stopPropagation(); openModal(1)">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
                         </svg>
                     </div>
                     <div class="case-header">
                         <div class="case-meta">
-                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('manufacturing')">Manufacturing</span>
+                            <span class="case-industry"
+                                onclick="event.stopPropagation(); filterByCategory('manufacturing')">Manufacturing</span>
                             <h3 class="case-title">Major EV Manufacturing Facility</h3>
                             <p class="case-client">Leading Electric Vehicle Manufacturer</p>
                             <p class="case-location">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
                                 Buffalo, Texas
                             </p>
                         </div>
                         <div class="case-year">2024</div>
                     </div>
                     <p class="case-description">
-                        Deployed comprehensive security and structured cabling infrastructure for a state-of-the-art electric vehicle manufacturing facility with advanced video surveillance and access control systems.
+                        Deployed comprehensive security and structured cabling infrastructure for a state-of-the-art
+                        electric vehicle manufacturing facility with advanced video surveillance and access control
+                        systems.
                     </p>
                     <div class="case-metrics">
                         <div class="metric">
@@ -1159,15 +1208,24 @@
                         </div>
                     </div>
                     <div class="case-solutions">
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Surveillance</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Access Control</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('cabling')">Structured Cabling</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('networking')">Network Infrastructure</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video
+                            Surveillance</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Access
+                            Control</span>
+                        <span class="solution-tag"
+                            onclick="event.stopPropagation(); filterByService('cabling')">Structured Cabling</span>
+                        <span class="solution-tag"
+                            onclick="event.stopPropagation(); filterByService('networking')">Network
+                            Infrastructure</span>
                     </div>
                     <div class="case-card-footer">
                         <button class="view-details-btn" onclick="event.stopPropagation(); openModal(1)">
                             View Full Case Study
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -1175,24 +1233,36 @@
                 <!-- Case 2: Sacramento Water Treatment -->
                 <div class="case-card fade-in" data-category="government" data-id="2">
                     <div class="case-card-expand" onclick="event.stopPropagation(); openModal(2)">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
                         </svg>
                     </div>
                     <div class="case-header">
                         <div class="case-meta">
-                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('government')">Government / Utilities</span>
+                            <span class="case-industry"
+                                onclick="event.stopPropagation(); filterByCategory('government')">Government /
+                                Utilities</span>
                             <h3 class="case-title">Water Treatment Plant Security</h3>
                             <p class="case-client">Sacramento Water Treatment</p>
                             <p class="case-location">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
                                 Sacramento, CA
                             </p>
                         </div>
                         <div class="case-year">2023</div>
                     </div>
                     <p class="case-description">
-                        Implemented critical infrastructure protection systems for municipal water treatment facilities with perimeter security, intrusion detection, and video analytics meeting federal regulatory requirements.
+                        Implemented critical infrastructure protection systems for municipal water treatment facilities
+                        with perimeter security, intrusion detection, and video analytics meeting federal regulatory
+                        requirements.
                     </p>
                     <div class="case-metrics">
                         <div class="metric">
@@ -1209,15 +1279,23 @@
                         </div>
                     </div>
                     <div class="case-solutions">
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Perimeter Security</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Intrusion Detection</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Analytics</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('networking')">Secure Networking</span>
+                        <span class="solution-tag"
+                            onclick="event.stopPropagation(); filterByService('security')">Perimeter Security</span>
+                        <span class="solution-tag"
+                            onclick="event.stopPropagation(); filterByService('security')">Intrusion Detection</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video
+                            Analytics</span>
+                        <span class="solution-tag"
+                            onclick="event.stopPropagation(); filterByService('networking')">Secure Networking</span>
                     </div>
                     <div class="case-card-footer">
                         <button class="view-details-btn" onclick="event.stopPropagation(); openModal(2)">
                             View Full Case Study
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -1225,24 +1303,34 @@
                 <!-- Case 3: Sacramento Regional Transit -->
                 <div class="case-card fade-in" data-category="transportation" data-id="3">
                     <div class="case-card-expand" onclick="event.stopPropagation(); openModal(3)">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
                         </svg>
                     </div>
                     <div class="case-header">
                         <div class="case-meta">
-                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('transportation')">Transportation</span>
+                            <span class="case-industry"
+                                onclick="event.stopPropagation(); filterByCategory('transportation')">Transportation</span>
                             <h3 class="case-title">Regional Transit Security System</h3>
                             <p class="case-client">Sacramento Regional Transit</p>
                             <p class="case-location">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
                                 Sacramento, CA
                             </p>
                         </div>
                         <div class="case-year">2023</div>
                     </div>
                     <p class="case-description">
-                        Comprehensive transit security infrastructure across multiple stations with integrated video surveillance, emergency communications, and real-time monitoring for enhanced passenger safety.
+                        Comprehensive transit security infrastructure across multiple stations with integrated video
+                        surveillance, emergency communications, and real-time monitoring for enhanced passenger safety.
                     </p>
                     <div class="case-metrics">
                         <div class="metric">
@@ -1259,14 +1347,22 @@
                         </div>
                     </div>
                     <div class="case-solutions">
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Surveillance</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('av')">Emergency Communications</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('networking')">Network Infrastructure</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video
+                            Surveillance</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('av')">Emergency
+                            Communications</span>
+                        <span class="solution-tag"
+                            onclick="event.stopPropagation(); filterByService('networking')">Network
+                            Infrastructure</span>
                     </div>
                     <div class="case-card-footer">
                         <button class="view-details-btn" onclick="event.stopPropagation(); openModal(3)">
                             View Full Case Study
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -1274,24 +1370,34 @@
                 <!-- Case 4: El Dorado Transit -->
                 <div class="case-card fade-in" data-category="transportation" data-id="4">
                     <div class="case-card-expand" onclick="event.stopPropagation(); openModal(4)">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
                         </svg>
                     </div>
                     <div class="case-header">
                         <div class="case-meta">
-                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('transportation')">Transportation</span>
+                            <span class="case-industry"
+                                onclick="event.stopPropagation(); filterByCategory('transportation')">Transportation</span>
                             <h3 class="case-title">Transit Authority Infrastructure</h3>
                             <p class="case-client">El Dorado Transit Authority</p>
                             <p class="case-location">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
                                 El Dorado Hills, CA
                             </p>
                         </div>
                         <div class="case-year">2022</div>
                     </div>
                     <p class="case-description">
-                        Full-scale security and communications infrastructure for regional transit operations including fleet management, passenger information displays, and emergency response integration.
+                        Full-scale security and communications infrastructure for regional transit operations including
+                        fleet management, passenger information displays, and emergency response integration.
                     </p>
                     <div class="case-metrics">
                         <div class="metric">
@@ -1308,14 +1414,21 @@
                         </div>
                     </div>
                     <div class="case-solutions">
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Fleet Security</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('av')">Passenger Info Systems</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('cabling')">Structured Cabling</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Fleet
+                            Security</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('av')">Passenger
+                            Info Systems</span>
+                        <span class="solution-tag"
+                            onclick="event.stopPropagation(); filterByService('cabling')">Structured Cabling</span>
                     </div>
                     <div class="case-card-footer">
                         <button class="view-details-btn" onclick="event.stopPropagation(); openModal(4)">
                             View Full Case Study
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -1323,24 +1436,34 @@
                 <!-- Case 5: Amtrak -->
                 <div class="case-card fade-in" data-category="transportation" data-id="5">
                     <div class="case-card-expand" onclick="event.stopPropagation(); openModal(5)">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
                         </svg>
                     </div>
                     <div class="case-header">
                         <div class="case-meta">
-                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('transportation')">Transportation</span>
+                            <span class="case-industry"
+                                onclick="event.stopPropagation(); filterByCategory('transportation')">Transportation</span>
                             <h3 class="case-title">Rail Station Security Upgrade</h3>
                             <p class="case-client">Amtrak Regional Transit</p>
                             <p class="case-location">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
                                 San Jose, CA
                             </p>
                         </div>
                         <div class="case-year">2023</div>
                     </div>
                     <p class="case-description">
-                        Major security infrastructure upgrade for regional rail stations meeting federal transit security standards with advanced surveillance, access control, and emergency communications.
+                        Major security infrastructure upgrade for regional rail stations meeting federal transit
+                        security standards with advanced surveillance, access control, and emergency communications.
                     </p>
                     <div class="case-metrics">
                         <div class="metric">
@@ -1357,14 +1480,21 @@
                         </div>
                     </div>
                     <div class="case-solutions">
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Surveillance</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Access Control</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('fire')">Life Safety</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video
+                            Surveillance</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Access
+                            Control</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('fire')">Life
+                            Safety</span>
                     </div>
                     <div class="case-card-footer">
                         <button class="view-details-btn" onclick="event.stopPropagation(); openModal(5)">
                             View Full Case Study
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -1372,24 +1502,35 @@
                 <!-- Case 6: Education -->
                 <div class="case-card fade-in" data-category="education" data-id="6">
                     <div class="case-card-expand" onclick="event.stopPropagation(); openModal(6)">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
                         </svg>
                     </div>
                     <div class="case-header">
                         <div class="case-meta">
-                            <span class="case-industry" onclick="event.stopPropagation(); filterByCategory('education')">Education</span>
+                            <span class="case-industry"
+                                onclick="event.stopPropagation(); filterByCategory('education')">Education</span>
                             <h3 class="case-title">K-12 Campus Security System</h3>
                             <p class="case-client">Education Facilities</p>
                             <p class="case-location">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
                                 El Dorado Hills, CA
                             </p>
                         </div>
                         <div class="case-year">2022</div>
                     </div>
                     <p class="case-description">
-                        Comprehensive campus security solution including visitor management, lockdown capabilities, video surveillance, and intercom systems prioritizing student safety in a welcoming learning environment.
+                        Comprehensive campus security solution including visitor management, lockdown capabilities,
+                        video surveillance, and intercom systems prioritizing student safety in a welcoming learning
+                        environment.
                     </p>
                     <div class="case-metrics">
                         <div class="metric">
@@ -1406,15 +1547,23 @@
                         </div>
                     </div>
                     <div class="case-solutions">
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video Surveillance</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Access Control</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('av')">Intercom Systems</span>
-                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('fire')">Emergency Alert</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Video
+                            Surveillance</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('security')">Access
+                            Control</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('av')">Intercom
+                            Systems</span>
+                        <span class="solution-tag" onclick="event.stopPropagation(); filterByService('fire')">Emergency
+                            Alert</span>
                     </div>
                     <div class="case-card-footer">
                         <button class="view-details-btn" onclick="event.stopPropagation(); openModal(6)">
                             View Full Case Study
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -1436,7 +1585,8 @@
                 <strong>Your Infrastructure?</strong>
             </h2>
             <div class="cta-buttons">
-                <button class="cta-button primary" onclick="showToast('Contact form would open here!')">Schedule Consultation</button>
+                <button class="cta-button primary" onclick="showToast('Contact form would open here!')">Schedule
+                    Consultation</button>
                 <button class="cta-button" onclick="scrollToSection('case-studies')">Explore Case Studies</button>
             </div>
         </div>
@@ -1446,7 +1596,8 @@
     <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
         <div class="modal" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeModal()">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
@@ -1471,7 +1622,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="modal-btn primary" onclick="showToast('Request sent! We will contact you shortly.')">Request Similar Solution</button>
+                <button class="modal-btn primary"
+                    onclick="showToast('Request sent! We will contact you shortly.')">Request Similar Solution</button>
                 <button class="modal-btn secondary" onclick="closeModal()">Close</button>
             </div>
         </div>
@@ -1591,7 +1743,7 @@
 
         function filterByCategory(category) {
             currentFilter = category;
-            
+
             // Update active button
             filterBtns.forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.filter === category);
@@ -1601,7 +1753,7 @@
             let visibleCount = 0;
             caseCards.forEach((card, index) => {
                 const match = category === 'all' || card.dataset.category === category;
-                
+
                 if (match) {
                     card.classList.remove('hidden', 'filtering-out');
                     card.style.animationDelay = `${visibleCount * 0.1}s`;
@@ -1617,7 +1769,7 @@
 
             // Update results count
             document.getElementById('resultsCount').textContent = visibleCount;
-            
+
             // Show/hide no results message
             document.getElementById('noResults').classList.toggle('active', visibleCount === 0);
 
@@ -1718,7 +1870,7 @@
                     const progress = Math.min(elapsed / duration, 1);
                     const easeOut = 1 - Math.pow(1 - progress, 3);
                     const current = start + (target - start) * easeOut;
-                    
+
                     if (Number.isInteger(target)) {
                         counter.textContent = Math.round(current) + suffix;
                     } else {
@@ -1738,7 +1890,7 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    
+
                     // Animate counters when stats bar is visible
                     if (entry.target.closest('.stats-bar') || entry.target.querySelector('[data-count]')) {
                         animateCounters();
@@ -1760,4 +1912,5 @@
         setTimeout(animateCounters, 1000);
     </script>
 </body>
+
 </html>
