@@ -409,8 +409,9 @@
         // Protected by SHA-256 Master Hash.
         // No client-side user database.
 
-        // The SHA-256 hash of the master password
-        const MASTER_HASH = "bed5ff8b0ac65f1845fcfa485db3b7d97312d5fc5bbcae78975c7b386c22acc6";
+        // The SHA-256 hash of the master password (stored in localStorage or default)
+        const DEFAULT_FIRMWARE_HASH = "bed5ff8b0ac65f1845fcfa485db3b7d97312d5fc5bbcae78975c7b386c22acc6";
+        const MASTER_HASH = localStorage.getItem('firmware_portal_hash') || DEFAULT_FIRMWARE_HASH;
 
         async function hashPassword(password) {
             const encoder = new TextEncoder();
