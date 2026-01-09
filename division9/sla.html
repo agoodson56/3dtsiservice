@@ -4279,7 +4279,7 @@ This is a simplified email notification. Full proposal is available in the syste
     // ============================================
     // PRINT FUNCTIONALITY
     // ============================================
-    function printSignedProposal() {
+    async function printSignedProposal() {
       try {
         // Use either agreedTier or selectedTier
         const currentTier = agreedTier || selectedTier;
@@ -4321,15 +4321,9 @@ This is a simplified email notification. Full proposal is available in the syste
           distance = distanceField.value.replace(/[^0-9.]/g, '');
         }
 
-        // Get signatures
-        let customerSigData = '';
-        let companySigData = '';
-        try {
-          if (customerSignaturePad) customerSigData = customerSignaturePad.toDataURL();
-          if (companySignaturePad) companySigData = companySignaturePad.toDataURL();
-        } catch (e) {
-          console.log('Error getting signatures:', e);
-        }
+        // Get signatures using proper async functions (handles type/draw/upload)
+        let customerSigData = await getCustomerSignatureData() || '';
+        let companySigData = await getCompanySignatureData() || '';
 
         const customerSignDate = document.getElementById('customerSignatureDate')?.textContent || new Date().toLocaleDateString();
         const companySignDate = document.getElementById('companySignatureDate')?.textContent || new Date().toLocaleDateString();
