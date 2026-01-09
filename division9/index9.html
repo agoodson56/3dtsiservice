@@ -1437,14 +1437,26 @@
                         </div>
                     </div>
 
-                    <!-- Certification Portal -->
+                    <!-- Certification Portal - Page Access -->
                     <div
                         style="background: rgba(255,215,0,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid rgba(255,215,0,0.2);">
                         <div class="form-group">
-                            <label>📜 Certification Tracker Password</label>
+                            <label>📜 Certification Tracker - Page Access Password</label>
                             <input type="password" id="newCertPassword"
-                                placeholder="Enter new Certification portal password">
-                            <small style="color:#888; font-size:0.8rem;">Default: 3Dtsioncall</small>
+                                placeholder="Enter new Certification page access password">
+                            <small style="color:#888; font-size:0.8rem;">Default: 3Dtsioncall (for viewing the
+                                page)</small>
+                        </div>
+                    </div>
+
+                    <!-- Certification Portal - Admin Access -->
+                    <div
+                        style="background: rgba(255,215,0,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid rgba(255,215,0,0.2);">
+                        <div class="form-group">
+                            <label>📜 Certification Tracker - Admin Password</label>
+                            <input type="password" id="newCertAdminPassword"
+                                placeholder="Enter new Certification admin password">
+                            <small style="color:#888; font-size:0.8rem;">Default: admin123 (for editing courses)</small>
                         </div>
                     </div>
 
@@ -1584,6 +1596,7 @@
             const techPwd = document.getElementById('newTechPassword').value;
             const firmwarePwd = document.getElementById('newFirmwarePassword').value;
             const certPwd = document.getElementById('newCertPassword').value;
+            const certAdminPwd = document.getElementById('newCertAdminPassword').value;
 
             let updated = [];
 
@@ -1618,12 +1631,22 @@
                 return;
             }
 
-            // Certification Portal (plaintext - matching existing certification.html logic)
+            // Certification Portal - Page Access (plaintext)
             if (certPwd && certPwd.length >= 4) {
                 localStorage.setItem('pagePassword', certPwd);
-                updated.push('Certification');
+                updated.push('Cert Page');
             } else if (certPwd && certPwd.length < 4) {
-                document.getElementById('passwordError').textContent = 'Certification password needs at least 4 characters.';
+                document.getElementById('passwordError').textContent = 'Certification page password needs at least 4 characters.';
+                document.getElementById('passwordError').classList.add('show');
+                return;
+            }
+
+            // Certification Portal - Admin Access (plaintext)
+            if (certAdminPwd && certAdminPwd.length >= 4) {
+                localStorage.setItem('adminPassword', certAdminPwd);
+                updated.push('Cert Admin');
+            } else if (certAdminPwd && certAdminPwd.length < 4) {
+                document.getElementById('passwordError').textContent = 'Certification admin password needs at least 4 characters.';
                 document.getElementById('passwordError').classList.add('show');
                 return;
             }
@@ -1641,6 +1664,7 @@
                 document.getElementById('newTechPassword').value = '';
                 document.getElementById('newFirmwarePassword').value = '';
                 document.getElementById('newCertPassword').value = '';
+                document.getElementById('newCertAdminPassword').value = '';
             } else {
                 document.getElementById('passwordError').textContent = 'Enter at least one new password to update.';
                 document.getElementById('passwordError').classList.add('show');
