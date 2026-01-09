@@ -2387,8 +2387,16 @@
     }
 
     function previewLogo() {
-      const url = document.getElementById('companyLogo').value;
+      const CDN_LOGO = 'https://www.3dtsi.com/wp-content/uploads/2021/01/logo-default.png';
+      let url = document.getElementById('companyLogo').value;
       const preview = document.getElementById('logoPreview');
+
+      // Sanitize broken local paths or legacy URLs
+      if (url && (url.includes('media/logo222444') || url.includes('3dtsispecials.com') || !url.startsWith('http'))) {
+        url = CDN_LOGO;
+        document.getElementById('companyLogo').value = CDN_LOGO;
+      }
+
       if (url) {
         preview.src = url;
         preview.style.display = 'block';
