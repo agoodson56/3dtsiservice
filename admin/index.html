@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Manager | 3D Technology Services</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="/images/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Design System -->
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/pages/admin.css">
+</head>
+
+<body class="admin-body">
+
+    <!-- ── Login Gate ── -->
+    <div id="loginView" class="admin-login">
+        <div class="admin-login__card">
+            <img src="/images/logo.png" alt="3D Technology Services">
+            <h1>Content Manager</h1>
+            <p>Enter your admin password to manage site content.</p>
+            <input type="password" id="passwordInput" class="admin-login__input" placeholder="Admin password"
+                autocomplete="current-password">
+            <div id="loginError" class="admin-login__error">Invalid password. Please try again.</div>
+            <button id="loginBtn" class="admin-btn admin-btn--primary admin-btn--full">Sign In</button>
+        </div>
+    </div>
+
+    <!-- ── Dashboard (hidden until login) ── -->
+    <div id="dashView" style="display:none;">
+
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-header__brand">
+                <img src="/images/logo.png" alt="3D TSI">
+                <span class="admin-header__title">Content Manager</span>
+            </div>
+            <div class="admin-header__actions">
+                <a href="/" class="admin-btn admin-btn--outline" target="_blank">View Site</a>
+                <button id="logoutBtn" class="admin-btn admin-btn--danger">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <main class="admin-main">
+
+            <!-- Tabs -->
+            <nav class="admin-tabs" role="tablist">
+                <button class="admin-tab active" data-tab="hero" role="tab">Hero</button>
+                <button class="admin-tab" data-tab="about" role="tab">About</button>
+                <button class="admin-tab" data-tab="testimonials" role="tab">Testimonials</button>
+                <button class="admin-tab" data-tab="projects" role="tab">Projects</button>
+                <button class="admin-tab" data-tab="contact" role="tab">Contact</button>
+            </nav>
+
+            <!-- ═══ HERO Section ═══ -->
+            <div class="admin-section active" data-section="hero">
+                <div class="admin-section__header">
+                    <h2>Hero Section</h2>
+                    <p>The banner at the top of the homepage — first thing visitors see.</p>
+                </div>
+                <div class="admin-field">
+                    <label>Badge Text</label>
+                    <input type="text" data-key="badge" placeholder="e.g. Trusted Since 1998">
+                </div>
+                <div class="admin-field">
+                    <label>Headline (Line 1)</label>
+                    <input type="text" data-key="headingLine1" placeholder="e.g. Enterprise Technology">
+                </div>
+                <div class="admin-field">
+                    <label>Headline (Highlighted Word)</label>
+                    <input type="text" data-key="headingHighlight" placeholder="e.g. Integration">
+                    <div class="admin-field__hint">This word appears in teal color.</div>
+                </div>
+                <div class="admin-field">
+                    <label>Description</label>
+                    <textarea data-key="description" placeholder="Main hero description text..."></textarea>
+                </div>
+                <div class="admin-field">
+                    <label>Metric 1 — Value</label>
+                    <input type="text" data-key="metric1Value" placeholder="e.g. 27">
+                </div>
+                <div class="admin-field">
+                    <label>Metric 1 — Label</label>
+                    <input type="text" data-key="metric1Label" placeholder="e.g. Years Excellence">
+                </div>
+                <div class="admin-field">
+                    <label>Metric 2 — Value</label>
+                    <input type="text" data-key="metric2Value" placeholder="e.g. 11">
+                </div>
+                <div class="admin-field">
+                    <label>Metric 2 — Label</label>
+                    <input type="text" data-key="metric2Label" placeholder="e.g. States Covered">
+                </div>
+                <div class="admin-field">
+                    <label>Metric 3 — Value</label>
+                    <input type="text" data-key="metric3Value" placeholder="e.g. 500+">
+                </div>
+                <div class="admin-field">
+                    <label>Metric 3 — Label</label>
+                    <input type="text" data-key="metric3Label" placeholder="e.g. Projects">
+                </div>
+                <div class="admin-field">
+                    <label>Metric 4 — Value</label>
+                    <input type="text" data-key="metric4Value" placeholder="e.g. 24/7">
+                </div>
+                <div class="admin-field">
+                    <label>Metric 4 — Label</label>
+                    <input type="text" data-key="metric4Label" placeholder="e.g. Support">
+                </div>
+                <button class="admin-btn admin-btn--primary" onclick="saveSection('hero')">Publish Hero</button>
+            </div>
+
+            <!-- ═══ ABOUT Section ═══ -->
+            <div class="admin-section" data-section="about">
+                <div class="admin-section__header">
+                    <h2>About Section</h2>
+                    <p>Company story, stats, and team overview on the homepage.</p>
+                </div>
+                <div class="admin-field">
+                    <label>Story — Paragraph 1</label>
+                    <textarea data-key="storyP1" placeholder="First paragraph of the company story..."></textarea>
+                </div>
+                <div class="admin-field">
+                    <label>Story — Paragraph 2</label>
+                    <textarea data-key="storyP2" placeholder="Second paragraph..."></textarea>
+                </div>
+                <div class="admin-field">
+                    <label>Story — Paragraph 3</label>
+                    <textarea data-key="storyP3" placeholder="Third paragraph..."></textarea>
+                </div>
+                <div class="admin-field">
+                    <label>Team Description</label>
+                    <textarea data-key="teamDescription" placeholder="Description of the team..."></textarea>
+                </div>
+                <button class="admin-btn admin-btn--primary" onclick="saveSection('about')">Publish About</button>
+            </div>
+
+            <!-- ═══ TESTIMONIALS Section ═══ -->
+            <div class="admin-section" data-section="testimonials">
+                <div class="admin-section__header">
+                    <h2>Testimonials</h2>
+                    <p>Client quotes displayed on the homepage.</p>
+                </div>
+                <div id="testimonialsList"></div>
+                <button class="admin-add-btn" onclick="addTestimonial()">+ Add Testimonial</button>
+                <br><br>
+                <button class="admin-btn admin-btn--primary" onclick="saveSection('testimonials')">Publish
+                    Testimonials</button>
+            </div>
+
+            <!-- ═══ PROJECTS Section ═══ -->
+            <div class="admin-section" data-section="projects">
+                <div class="admin-section__header">
+                    <h2>Featured Projects</h2>
+                    <p>Project cards displayed on the homepage.</p>
+                </div>
+                <div id="projectsList"></div>
+                <button class="admin-add-btn" onclick="addProject()">+ Add Project</button>
+                <br><br>
+                <button class="admin-btn admin-btn--primary" onclick="saveSection('projects')">Publish Projects</button>
+            </div>
+
+            <!-- ═══ CONTACT Section ═══ -->
+            <div class="admin-section" data-section="contact">
+                <div class="admin-section__header">
+                    <h2>Contact Information</h2>
+                    <p>Address, phone numbers, and contact details.</p>
+                </div>
+                <div class="admin-field">
+                    <label>Headquarters Address</label>
+                    <input type="text" data-key="address"
+                        placeholder="e.g. 11365 Sunrise Gold Circle, Rancho Cordova, CA 95742">
+                </div>
+                <div class="admin-field">
+                    <label>Main Phone</label>
+                    <input type="text" data-key="phone" placeholder="e.g. (916) 859-9111">
+                </div>
+                <div class="admin-field">
+                    <label>Toll-Free Phone</label>
+                    <input type="text" data-key="tollFree" placeholder="e.g. (800) 733-3453">
+                </div>
+                <button class="admin-btn admin-btn--primary" onclick="saveSection('contact')">Publish Contact</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="admin-toast"></div>
+
+    <script>
+        // ── State ──
+        let authToken = sessionStorage.getItem('cms_token') || '';
+        let sectionData = {};
+
+        // ── DOM refs ──
+        const loginView = document.getElementById('loginView');
+        const dashView = document.getElementById('dashView');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginError = document.getElementById('loginError');
+
+        // ── Login ──
+        loginBtn.addEventListener('click', attemptLogin);
+        passwordInput.addEventListener('keydown', e => { if (e.key === 'Enter') attemptLogin(); });
+
+        async function attemptLogin() {
+            const pw = passwordInput.value.trim();
+            if (!pw) return;
+
+            loginBtn.textContent = 'Verifying...';
+            loginBtn.disabled = true;
+
+            try {
+                // Try a PUT with empty content to verify the password
+                const res = await fetch('/api/cms', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${pw}`
+                    },
+                    body: JSON.stringify({ section: 'hero', content: { _ping: true } })
+                });
+
+                if (res.status === 401) {
+                    loginError.style.display = 'block';
+                    loginBtn.textContent = 'Sign In';
+                    loginBtn.disabled = false;
+                    return;
+                }
+
+                // Success — store token
+                authToken = pw;
+                sessionStorage.setItem('cms_token', pw);
+                showDashboard();
+            } catch (err) {
+                loginError.textContent = 'Connection error. Try again.';
+                loginError.style.display = 'block';
+                loginBtn.textContent = 'Sign In';
+                loginBtn.disabled = false;
+            }
+        }
+
+        // ── Auto-login if token cached ──
+        if (authToken) {
+            showDashboard();
+        }
+
+        async function showDashboard() {
+            loginView.style.display = 'none';
+            dashView.style.display = 'block';
+            await loadAllContent();
+        }
+
+        // ── Logout ──
+        logoutBtn.addEventListener('click', () => {
+            authToken = '';
+            sessionStorage.removeItem('cms_token');
+            location.reload();
+        });
+
+        // ── Tabs ──
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelector(`[data-section="${tab.dataset.tab}"]`).classList.add('active');
+            });
+        });
+
+        // ── Load Content ──
+        async function loadAllContent() {
+            try {
+                const res = await fetch('/api/cms');
+                const data = await res.json();
+                sectionData = data.content || {};
+                populateFields();
+            } catch (err) {
+                console.error('Failed to load content:', err);
+            }
+        }
+
+        function populateFields() {
+            // Populate simple fields
+            document.querySelectorAll('.admin-section').forEach(section => {
+                const sectionName = section.dataset.section;
+                const data = sectionData[sectionName] || {};
+
+                section.querySelectorAll('[data-key]').forEach(input => {
+                    const key = input.dataset.key;
+                    if (data[key] !== undefined) {
+                        input.value = data[key];
+                    }
+                });
+            });
+
+            // Populate testimonials
+            renderTestimonials(sectionData.testimonials?.items || []);
+
+            // Populate projects
+            renderProjects(sectionData.projects?.items || []);
+        }
+
+        // ── Testimonials ──
+        function renderTestimonials(items) {
+            const list = document.getElementById('testimonialsList');
+            list.innerHTML = '';
+
+            if (items.length === 0) {
+                // Add 3 empty ones by default
+                items = [
+                    { quote: '', name: '', title: '' },
+                    { quote: '', name: '', title: '' },
+                    { quote: '', name: '', title: '' }
+                ];
+            }
+
+            items.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'admin-item';
+                div.innerHTML = `
+                    <div class="admin-item__header">
+                        <span class="admin-item__number">Testimonial ${i + 1}</span>
+                        <button class="admin-item__remove" onclick="this.closest('.admin-item').remove()">Remove</button>
+                    </div>
+                    <div class="admin-field">
+                        <label>Quote</label>
+                        <textarea data-tkey="quote" placeholder="Client testimonial text...">${item.quote || ''}</textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Client Name</label>
+                        <input type="text" data-tkey="name" value="${item.name || ''}" placeholder="e.g. Michael Johnson">
+                    </div>
+                    <div class="admin-field">
+                        <label>Client Title</label>
+                        <input type="text" data-tkey="title" value="${item.title || ''}" placeholder="e.g. Facilities Director, Fortune 500 Financial">
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function addTestimonial() {
+            const list = document.getElementById('testimonialsList');
+            const i = list.children.length + 1;
+            const div = document.createElement('div');
+            div.className = 'admin-item';
+            div.innerHTML = `
+                <div class="admin-item__header">
+                    <span class="admin-item__number">Testimonial ${i}</span>
+                    <button class="admin-item__remove" onclick="this.closest('.admin-item').remove()">Remove</button>
+                </div>
+                <div class="admin-field">
+                    <label>Quote</label>
+                    <textarea data-tkey="quote" placeholder="Client testimonial text..."></textarea>
+                </div>
+                <div class="admin-field">
+                    <label>Client Name</label>
+                    <input type="text" data-tkey="name" placeholder="e.g. Michael Johnson">
+                </div>
+                <div class="admin-field">
+                    <label>Client Title</label>
+                    <input type="text" data-tkey="title" placeholder="e.g. Facilities Director, Fortune 500 Financial">
+                </div>
+            `;
+            list.appendChild(div);
+            div.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ── Projects ──
+        function renderProjects(items) {
+            const list = document.getElementById('projectsList');
+            list.innerHTML = '';
+
+            if (items.length === 0) {
+                items = [
+                    { type: '', name: '', location: '' },
+                    { type: '', name: '', location: '' },
+                    { type: '', name: '', location: '' }
+                ];
+            }
+
+            items.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'admin-item';
+                div.innerHTML = `
+                    <div class="admin-item__header">
+                        <span class="admin-item__number">Project ${i + 1}</span>
+                        <button class="admin-item__remove" onclick="this.closest('.admin-item').remove()">Remove</button>
+                    </div>
+                    <div class="admin-field">
+                        <label>Project Type</label>
+                        <input type="text" data-pkey="type" value="${item.type || ''}" placeholder="e.g. Enterprise Security">
+                    </div>
+                    <div class="admin-field">
+                        <label>Project Name</label>
+                        <input type="text" data-pkey="name" value="${item.name || ''}" placeholder="e.g. Major EV Manufacturer">
+                    </div>
+                    <div class="admin-field">
+                        <label>Location</label>
+                        <input type="text" data-pkey="location" value="${item.location || ''}" placeholder="e.g. Buffalo, Texas">
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function addProject() {
+            const list = document.getElementById('projectsList');
+            const i = list.children.length + 1;
+            const div = document.createElement('div');
+            div.className = 'admin-item';
+            div.innerHTML = `
+                <div class="admin-item__header">
+                    <span class="admin-item__number">Project ${i}</span>
+                    <button class="admin-item__remove" onclick="this.closest('.admin-item').remove()">Remove</button>
+                </div>
+                <div class="admin-field">
+                    <label>Project Type</label>
+                    <input type="text" data-pkey="type" placeholder="e.g. Enterprise Security">
+                </div>
+                <div class="admin-field">
+                    <label>Project Name</label>
+                    <input type="text" data-pkey="name" placeholder="e.g. Major EV Manufacturer">
+                </div>
+                <div class="admin-field">
+                    <label>Location</label>
+                    <input type="text" data-pkey="location" placeholder="e.g. Buffalo, Texas">
+                </div>
+            `;
+            list.appendChild(div);
+            div.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ── Save Section ──
+        async function saveSection(sectionName) {
+            const section = document.querySelector(`[data-section="${sectionName}"]`);
+            const content = {};
+
+            // Gather simple fields
+            section.querySelectorAll('[data-key]').forEach(input => {
+                const val = input.value.trim();
+                if (val) content[input.dataset.key] = val;
+            });
+
+            // Gather testimonials
+            if (sectionName === 'testimonials') {
+                const items = [];
+                document.querySelectorAll('#testimonialsList .admin-item').forEach(item => {
+                    const t = {};
+                    item.querySelectorAll('[data-tkey]').forEach(input => {
+                        t[input.dataset.tkey] = input.value.trim();
+                    });
+                    if (t.quote || t.name) items.push(t);
+                });
+                content.items = items;
+            }
+
+            // Gather projects
+            if (sectionName === 'projects') {
+                const items = [];
+                document.querySelectorAll('#projectsList .admin-item').forEach(item => {
+                    const p = {};
+                    item.querySelectorAll('[data-pkey]').forEach(input => {
+                        p[input.dataset.pkey] = input.value.trim();
+                    });
+                    if (p.name || p.type) items.push(p);
+                });
+                content.items = items;
+            }
+
+            // Publish
+            const btn = section.querySelector('.admin-btn--primary');
+            const origText = btn.textContent;
+            btn.textContent = 'Publishing...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/cms', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ section: sectionName, content })
+                });
+
+                if (res.ok) {
+                    showToast(`${sectionName} published!`, 'success');
+                    // Clear sessionStorage cache so public pages pick up changes
+                    try { sessionStorage.removeItem('3dtsi_cms_content'); } catch (_) { }
+                } else {
+                    const err = await res.json();
+                    showToast(err.error || 'Save failed', 'error');
+                }
+            } catch (err) {
+                showToast('Connection error', 'error');
+            }
+
+            btn.textContent = origText;
+            btn.disabled = false;
+        }
+
+        // ── Toast ──
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `admin-toast admin-toast--${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+
+</html>

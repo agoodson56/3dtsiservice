@@ -1,0 +1,397 @@
+/* ============================================================
+   3D Technology Services — Admin Panel Styles
+   Uses design tokens from variables.css
+   ============================================================ */
+
+/* ── Layout ── */
+.admin-body {
+    background: var(--bg-secondary);
+    min-height: 100vh;
+}
+
+.admin-header {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 1rem var(--container-padding);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.admin-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+}
+
+.admin-header__brand img {
+    height: 32px;
+    width: auto;
+}
+
+.admin-header__title {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-primary);
+    padding: 0.3rem 0.75rem;
+    background: rgba(13, 148, 136, 0.08);
+    border-radius: 4px;
+}
+
+.admin-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ── Login Gate ── */
+.admin-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.admin-login__card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-dim);
+    padding: 3rem;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.admin-login__card img {
+    height: 40px;
+    margin-bottom: 2rem;
+}
+
+.admin-login__card h1 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.admin-login__card p {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.admin-login__input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    border: 1px solid var(--border-dim);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast);
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+}
+
+.admin-login__input:focus {
+    border-color: var(--gold-primary);
+}
+
+.admin-login__error {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: #EF4444;
+    margin-bottom: 1rem;
+    display: none;
+}
+
+/* ── Buttons ── */
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.admin-btn--primary {
+    background: var(--gold-primary);
+    color: #ffffff;
+}
+
+.admin-btn--primary:hover {
+    background: var(--gold-dark);
+}
+
+.admin-btn--outline {
+    background: transparent;
+    border: 1px solid var(--border-accent);
+    color: var(--gold-primary);
+}
+
+.admin-btn--outline:hover {
+    background: rgba(13, 148, 136, 0.06);
+}
+
+.admin-btn--danger {
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #EF4444;
+}
+
+.admin-btn--full {
+    width: 100%;
+}
+
+/* ── Main Content ── */
+.admin-main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem var(--container-padding);
+}
+
+/* ── Tabs ── */
+.admin-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border-dim);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-tab {
+    padding: 0.875rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.admin-tab:hover {
+    color: var(--text-primary);
+}
+
+.admin-tab.active {
+    color: var(--gold-primary);
+    border-bottom-color: var(--gold-primary);
+}
+
+/* ── Section Editor ── */
+.admin-section {
+    display: none;
+    animation: adminFadeIn 0.3s ease;
+}
+
+.admin-section.active {
+    display: block;
+}
+
+@keyframes adminFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.admin-section__header {
+    margin-bottom: 2rem;
+}
+
+.admin-section__header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.admin-section__header p {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ── Form Fields ── */
+.admin-field {
+    margin-bottom: 1.5rem;
+}
+
+.admin-field label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.admin-field input,
+.admin-field textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    border: 1px solid var(--border-dim);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast);
+    box-sizing: border-box;
+}
+
+.admin-field input:focus,
+.admin-field textarea:focus {
+    border-color: var(--gold-primary);
+}
+
+.admin-field textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.admin-field__hint {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+    font-style: italic;
+}
+
+/* ── Repeating Items (Testimonials, Projects) ── */
+.admin-item {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-dim);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.admin-item__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.admin-item__number {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold-primary);
+}
+
+.admin-item__remove {
+    font-size: 0.7rem;
+    color: #EF4444;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    font-family: var(--font-body);
+}
+
+.admin-add-btn {
+    width: 100%;
+    padding: 1rem;
+    border: 2px dashed var(--border-accent);
+    background: transparent;
+    color: var(--gold-primary);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    margin-top: 0.5rem;
+}
+
+.admin-add-btn:hover {
+    background: rgba(13, 148, 136, 0.04);
+    border-color: var(--gold-primary);
+}
+
+/* ── Status Toast ── */
+.admin-toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 4px;
+    z-index: var(--z-modal);
+    transform: translateY(120%);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.admin-toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.admin-toast--success {
+    background: var(--gold-primary);
+    color: #ffffff;
+}
+
+.admin-toast--error {
+    background: #EF4444;
+    color: #ffffff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .admin-header {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .admin-main {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .admin-login__card {
+        padding: 2rem 1.5rem;
+    }
+
+    .admin-tab {
+        padding: 0.75rem 1rem;
+        font-size: 0.65rem;
+    }
+}

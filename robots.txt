@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Block internal Division 9 portals from search indexing
+Disallow: /division9/tech-brain.html
+Disallow: /division9/firmware.html
+Disallow: /division9/oncall.html
+Disallow: /division9/sla.html
+Disallow: /division9/certification.html
+
+Sitemap: https://3dtsiservice.pages.dev/sitemap.xml

@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Experience | 3D Technology Services</title>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0D9488">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black: #FFFFFF;
+            --black-light: #F4F7F9;
+            --navy: #F4F7F9;
+            --navy-light: #EFF3F6;
+            --gold: #0D9488;
+            --gold-light: #5EEAD4;
+            --gold-dark: #0F766E;
+            --red: #bf0a30;
+            --blue: #002868;
+            --gray: #F4F7F9;
+            --text-primary: #1A1A2E;
+            --text-secondary: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--black);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 0;
+            background: transparent;
+            transition: all 0.4s ease;
+        }
+
+        .nav.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(13, 148, 136, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--text-primary);
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.813rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-clearance {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid var(--gold);
+            font-size: 0.688rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .nav-clearance-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.4);
+            }
+
+            50% {
+                opacity: 0.8;
+                box-shadow: 0 0 0 8px rgba(0, 255, 0, 0);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--black) 0%, var(--navy) 50%, var(--black) 100%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(13, 148, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13, 148, 136, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite;
+        }
+
+        @keyframes float-particle {
+
+            0%,
+            100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.3;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .hero-seal {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 400px;
+            opacity: 0.03;
+            animation: rotate-slow 60s linear infinite;
+        }
+
+        @keyframes rotate-slow {
+            from {
+                transform: translateY(-50%) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-50%) rotate(360deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-classification {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: rgba(13, 148, 136, 0.1);
+            border: 1px solid var(--gold);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+
+        .classification-stripe {
+            display: flex;
+            gap: 2px;
+        }
+
+        .classification-stripe span {
+            width: 4px;
+            height: 20px;
+        }
+
+        .stripe-red {
+            background: var(--red);
+        }
+
+        .stripe-white {
+            background: #fff;
+        }
+
+        .stripe-blue {
+            background: var(--blue);
+        }
+
+        .classification-text {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 300;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant', serif;
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            font-weight: 300;
+            line-height: 1.05;
+            margin-bottom: 30px;
+            letter-spacing: -3px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+        }
+
+        .hero-title strong {
+            font-weight: 300;
+            color: var(--gold);
+            font-style: italic;
+            display: block;
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.9;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+        }
+
+        .hero-credentials {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.8s forwards;
+        }
+
+        .credential {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(13, 148, 136, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .credential:hover {
+            border-color: var(--gold);
+            background: rgba(13, 148, 136, 0.05);
+        }
+
+        .credential-icon {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .credential-text {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        /* Stats Banner */
+        .stats-banner {
+            background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 50%, var(--navy) 100%);
+            border-top: 1px solid rgba(13, 148, 136, 0.2);
+            border-bottom: 1px solid rgba(13, 148, 136, 0.2);
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-banner::before {
+            content: 'CLASSIFIED • SECURE • TRUSTED';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            font-size: 8rem;
+            font-weight: 300;
+            color: rgba(13, 148, 136, 0.02);
+            white-space: nowrap;
+            letter-spacing: 20px;
+            animation: scroll-text 30s linear infinite;
+        }
+
+        @keyframes scroll-text {
+            0% {
+                transform: translateY(-50%) translateX(0);
+            }
+
+            100% {
+                transform: translateY(-50%) translateX(-50%);
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60%;
+            background: rgba(13, 148, 136, 0.2);
+        }
+
+        .stat-item:last-child::after {
+            display: none;
+        }
+
+        .stat-value {
+            font-family: 'Cormorant', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Government Levels */
+        .gov-section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.813rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Cormorant', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 25px auto 0;
+            line-height: 1.8;
+        }
+
+        /* Timeline */
+        .gov-timeline {
+            position: relative;
+            padding: 60px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(244, 247, 249, 0.8) 0%, rgba(255, 255, 255, 0.7) 100%);
+            border: 1px solid rgba(13, 148, 136, 0.15);
+            position: relative;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--gold);
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.3s ease;
+        }
+
+        .timeline-content:hover::before {
+            height: 100%;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 70px;
+            background: var(--black);
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-icon {
+            background: var(--gold);
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .timeline-level {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-level::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .timeline-title {
+            font-family: 'Cormorant', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .timeline-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .timeline-agencies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .agency-tag {
+            font-size: 0.688rem;
+            padding: 6px 14px;
+            background: rgba(13, 148, 136, 0.1);
+            border: 1px solid rgba(13, 148, 136, 0.2);
+            color: var(--gold-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .timeline-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(13, 148, 136, 0.2);
+        }
+
+        .timeline-stat-value {
+            font-family: 'Cormorant', serif;
+            font-size: 1.75rem;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .timeline-stat-label {
+            font-size: 0.625rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Certifications */
+        .cert-section {
+            padding: 120px 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(244, 247, 249, 0.5) 50%, transparent 100%);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .cert-card {
+            background: linear-gradient(135deg, rgba(244, 247, 249, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+            border: 1px solid rgba(13, 148, 136, 0.15);
+            padding: 45px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .cert-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--gold), transparent 30%);
+            opacity: 0;
+            animation: rotate-border 4s linear infinite;
+            transition: opacity 0.3s ease;
+        }
+
+        .cert-card:hover::before {
+            opacity: 0.3;
+        }
+
+        @keyframes rotate-border {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .cert-card::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: linear-gradient(135deg, rgba(244, 247, 249, 0.8) 0%, rgba(255, 255, 255, 0.95) 100%);
+            z-index: 0;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .cert-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cert-badge {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            font-size: 2.25rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover .cert-badge {
+            background: var(--gold);
+            transform: rotateY(180deg);
+        }
+
+        .cert-status {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: #00c853;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #FFFFFF;
+            font-weight: 300;
+        }
+
+        .cert-title {
+            font-family: 'Cormorant', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .cert-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Case Studies */
+        .cases-section {
+            padding: 120px 0;
+        }
+
+        .cases-grid {
+            display: grid;
+            gap: 40px;
+        }
+
+        .case-card {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 0;
+            background: linear-gradient(135deg, rgba(244, 247, 249, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+            border: 1px solid rgba(13, 148, 136, 0.15);
+            overflow: hidden;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .case-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .case-visual {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(13, 148, 136, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13, 148, 136, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .case-badge {
+            display: inline-block;
+            font-size: 0.688rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--black);
+            background: var(--gold);
+            padding: 8px 16px;
+            margin-bottom: 25px;
+            align-self: flex-start;
+            position: relative;
+            z-index: 2;
+        }
+
+        .case-agency-logo {
+            font-family: 'Cormorant', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--gold);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .case-agency-name {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .case-content {
+            padding: 50px;
+        }
+
+        .case-title {
+            font-family: 'Cormorant', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .case-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .case-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(13, 148, 136, 0.2);
+        }
+
+        .case-metric {
+            text-align: center;
+        }
+
+        .case-metric-value {
+            font-family: 'Cormorant', serif;
+            font-size: 1.75rem;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .case-metric-label {
+            font-size: 0.625rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .case-expand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: gap 0.3s ease;
+        }
+
+        .case-card:hover .case-expand {
+            gap: 15px;
+        }
+
+        .case-expand svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--gold);
+        }
+
+        /* Performance Dashboard */
+        .performance-section {
+            padding: 120px 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(244, 247, 249, 0.5) 50%, transparent 100%);
+        }
+
+        .performance-dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .perf-card {
+            background: linear-gradient(135deg, rgba(244, 247, 249, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+            border: 1px solid rgba(13, 148, 136, 0.15);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .perf-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .perf-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .perf-ring {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .perf-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .perf-ring-bg {
+            fill: none;
+            stroke: rgba(13, 148, 136, 0.1);
+            stroke-width: 8;
+        }
+
+        .perf-ring-progress {
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 408;
+            stroke-dashoffset: 408;
+            transition: stroke-dashoffset 2s ease;
+        }
+
+        .perf-card.visible .perf-ring-progress {
+            stroke-dashoffset: var(--offset);
+        }
+
+        .perf-ring-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Cormorant', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--gold);
+        }
+
+        .perf-title {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 150px 0;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, var(--black) 0%, var(--navy) 50%, var(--black) 100%);
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, var(--gold));
+        }
+
+        .cta-seal {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 40px;
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            animation: pulse-seal 3s infinite;
+        }
+
+        @keyframes pulse-seal {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 0 20px rgba(13, 148, 136, 0);
+            }
+        }
+
+        .cta-title {
+            font-family: 'Cormorant', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .cta-title strong {
+            color: var(--gold);
+            font-weight: 300;
+        }
+
+        .cta-text {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 20px 50px;
+            font-size: 0.813rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'DM Sans', sans-serif;
+            border: 2px solid var(--gold);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cta-button.primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .cta-button.primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(13, 148, 136, 0.3);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 100%);
+            border: 1px solid rgba(13, 148, 136, 0.3);
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.5s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(13, 148, 136, 0.3);
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            border-color: var(--gold);
+            background: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .modal-close svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--gold);
+            transition: stroke 0.3s ease;
+        }
+
+        .modal-close:hover svg {
+            stroke: var(--black);
+        }
+
+        .modal-header {
+            padding: 60px 60px 40px;
+            border-bottom: 1px solid rgba(13, 148, 136, 0.15);
+        }
+
+        .modal-badge {
+            display: inline-block;
+            font-size: 0.688rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--black);
+            background: var(--gold);
+            padding: 8px 16px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-family: 'Cormorant', serif;
+            font-size: 2.75rem;
+            font-weight: 300;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .modal-agency {
+            font-size: 1rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .modal-body {
+            padding: 40px 60px;
+        }
+
+        .modal-section {
+            margin-bottom: 40px;
+        }
+
+        .modal-section-title {
+            font-family: 'Cormorant', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .modal-section-title::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .modal-text {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+
+        .modal-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .modal-metric {
+            background: rgba(13, 148, 136, 0.05);
+            border: 1px solid rgba(13, 148, 136, 0.15);
+            padding: 25px;
+            text-align: center;
+        }
+
+        .modal-metric-value {
+            font-family: 'Cormorant', serif;
+            font-size: 2.25rem;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .modal-metric-label {
+            font-size: 0.688rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .modal-footer {
+            padding: 30px 60px 50px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .modal-btn {
+            padding: 16px 40px;
+            font-size: 0.75rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            border: 1px solid var(--gold);
+        }
+
+        .modal-btn.primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .modal-btn.primary:hover {
+            background: var(--gold-light);
+        }
+
+        .modal-btn.secondary {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .modal-btn.secondary:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--navy);
+            border: 1px solid var(--gold);
+            padding: 18px 35px;
+            color: var(--text-primary);
+            font-size: 0.938rem;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toast.active {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            color: var(--gold);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cert-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .performance-dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .case-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .nav-container {
+                padding: 0 20px;
+            }
+
+            .nav-links,
+            .nav-clearance {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero-title {
+                font-size: 2.75rem;
+            }
+
+            .hero-credentials {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item::after {
+                display: none;
+            }
+
+            .timeline-line {
+                display: none;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-icon {
+                position: static;
+                transform: none;
+                margin-bottom: 20px;
+            }
+
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .case-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .performance-dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-header,
+            .modal-body,
+            .modal-footer {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+
+            .modal-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cta-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--black);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="index9.html" class="nav-logo">3D <span>Technology Services</span></a>
+            <ul class="nav-links">
+                <li><a onclick="scrollTo('hero')">Overview</a></li>
+                <li><a onclick="scrollTo('experience')">Experience</a></li>
+                <li><a onclick="scrollTo('certifications')">Certifications</a></li>
+                <li><a onclick="scrollTo('projects')">Projects</a></li>
+                <li><a onclick="scrollTo('cta')">Contact</a></li>
+            </ul>
+            <div class="nav-clearance">
+                <span class="nav-clearance-dot"></span>
+                <span>Cleared Contractor</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-particles" id="particles"></div>
+        <svg class="hero-seal" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="0.5"
+                style="color: var(--gold)" />
+            <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="0.3"
+                style="color: var(--gold)" />
+            <text x="50" y="55" text-anchor="middle" fill="currentColor"
+                style="color: var(--gold); font-size: 8px; font-family: serif;">★ USA ★</text>
+        </svg>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-classification">
+                    <div class="classification-stripe">
+                        <span class="stripe-red"></span>
+                        <span class="stripe-white"></span>
+                        <span class="stripe-blue"></span>
+                    </div>
+                    <span class="classification-text">Authorized Government Contractor</span>
+                </div>
+                <h1 class="hero-title">
+                    Mission-Critical<br>
+                    <strong>Infrastructure Partner</strong>
+                </h1>
+                <p class="hero-description">
+                    Trusted by federal, state, and local government agencies for security-cleared technology
+                    infrastructure serving 15+ million citizens across critical public sector operations.
+                </p>
+                <div class="hero-credentials">
+                    <div class="credential">
+                        <div class="credential-icon">🛡️</div>
+                        <div class="credential-text">CJIS Compliant</div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-icon">📋</div>
+                        <div class="credential-text">GSA Schedule</div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-icon">✓</div>
+                        <div class="credential-text">FedRAMP Ready</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-banner">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" data-count="25">0</div>
+                    <div class="stat-label">Years Serving Government</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-count="85">0</div>
+                    <div class="stat-label">Government Agencies</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-prefix="$" data-count="450" data-suffix="M">$0</div>
+                    <div class="stat-label">Contract Value Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-count="15" data-suffix="M+">0</div>
+                    <div class="stat-label">Citizens Served</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-count="100" data-suffix="%">0</div>
+                    <div class="stat-label">Audit Pass Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gov-section" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Multi-Level Government Experience</div>
+                <h2 class="section-title">Serving All Levels of Government</h2>
+                <p class="section-subtitle">From federal agencies to municipal departments, we deliver secure, compliant
+                    infrastructure that powers critical government operations.</p>
+            </div>
+
+            <div class="gov-timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content" onclick="openModal('federal')">
+                        <div class="timeline-level">Federal Level</div>
+                        <h3 class="timeline-title">Federal Government Operations</h3>
+                        <p class="timeline-description">Supporting national defense, civilian agencies, and federal law
+                            enforcement with security-cleared infrastructure meeting the highest compliance standards.
+                        </p>
+                        <div class="timeline-agencies">
+                            <span class="agency-tag">GSA</span>
+                            <span class="agency-tag">DOD</span>
+                            <span class="agency-tag">DHS</span>
+                            <span class="agency-tag">VA</span>
+                            <span class="agency-tag">SSA</span>
+                        </div>
+                        <div class="timeline-stats">
+                            <div>
+                                <div class="timeline-stat-value">12</div>
+                                <div class="timeline-stat-label">Federal Agencies</div>
+                            </div>
+                            <div>
+                                <div class="timeline-stat-value">$125M</div>
+                                <div class="timeline-stat-label">Contract Value</div>
+                            </div>
+                            <div>
+                                <div class="timeline-stat-value">100%</div>
+                                <div class="timeline-stat-label">Compliance</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-icon">🏛️</div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-icon">⚖️</div>
+                    <div class="timeline-content" onclick="openModal('state')">
+                        <div class="timeline-level">State Level</div>
+                        <h3 class="timeline-title">State Government Services</h3>
+                        <p class="timeline-description">Partnering with state agencies across California, Nevada,
+                            Arizona, and Idaho to modernize public services and secure critical state infrastructure.
+                        </p>
+                        <div class="timeline-agencies">
+                            <span class="agency-tag">DMV</span>
+                            <span class="agency-tag">EDD</span>
+                            <span class="agency-tag">Caltrans</span>
+                            <span class="agency-tag">CHP</span>
+                            <span class="agency-tag">DOJ</span>
+                        </div>
+                        <div class="timeline-stats">
+                            <div>
+                                <div class="timeline-stat-value">28</div>
+                                <div class="timeline-stat-label">State Agencies</div>
+                            </div>
+                            <div>
+                                <div class="timeline-stat-value">$200M</div>
+                                <div class="timeline-stat-label">Contract Value</div>
+                            </div>
+                            <div>
+                                <div class="timeline-stat-value">170+</div>
+                                <div class="timeline-stat-label">Facilities</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content" onclick="openModal('local')">
+                        <div class="timeline-level">Local Level</div>
+                        <h3 class="timeline-title">County & Municipal Operations</h3>
+                        <p class="timeline-description">Empowering local governments with secure infrastructure for law
+                            enforcement, emergency services, public works, and citizen services.</p>
+                        <div class="timeline-agencies">
+                            <span class="agency-tag">Sheriff</span>
+                            <span class="agency-tag">Courts</span>
+                            <span class="agency-tag">Fire</span>
+                            <span class="agency-tag">Transit</span>
+                            <span class="agency-tag">Utilities</span>
+                        </div>
+                        <div class="timeline-stats">
+                            <div>
+                                <div class="timeline-stat-value">45</div>
+                                <div class="timeline-stat-label">Local Agencies</div>
+                            </div>
+                            <div>
+                                <div class="timeline-stat-value">$125M</div>
+                                <div class="timeline-stat-label">Contract Value</div>
+                            </div>
+                            <div>
+                                <div class="timeline-stat-value">8.5M</div>
+                                <div class="timeline-stat-label">Citizens</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-icon">🏢</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cert-section" id="certifications">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Compliance & Certifications</div>
+                <h2 class="section-title">Government-Grade Security Standards</h2>
+                <p class="section-subtitle">Maintaining the highest security certifications and compliance standards
+                    required for sensitive government operations.</p>
+            </div>
+
+            <div class="cert-grid">
+                <div class="cert-card fade-in">
+                    <div class="cert-badge">🔐<span class="cert-status">✓</span></div>
+                    <h3 class="cert-title">CJIS Compliant</h3>
+                    <p class="cert-description">Criminal Justice Information Services compliance for law enforcement and
+                        public safety partnerships.</p>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-badge">📋<span class="cert-status">✓</span></div>
+                    <h3 class="cert-title">GSA Schedule</h3>
+                    <p class="cert-description">GSA approved vendor with streamlined procurement for federal, state, and
+                        local contracts.</p>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-badge">☁️<span class="cert-status">✓</span></div>
+                    <h3 class="cert-title">FedRAMP Ready</h3>
+                    <p class="cert-description">Federal Risk and Authorization Management Program readiness for cloud
+                        deployments.</p>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-badge">🛡️<span class="cert-status">✓</span></div>
+                    <h3 class="cert-title">NIST 800-171</h3>
+                    <p class="cert-description">Protecting Controlled Unclassified Information in non-federal systems.
+                    </p>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-badge">🔒<span class="cert-status">✓</span></div>
+                    <h3 class="cert-title">SOC 2 Type II</h3>
+                    <p class="cert-description">System and Organization Controls certification for secure operations.
+                    </p>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-badge">⚕️<span class="cert-status">✓</span></div>
+                    <h3 class="cert-title">HIPAA/HITECH</h3>
+                    <p class="cert-description">Healthcare compliance for government medical facilities and VA
+                        hospitals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cases-section" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Project Excellence</div>
+                <h2 class="section-title">Government Project Showcase</h2>
+            </div>
+
+            <div class="cases-grid">
+                <div class="case-card fade-in" onclick="openCaseModal(0)">
+                    <div class="case-visual">
+                        <span class="case-badge">Federal Project</span>
+                        <div class="case-agency-logo">GSA</div>
+                        <div class="case-agency-name">U.S. General Services Administration</div>
+                    </div>
+                    <div class="case-content">
+                        <h3 class="case-title">Multi-Agency Federal Campus Security Overhaul</h3>
+                        <p class="case-description">Comprehensive security infrastructure modernization for federal
+                            campus housing 8 agencies with 2,500+ employees. Integrated access control, surveillance,
+                            and threat detection.</p>
+                        <div class="case-metrics">
+                            <div class="case-metric">
+                                <div class="case-metric-value">$12.5M</div>
+                                <div class="case-metric-label">Contract Value</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-value">100%</div>
+                                <div class="case-metric-label">On Schedule</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-value">Zero</div>
+                                <div class="case-metric-label">Breaches</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-value">8</div>
+                                <div class="case-metric-label">Agencies</div>
+                            </div>
+                        </div>
+                        <div class="case-expand">View Full Case Study <svg xmlns="http://www.w3.org/2000/svg"
+                                fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg></div>
+                    </div>
+                </div>
+
+                <div class="case-card fade-in" onclick="openCaseModal(1)">
+                    <div class="case-visual">
+                        <span class="case-badge">State Project</span>
+                        <div class="case-agency-logo">DMV</div>
+                        <div class="case-agency-name">California Department of Motor Vehicles</div>
+                    </div>
+                    <div class="case-content">
+                        <h3 class="case-title">Statewide DMV Infrastructure Deployment</h3>
+                        <p class="case-description">Enterprise-wide security and networking for 170+ DMV field offices.
+                            Unified platform serving 12 million annual transactions with PCI compliance.</p>
+                        <div class="case-metrics">
+                            <div class="case-metric">
+                                <div class="case-metric-value">170+</div>
+                                <div class="case-metric-label">Locations</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-value">12M</div>
+                                <div class="case-metric-label">Transactions/Yr</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-value">99.99%</div>
+                                <div class="case-metric-label">Uptime</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-value">24 mo</div>
+                                <div class="case-metric-label">Deployment</div>
+                            </div>
+                        </div>
+                        <div class="case-expand">View Full Case Study <svg xmlns="http://www.w3.org/2000/svg"
+                                fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg></div>
+                    </div>
+                </div>
+
+                <div class="case-card fade-in" onclick="openCaseModal(2)">
+                    <div class="case-visual">
+                        <span class="case-badge">County Project</span>
+                        <div class="case-agency-logo">EOC</div>
+                        <div class="case-agency-name">Sacramento County Emergency Operations</div>
+                    </div>
+                    <div class="case-content">
+                        <h3 class="case-title">Emergency Operations Center Integration</h3>
+                        <p class="case-description">Mission-critical communications infrastructure for county EOC.
+                            Integrated multi-agency response systems with redundant failover.</p>
+                        <div class="case-metrics">
+                            <div class="case-metric">
+                                <div class="case-metric-value">15</div>
+                                <div class="case-metric-label">Agencies Linked</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-value">1.5M</div>
+                                <div class="case-metric-label">Citizens</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-value">N+2</div>
+                                <div class="case-metric-label">Redundancy</div>
+                            </div>
+                            <div class="case-metric">
+                                <div class="case-metric-value">45s</div>
+                                <div class="case-metric-label">Failover</div>
+                            </div>
+                        </div>
+                        <div class="case-expand">View Full Case Study <svg xmlns="http://www.w3.org/2000/svg"
+                                fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="performance-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Performance Metrics</div>
+                <h2 class="section-title">Government Contract Performance</h2>
+            </div>
+
+            <div class="performance-dashboard">
+                <div class="perf-card fade-in" data-percent="100">
+                    <div class="perf-ring">
+                        <svg viewBox="0 0 140 140">
+                            <circle class="perf-ring-bg" cx="70" cy="70" r="65" />
+                            <circle class="perf-ring-progress" cx="70" cy="70" r="65" style="--offset: 0;" />
+                        </svg>
+                        <div class="perf-ring-value">100%</div>
+                    </div>
+                    <div class="perf-title">On-Time Delivery</div>
+                </div>
+                <div class="perf-card fade-in" data-percent="100">
+                    <div class="perf-ring">
+                        <svg viewBox="0 0 140 140">
+                            <circle class="perf-ring-bg" cx="70" cy="70" r="65" />
+                            <circle class="perf-ring-progress" cx="70" cy="70" r="65" style="--offset: 0;" />
+                        </svg>
+                        <div class="perf-ring-value">100%</div>
+                    </div>
+                    <div class="perf-title">Budget Compliance</div>
+                </div>
+                <div class="perf-card fade-in" data-percent="100">
+                    <div class="perf-ring">
+                        <svg viewBox="0 0 140 140">
+                            <circle class="perf-ring-bg" cx="70" cy="70" r="65" />
+                            <circle class="perf-ring-progress" cx="70" cy="70" r="65" style="--offset: 0;" />
+                        </svg>
+                        <div class="perf-ring-value">Zero</div>
+                    </div>
+                    <div class="perf-title">Security Violations</div>
+                </div>
+                <div class="perf-card fade-in" data-percent="100">
+                    <div class="perf-ring">
+                        <svg viewBox="0 0 140 140">
+                            <circle class="perf-ring-bg" cx="70" cy="70" r="65" />
+                            <circle class="perf-ring-progress" cx="70" cy="70" r="65" style="--offset: 0;" />
+                        </svg>
+                        <div class="perf-ring-value">100%</div>
+                    </div>
+                    <div class="perf-title">Audit Pass Rate</div>
+                </div>
+                <div class="perf-card fade-in" data-percent="99.98">
+                    <div class="perf-ring">
+                        <svg viewBox="0 0 140 140">
+                            <circle class="perf-ring-bg" cx="70" cy="70" r="65" />
+                            <circle class="perf-ring-progress" cx="70" cy="70" r="65" style="--offset: 0.8;" />
+                        </svg>
+                        <div class="perf-ring-value">99.98%</div>
+                    </div>
+                    <div class="perf-title">System Uptime</div>
+                </div>
+                <div class="perf-card fade-in" data-percent="99">
+                    <div class="perf-ring">
+                        <svg viewBox="0 0 140 140">
+                            <circle class="perf-ring-bg" cx="70" cy="70" r="65" />
+                            <circle class="perf-ring-progress" cx="70" cy="70" r="65" style="--offset: 4;" />
+                        </svg>
+                        <div class="perf-ring-value">4.95/5</div>
+                    </div>
+                    <div class="perf-title">CPARS Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-seal">🏛️</div>
+            <h2 class="cta-title">Partner with a<br><strong>Trusted Government Contractor</strong></h2>
+            <p class="cta-text">Experience the reliability, security, and compliance that federal, state, and local
+                agencies trust for their most critical infrastructure projects.</p>
+            <div class="cta-buttons">
+                <button class="cta-button primary" onclick="showToast('Capabilities brief request submitted!')">Request
+                    Capabilities Brief</button>
+                <button class="cta-button secondary"
+                    onclick="showToast('A contracting specialist will contact you.')">Contact Contracting</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="modal-header">
+                <span class="modal-badge" id="modalBadge"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-agency" id="modalAgency"></div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Project Overview</h3>
+                    <p class="modal-text" id="modalDescription"></p>
+                </div>
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Key Metrics</h3>
+                    <div class="modal-metrics" id="modalMetrics"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn primary" onclick="showToast('Case study PDF will be emailed to you.')">Download
+                    Case Study</button>
+                <button class="modal-btn secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><span class="toast-icon">✓</span><span id="toastMessage"></span></div>
+
+    <script>
+        // Case study data
+        const caseStudies = [
+            {
+                badge: 'Federal Project',
+                title: 'Multi-Agency Federal Campus Security Overhaul',
+                agency: 'U.S. General Services Administration',
+                description: 'Comprehensive security infrastructure modernization for a federal campus housing 8 agencies with 2,500+ employees. The project included integrated access control systems, advanced video surveillance with AI analytics, threat detection and response systems, and secure network infrastructure. Completed with zero operational disruption and maintained 100% compliance with federal security standards throughout the deployment.',
+                metrics: [
+                    { value: '$12.5M', label: 'Total Contract Value' },
+                    { value: '100%', label: 'On Schedule Delivery' },
+                    { value: 'Zero', label: 'Security Breaches' },
+                    { value: '8', label: 'Agencies Served' }
+                ]
+            },
+            {
+                badge: 'State Project',
+                title: 'Statewide DMV Infrastructure Deployment',
+                agency: 'California Department of Motor Vehicles',
+                description: 'Enterprise-wide security and networking infrastructure deployment for 170+ DMV field offices across California. Implemented a unified platform capable of serving 12 million annual transactions with full PCI compliance and real-time monitoring. The solution included biometric authentication, queue management systems, and secure document processing infrastructure.',
+                metrics: [
+                    { value: '170+', label: 'Office Locations' },
+                    { value: '12M', label: 'Annual Transactions' },
+                    { value: '99.99%', label: 'Uptime SLA Achieved' },
+                    { value: '24 mo', label: 'Deployment Timeline' }
+                ]
+            },
+            {
+                badge: 'County Project',
+                title: 'Emergency Operations Center Integration',
+                agency: 'Sacramento County Emergency Services',
+                description: 'Mission-critical communications and coordination infrastructure for the county Emergency Operations Center. Integrated multi-agency response systems, real-time data feeds from field units, and redundant N+2 failover systems ensuring continuous operation during disasters. The system links 15 agencies and protects 1.5 million citizens.',
+                metrics: [
+                    { value: '15', label: 'Agencies Linked' },
+                    { value: '1.5M', label: 'Citizens Protected' },
+                    { value: 'N+2', label: 'System Redundancy' },
+                    { value: '45 sec', label: 'Failover Time' }
+                ]
+            }
+        ];
+
+        // Initialize particles
+        function initParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Animated counters
+        function animateCounters() {
+            document.querySelectorAll('[data-count]').forEach(counter => {
+                const target = parseFloat(counter.dataset.count);
+                const prefix = counter.dataset.prefix || '';
+                const suffix = counter.dataset.suffix || '';
+                const duration = 2500;
+                const startTime = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeOut = 1 - Math.pow(1 - progress, 4);
+                    const current = Math.round(target * easeOut);
+                    counter.textContent = prefix + current.toLocaleString() + suffix;
+                    if (progress < 1) requestAnimationFrame(update);
+                }
+                requestAnimationFrame(update);
+            });
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.classList.contains('perf-card')) {
+                        const percent = parseFloat(entry.target.dataset.percent) || 100;
+                        const offset = 408 * (1 - percent / 100);
+                        entry.target.querySelector('.perf-ring-progress').style.strokeDashoffset = offset;
+                    }
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.fade-in, .perf-card').forEach(el => observer.observe(el));
+
+        // Modal functions
+        function openModal(type) {
+            const data = {
+                federal: { badge: 'Federal Level', title: 'Federal Government Operations', agency: '12 Federal Agencies', description: 'Supporting national defense, civilian agencies, and federal law enforcement with security-cleared infrastructure meeting the highest compliance standards including CJIS, FedRAMP, and FISMA requirements.', metrics: [{ value: '12', label: 'Federal Agencies' }, { value: '$125M', label: 'Contract Value' }, { value: '2,500+', label: 'Employees Served' }, { value: '100%', label: 'Compliance Rate' }] },
+                state: { badge: 'State Level', title: 'State Government Services', agency: '28 State Agencies', description: 'Partnering with state agencies across California, Nevada, Arizona, and Idaho to modernize public services and secure critical state infrastructure serving millions of citizens.', metrics: [{ value: '28', label: 'State Agencies' }, { value: '$200M', label: 'Contract Value' }, { value: '170+', label: 'Facilities' }, { value: '40M+', label: 'Citizens Served' }] },
+                local: { badge: 'Local Level', title: 'County & Municipal Operations', agency: '45 Local Agencies', description: 'Empowering local governments with secure infrastructure for law enforcement, emergency services, public works, and citizen services across multiple counties and municipalities.', metrics: [{ value: '45', label: 'Local Agencies' }, { value: '$125M', label: 'Contract Value' }, { value: '300+', label: 'Facilities' }, { value: '8.5M', label: 'Citizens Served' }] }
+            }[type];
+
+            if (data) populateModal(data);
+        }
+
+        function openCaseModal(index) {
+            populateModal(caseStudies[index]);
+        }
+
+        function populateModal(data) {
+            document.getElementById('modalBadge').textContent = data.badge;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalAgency').textContent = data.agency;
+            document.getElementById('modalDescription').textContent = data.description;
+            document.getElementById('modalMetrics').innerHTML = data.metrics.map(m => `
+                <div class="modal-metric">
+                    <div class="modal-metric-value">${m.value}</div>
+                    <div class="modal-metric-label">${m.label}</div>
+                </div>
+            `).join('');
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== document.getElementById('modalOverlay')) return;
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 4000);
+        }
+
+        // Navigation
+        function scrollTo(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+        window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 100); });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+            setTimeout(animateCounters, 500);
+        });
+    </script>
+</body>
+
+</html>

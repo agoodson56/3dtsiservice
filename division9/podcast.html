@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Technology Services | Team Meeting 2026</title>
+
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0D9488">
+    <!-- Shared Division9 Styles -->
+    <link rel="stylesheet" href="../css/division9.css">
+
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../css/pages/podcast.css">
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="bg-gradient"></div>
+    <div class="accent-line"></div>
+
+    <div class="main-container">
+        <header>
+            <div class="logo-container">
+                <a href="../index.html">
+                    <img src="/images/logo.png"
+                        alt="3D Technology Services">
+                </a>
+                <div class="logo-divider"></div>
+                <span class="logo-text">EXECUTIVE</span>
+            </div>
+            <nav>
+                <a href="../index.html">Home</a>
+                <a href="index9.html">Dashboard</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+            <div class="header-right">
+                <button class="btn-outline" onclick="window.location.href='index9.html'">Service Dashboard</button>
+            </div>
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation"><span></span></button>
+        </header>
+
+        <section class="content-section">
+            <h1>Team Meeting <span>2026</span></h1>
+            <p class="subtitle">Internal podcast of the 2026 team strategy and kickoff meeting.<br>
+                <span class="subtitle-version">(Direct Player v7.0)</span>
+            </p>
+
+            <div class="audio-player-container">
+                <audio controls preload="none">
+                    <source src="strategy.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <div class="download-section">
+                    <p class="download-hint">Having playback issues?</p>
+                    <a href="strategy.mp3" download="3DTSI-Strategy-2026.mp3" class="download-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Download MP3 File (12MB)
+                    </a>
+                </div>
+            </div>
+
+            <a href="index9.html" class="back-link">&larr; Return to Dashboard</a>
+        </section>
+    </div>
+    <script src="../js/mobile-nav.js"></script>
+</body>
+
+</html>

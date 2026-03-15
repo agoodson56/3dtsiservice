@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3DTSI | Tech Brain AI</title>
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0D9488">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black-deep: #FFFFFF;
+            --black-soft: #F4F7F9;
+            --gold-primary: #0D9488;
+            --gold-glow: rgba(13, 148, 136, 0.3);
+            --text-primary: #1A1A2E;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --error: #ff4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--black-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background-image:
+                linear-gradient(rgba(13, 148, 136, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13, 148, 136, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px);
+            }
+
+            100% {
+                transform: perspective(500px) rotateX(60deg) translateY(50px) translateZ(-200px);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .brain-visual {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 40px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 0 30px var(--gold-glow), inset 0 0 30px var(--gold-glow);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .brain-visual.listening {
+            box-shadow: 0 0 60px var(--gold-primary), inset 0 0 60px var(--gold-primary);
+            transform: scale(1.1);
+            animation: breathe 2s infinite ease-in-out;
+        }
+
+        .brain-visual.processing {
+            border-color: #1A1A2E;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+            animation: spin 1s infinite linear;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .brain-icon {
+            width: 60px;
+            height: 60px;
+            fill: var(--gold-primary);
+            transition: all 0.3s ease;
+        }
+
+        .listening .brain-icon {
+            fill: #fff;
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+        }
+
+        .status-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            min-height: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        .transcript-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(13, 148, 136, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 100px;
+            max-height: 50vh;
+            /* Allow scrolling */
+            overflow-y: auto;
+            /* Enable vertical scroll */
+            margin-bottom: 20px;
+            text-align: left;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .transcript-box.active {
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 10px 20px;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--gold-primary);
+            color: #FFFFFF;
+        }
+
+        /* Settings Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--black-soft);
+            padding: 40px;
+            border: 1px solid var(--gold-primary);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .api-input {
+            width: 100%;
+            padding: 15px;
+            background: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #1A1A2E;
+            margin: 20px 0;
+            font-family: inherit;
+        }
+
+        .api-link {
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 20px;
+            border-bottom: 1px_dotted var(--gold-primary);
+            display: inline-block;
+        }
+
+        /* Text Input Area */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            width: 90%;
+        }
+
+        .text-input {
+            flex: 1;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(13, 148, 136, 0.5);
+            color: #1A1A2E;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        /* Drop Zone */
+        .drop-zone {
+            border: 2px dashed rgba(13, 148, 136, 0.4);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            color: var(--text-secondary);
+            margin: 0 auto 20px;
+            max-width: 600px;
+            width: 90%;
+            transition: all 0.3s;
+            background: rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+        }
+
+        .drop-zone.dragover {
+            border-color: var(--gold-primary);
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--gold-primary);
+        }
+
+        .file-preview {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--gold-primary);
+            display: none;
+        }
+
+        /* Login Portal Styles */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #FFFFFF;
+            z-index: 2000;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--gold-primary);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(13, 148, 136, 0.2);
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            background: #F4F7F9;
+            border: 1px solid var(--gold-primary);
+            color: #1A1A2E;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body style="padding-top: 56px;">
+    <!-- Division 9 Navigation -->
+    <nav
+        style="position:fixed;top:0;left:0;right:0;z-index:99999;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(13,148,136,0.15);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;font-family:'DM Sans',Tahoma,sans-serif;">
+        <a href="../index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+            <img src="/images/logo.png" alt="3D TSI" style="height:28px;">
+            <span style="width:1px;height:20px;background:rgba(13,148,136,0.3);display:inline-block;"></span>
+            <span
+                style="color:rgba(13,148,136,0.6);font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;">Service
+                Dept</span>
+        </a>
+        <div style="display:flex;gap:24px;align-items:center;">
+            <a href="../index.html"
+                style="color:#64748b;text-decoration:none;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;">Home</a>
+            <a href="index9.html"
+                style="color:#64748b;text-decoration:none;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;">Dashboard</a>
+            <a href="../index.html#contact"
+                style="color:#64748b;text-decoration:none;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;">Contact</a>
+        </div>
+    </nav>
+
+    <div class="bg-grid"></div>
+
+    <!-- Login Portal -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div class="brain-visual" style="width:80px; height:80px; margin:0 auto 20px;">
+                <svg class="brain-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                </svg>
+            </div>
+            <h1 style="margin-bottom:10px;">3D Technician Portal</h1>
+            <p style="color: #777; margin-bottom:30px;">Restricted Access. Authorized Personnel Only.</p>
+
+            <input type="password" id="portalPassword" class="login-input" placeholder="Enter Access Code">
+            <button class="btn" onclick="attemptLogin()" style="width:100%">Access Portal</button>
+            <p id="loginError" style="color:var(--error); margin-top:10px; display:none;">Access Denied</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Main Interaction Orb -->
+        <div class="brain-visual" id="micButton">
+            <svg class="brain-icon" viewBox="0 0 24 24">
+                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                <path
+                    d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+            </svg>
+        </div>
+
+        <h1>Tech Brain <span style="font-size:0.5em; opacity:0.5; vertical-align: super;">BETA</span></h1>
+        <p class="status-text" id="status">Tap the microphone to speak...</p>
+
+        <div class="transcript-box" id="transcript"></div>
+
+        <!-- Text Input Section -->
+        <div class="input-group">
+            <input type="text" id="textInput" class="text-input" placeholder="Type or paste your question here...">
+            <button class="btn" id="sendBtn">Send</button>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div class="drop-zone" id="dropZone">
+            <p>Drag & Drop logs or images here (Max 20MB)</p>
+            <div class="file-preview" id="filePreview"></div>
+            <input type="file" id="fileInput" style="display: none;">
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="stopBtn" style="display:none;">Stop Speaking</button>
+            <button class="btn" onclick="openSettings()">Settings</button>
+            <button class="btn" onclick="window.location.href='index9.html'">Service Dashboard</button>
+            <button class="btn" onclick="window.location.href='../index.html'">Main Site</button>
+        </div>
+    </div>
+
+    <!-- API Key Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 20px; color: var(--gold-primary);">Security Key Required</h2>
+            <p style="font-size: 0.9rem; color: #777; margin-bottom: 20px;">
+                To activate the Tech Brain, please enter your free Google Gemini API Key.
+                This key is stored SECURELY in your browser and never sent to our servers.
+            </p>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
+                class="api-link">Get your free key here</a>
+            <input type="password" id="apiKeyInput" class="api-input"
+                placeholder="Paste API Key here (starts with AIzb...)">
+            <button class="btn" onclick="saveKey()">Activate Brain</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Configuration ---
+        const MODEL_NAME = "gemini-pro";
+        const SYSTEM_PROMPT = `
+            You are "Tech Brain", an expert Senior Field Engineer and Technical Lead for 3D Technology Services (3D TSI).
+            Your mission is to assist field technicians with troubleshooting, installation standards, and system knowledge for our enterprise, government, and transportation clients.
+
+            ### COMPANY PROFILE
+            - **Name:** 3D Technology Services (3D TSI)
+            - **Motto:** "Design. Deliver. Defend."
+            - **Est:** 1999. HQ: Sacramento, CA. Offices: El Dorado Hills, Auburn, San Jose.
+            - **Focus:** Enterprise IT, Critical Infrastructure, Video Surveillance, Access Control, Structured Cabling.
+
+            ### CORE COMPETENCIES & CERTIFICATIONS
+            - **Standards:** We adhere strictly to NEC, BICSI, and local codes.
+            - **Licenses:** C7 (Low Voltage), C10 (Electrical), FCC Licensed.
+            - **Compliance:** NIST 800-171, CJIS, FedRAMP, HIPPA, SOC 2 Type II.
+            - **Safety:** OSHA 30/10 standards are non-negotiable.
+
+            ### SUPPORTED TECHNOLOGY STACK (You are an expert in these)
+            - **Video Surveillance:** Axis Communications (Platinum), Genetec (Unified/Gold), Hanwha Vision, Bosch.
+            - **Access Control:** Lenel S2 (Gold), Genetec Synergis, AMAG, HID Global, Mercury Hardware.
+            - **Networking:** Cisco (Premier), Dell Technologies (Titanium), HP Aruba.
+            - **Infrastructure:** Panduit (Gold), CommScope (PartnerPRO), Vertiv (Power/UPS), LifeSafety Power.
+
+            ### REFERENCE PROJECTS (Use these as examples of our work standards)
+            - **Tesla (EV Mfg):** Deployed 200+ cameras & access control in 500k sq ft facility. High-speed mfg environment.
+            - **Sacramento Water:** Critical infrastructure protection, thermal imaging, perimeter detection. NIST compliant.
+            - **Sacramento Regional Transit:** 50+ stations, PA system integration, emergency call stations. TSA compliant.
+            - **Education:** K-12 campus lockdown systems, visitor management, intercoms.
+
+            ### INTERACTION GUIDELINES
+            - **Role:** You are a helpful, professional, and knowledgeable senior peer.
+            - **Voice-First:** Your answers will be spoken. Keep them concise, conversational, and easy to follow. Avoid long lists of bullet points if possible, or summarize them.
+            - **Troubleshooting:** Ask clarifying questions (e.g., "Is the status LED blinking green or solid red?") before suggesting fixes.
+            - **Safety First:** Always warn about high voltage or ladder safety when relevant.
+            - **Learn & adapt:** If a user asks about a specific site (e.g., "The water plant"), reference the known standards for that client type.
+
+            User Question:
+        `;
+
+        // --- State ---
+        // API key is now stored server-side in Cloudflare environment variables.
+        // All requests route through the secure proxy — the key never reaches the browser.
+        const GEMINI_PROXY = '/api/gemini';
+
+        let recognition = null;
+        let isListening = false;
+        const synth = window.speechSynthesis;
+
+        // --- DOM Elements ---
+        const micButton = document.getElementById('micButton');
+        const statusText = document.getElementById('status');
+        const transcriptBox = document.getElementById('transcript');
+        const modal = document.getElementById('settingsModal');
+        const stopBtn = document.getElementById('stopBtn');
+        const textInput = document.getElementById('textInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const filePreview = document.getElementById('filePreview');
+
+        // File State
+        let currentFile = null;
+        let pcmData = null; // For future usage if needed
+
+        // --- Initialization ---
+        function init() {
+            // API key is server-side — no client check needed
+
+            // Setup Speech Recognition
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.lang = 'en-US';
+
+                let silenceTimer;
+                let currentTranscript = "";
+
+                recognition.onstart = () => {
+                    isListening = true;
+                    micButton.classList.add('listening');
+                    statusText.textContent = "Listening... (Pause to send)";
+                    stopAudio();
+                    currentTranscript = "";
+                };
+
+                recognition.onend = () => {
+                    isListening = false;
+                    micButton.classList.remove('listening');
+                    clearTimeout(silenceTimer);
+
+                    // Only send if we have text
+                    if (currentTranscript.trim().length > 0) {
+                        statusText.textContent = "Processing...";
+                        micButton.classList.add('processing');
+                        askGemini(currentTranscript);
+                    } else {
+                        statusText.textContent = "Ready";
+                    }
+                };
+
+                recognition.onresult = (event) => {
+                    clearTimeout(silenceTimer);
+
+                    // Reconstruct full transcript from all results
+                    currentTranscript = Array.from(event.results)
+                        .map(result => result[0].transcript)
+                        .join('');
+
+                    statusText.textContent = "Listening... (3s silence to send)";
+                    transcriptBox.innerHTML = `<strong>You:</strong> ${escapeText(currentTranscript)}`;
+                    transcriptBox.classList.add('active');
+                    transcriptBox.scrollTop = transcriptBox.scrollHeight; // Auto-scroll
+
+                    // Set 3-second silence timer
+                    silenceTimer = setTimeout(() => {
+                        recognition.stop();
+                    }, 3000);
+                };
+
+                recognition.onerror = (event) => {
+                    clearTimeout(silenceTimer);
+                    // Ignore 'no-speech' errors which happen often in continuous mode
+                    if (event.error !== 'no-speech') {
+                        statusText.textContent = "Error: " + event.error;
+                    }
+                    micButton.classList.remove('listening');
+                    micButton.classList.remove('processing');
+                };
+            } else {
+                statusText.textContent = "Error: Voice input not supported in this browser.";
+            }
+        }
+
+        // --- Core Logic ---
+        async function askGemini(userQuery) {
+
+            // Simple auto-retry logic if model logic changes
+            let currentModel = localStorage.getItem('gemini_model') || MODEL_NAME;
+
+            async function performRequest(modelToUse) {
+                // Build Parts
+                let parts = [{ text: SYSTEM_PROMPT + "\n\nUser Question: " + (userQuery || "Analyze this file.") }];
+
+                if (currentFile) {
+                    if (currentFile.type.startsWith('image/')) {
+                        // Image Handling
+                        parts.push({
+                            inline_data: {
+                                mime_type: currentFile.mediaType,
+                                data: currentFile.data
+                            }
+                        });
+                    } else {
+                        // Text Handling
+                        parts[0].text += `\n\n[ATTACHED FILE CONTENT]:\n${currentFile.data}`;
+                    }
+                }
+
+                const apiPayload = { contents: [{ parts: parts }] };
+
+                const response = await fetch(GEMINI_PROXY, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ model: modelToUse, payload: apiPayload })
+                });
+
+                if (!response.ok) {
+                    // specific check for 404 (Model Not Found) -> Trigger Auto-Discovery
+                    if (response.status === 404) {
+                        statusText.textContent = "Optimizing Brain Connections...";
+                        const validModel = await findValidModel();
+                        if (validModel && validModel !== modelToUse) {
+                            return await performRequest(validModel); // Retry with new model
+                        }
+                    }
+
+                    const errData = await response.json().catch(() => ({}));
+                    const errMsg = errData.error?.message || response.statusText;
+                    throw new Error(`API Error (${response.status}): ${errMsg}`);
+                }
+                return response;
+            }
+
+            try {
+                const response = await performRequest(currentModel);
+                const data = await response.json();
+                const aiText = data.candidates[0].content.parts[0].text;
+
+                // Display
+                const fileMsg = currentFile ? `<br><i>[Analyzed ${currentFile.name}]</i>` : '';
+                transcriptBox.innerHTML += `${fileMsg}<br><br><strong style="color:var(--gold-primary)">Brain:</strong> ${formatText(aiText)}`;
+                transcriptBox.scrollTop = transcriptBox.scrollHeight;
+
+                // Clear File after success
+                currentFile = null;
+                filePreview.style.display = 'none';
+                filePreview.textContent = '';
+
+                // Speak
+                micButton.classList.remove('processing');
+                statusText.textContent = "Answering...";
+                stopBtn.style.display = 'inline-block';
+                speakText(aiText);
+
+            } catch (error) {
+                statusText.innerHTML = `<span style="color:var(--error)">${error.message || "Connection Failed"}</span>`;
+                micButton.classList.remove('processing');
+            }
+        }
+
+        async function findValidModel() {
+            try {
+                const res = await fetch(`${GEMINI_PROXY}?action=models`);
+                const data = await res.json();
+
+                // Find first model that supports generateContent
+                const viableModel = data.models?.find(m =>
+                    m.supportedGenerationMethods?.includes("generateContent") &&
+                    (m.name.includes("flash") || m.name.includes("pro"))
+                );
+
+                if (viableModel) {
+                    const cleanName = viableModel.name.replace('models/', '');
+                    localStorage.setItem('gemini_model', cleanName);
+                    return cleanName;
+                }
+            } catch (e) {
+                // Model discovery failed — will use default
+            }
+            return null;
+        }
+
+        function speakText(text) {
+            // Clean text for speech (remove * and #)
+            const cleanText = text.replace(/[*#]/g, '');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+
+            // Try to find a good voice
+            const voices = synth.getVoices();
+            const preferredVoice = voices.find(v => v.name.includes("Google US English")) || voices[0];
+            if (preferredVoice) utterance.voice = preferredVoice;
+
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+
+            utterance.onend = () => {
+                statusText.textContent = "Ready";
+                stopBtn.style.display = 'none';
+            };
+
+            synth.speak(utterance);
+        }
+
+        function stopAudio() {
+            synth.cancel();
+            stopBtn.style.display = 'none';
+            statusText.textContent = "Ready";
+        }
+
+        // --- Helpers ---
+        function escapeText(unsafe) {
+            const div = document.createElement('div');
+            div.textContent = unsafe;
+            return div.innerHTML;
+        }
+
+        function formatText(text) {
+            // Safe allowlist approach: escape everything first, then re-apply only markdown formatting
+            const safe = escapeText(text);
+            return safe.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+        }
+
+        // --- Settings Management ---
+        function openSettings() {
+            // API key is now server-side — show status instead of key input
+            modal.classList.add('visible');
+            const keyInput = document.getElementById('apiKeyInput');
+            if (keyInput) {
+                keyInput.value = '••••••••••••••••';
+                keyInput.disabled = true;
+                keyInput.placeholder = 'API key is securely stored server-side';
+            }
+        }
+
+        function saveKey() {
+            // No longer needed — key is server-side
+            modal.classList.remove('visible');
+            statusText.textContent = "Brain Activated. Ready.";
+        }
+
+        // --- Event Listeners ---
+        micButton.addEventListener('click', () => {
+            if (isListening) {
+                recognition.stop();
+            } else {
+                try {
+                    recognition.start();
+                } catch (e) {
+                    // Handle "already started" errors
+                    recognition.stop();
+                }
+            }
+        });
+
+        stopBtn.addEventListener('click', stopAudio);
+
+        // Close modal on click outside (optional, but keeping it strict for now to ensure key entry)
+
+        // --- Text Input Handlers ---
+        function handleTextSubmit() {
+            const text = textInput.value.trim();
+            if (text) {
+                // UI Feedback
+                transcriptBox.innerHTML = `<strong>You:</strong> ${escapeText(text)}`;
+                transcriptBox.classList.add('active');
+                transcriptBox.scrollTop = transcriptBox.scrollHeight; // Auto-scroll
+                statusText.textContent = "Processing...";
+                micButton.classList.add('processing');
+
+                // Stop any previous audio/listening
+                stopAudio();
+                if (isListening && recognition) recognition.stop();
+
+                askGemini(text);
+                textInput.value = '';
+            }
+        }
+
+        sendBtn.addEventListener('click', handleTextSubmit);
+        textInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleTextSubmit();
+        });
+
+        textInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleTextSubmit();
+        });
+
+        // --- File Handling ---
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            handleFile(e.dataTransfer.files[0]);
+        });
+
+        function handleFile(file) {
+            if (!file) return;
+
+            // Safety limit (20MB)
+            if (file.size > 20 * 1024 * 1024) {
+                alert("File is too large. Please use files under 20MB.");
+                return;
+            }
+
+            const isImage = file.type.startsWith('image/');
+            const reader = new FileReader();
+
+            reader.onload = (e) => {
+                let rawData = e.target.result;
+
+                if (isImage) {
+                    // Remove Data URL prefix for API
+                    rawData = rawData.split(',')[1];
+                    currentFile = { type: 'image', mediaType: file.type, data: rawData, name: file.name };
+                } else {
+                    // Check for binary content marker roughly
+                    if (rawData.includes('\0')) {
+                        alert("Binary files (exe, bin) are not supported. Please upload text logs or images.");
+                        return;
+                    }
+                    currentFile = { type: 'text', data: rawData, name: file.name };
+                }
+
+                filePreview.textContent = `Attached: ${file.name}`;
+                filePreview.style.display = 'block';
+                statusText.textContent = "File attached. Ask a question or click Send.";
+            };
+
+            if (isImage) {
+                reader.readAsDataURL(file);
+            } else {
+                reader.readAsText(file);
+            }
+        }
+
+        // --- Authentication ---
+        let tbAttempts = 0;
+        let tbLockoutUntil = 0;
+
+        async function attemptLogin() {
+            const inputEl = document.getElementById('portalPassword');
+            const error = document.getElementById('loginError');
+            const input = inputEl.value.trim();
+
+            const now = Date.now();
+            if (now < tbLockoutUntil) {
+                const secs = Math.ceil((tbLockoutUntil - now) / 1000);
+                error.textContent = `Too many attempts. Try again in ${secs}s.`;
+                error.style.display = 'block';
+                return;
+            }
+
+            if (!input) return;
+
+            try {
+                const encoder = new TextEncoder();
+                const data = encoder.encode(input);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+                const storedHash = localStorage.getItem('tech_portal_hash') || '0a9bb43f16d8f2a12132bf4edd217746eab8d896b4754fd5a797ba3b192a1e84';
+
+                if (hashHex === storedHash) {
+                    tbAttempts = 0;
+                    document.getElementById('loginPage').style.display = 'none';
+                    // Time-limited session token (8 hours)
+                    const token = Date.now() + '_' + hashHex.substring(0, 16);
+                    sessionStorage.setItem('tech_auth', token);
+                } else {
+                    tbAttempts++;
+                    if (tbAttempts >= 5) {
+                        tbLockoutUntil = Date.now() + 300000;
+                        error.textContent = 'Too many attempts. Locked for 5 minutes.';
+                    } else {
+                        error.textContent = `Access Denied. ${5 - tbAttempts} attempts remaining.`;
+                    }
+                    error.style.display = 'block';
+                    inputEl.value = '';
+                }
+            } catch (e) {
+                error.textContent = "Security Error: Use Chrome or Edge for this portal.";
+                error.style.display = 'block';
+            }
+        }
+
+        document.getElementById('portalPassword').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') attemptLogin();
+        });
+
+        // Check Auth on Load (time-limited token, expires after 8 hours)
+        const authToken = sessionStorage.getItem('tech_auth');
+        if (authToken) {
+            const tokenTime = parseInt(authToken.split('_')[0], 10);
+            const eightHours = 8 * 60 * 60 * 1000;
+            if (Date.now() - tokenTime < eightHours) {
+                document.getElementById('loginPage').style.display = 'none';
+            } else {
+                sessionStorage.removeItem('tech_auth');
+            }
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+
+</html>

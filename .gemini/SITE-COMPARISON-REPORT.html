@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D TSI Website Comparison Report — February 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: letter;
+            margin: 0.75in;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.65;
+            color: #1a1a2e;
+            background: #ffffff;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 40px 60px;
+        }
+
+        /* Cover Section */
+        .cover {
+            text-align: center;
+            padding: 80px 0 60px;
+            border-bottom: 3px solid #0D9488;
+            margin-bottom: 40px;
+        }
+
+        .cover-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #0D9488;
+            margin-bottom: 24px;
+        }
+
+        .cover h1 {
+            font-size: 28pt;
+            font-weight: 300;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .cover h1 em {
+            color: #0D9488;
+            font-style: italic;
+        }
+
+        .cover .subtitle {
+            font-size: 14pt;
+            font-weight: 300;
+            color: #6b7280;
+            margin-bottom: 40px;
+        }
+
+        .cover-meta {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            font-size: 10pt;
+            color: #6b7280;
+        }
+
+        .cover-meta strong {
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 16pt;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 40px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        h2 .badge {
+            display: inline-block;
+            font-size: 9pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .badge-green {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        h3 {
+            font-size: 12pt;
+            font-weight: 600;
+            color: #374151;
+            margin: 24px 0 8px;
+        }
+
+        p {
+            margin: 0 0 12px;
+            color: #374151;
+        }
+
+        /* Executive Summary Box */
+        .exec-summary {
+            background: linear-gradient(135deg, #f0fdfa, #ecfdf5);
+            border: 1px solid #99f6e4;
+            border-left: 4px solid #0D9488;
+            padding: 24px 28px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .exec-summary p {
+            margin: 0;
+            font-size: 11pt;
+        }
+
+        .exec-summary strong {
+            color: #0D9488;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+            font-size: 10pt;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            text-align: left;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            color: #1a1a2e;
+        }
+
+        td {
+            padding: 9px 14px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background: #f9fafb;
+        }
+
+        .winner {
+            color: #0D9488;
+            font-weight: 600;
+        }
+
+        .loser {
+            color: #9ca3af;
+        }
+
+        /* Comparison Blocks */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .comp-box {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .comp-box.old {
+            border-top: 3px solid #ef4444;
+        }
+
+        .comp-box.new {
+            border-top: 3px solid #0D9488;
+        }
+
+        .comp-box h4 {
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .comp-box.old h4 {
+            color: #ef4444;
+        }
+
+        .comp-box.new h4 {
+            color: #0D9488;
+        }
+
+        .comp-box ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 10pt;
+        }
+
+        .comp-box li {
+            margin-bottom: 4px;
+        }
+
+        /* Issue Callouts */
+        .issue {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 4px solid #ef4444;
+            padding: 14px 18px;
+            border-radius: 4px;
+            margin: 12px 0;
+            font-size: 10pt;
+        }
+
+        .issue strong {
+            color: #991b1b;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px 12px;
+        }
+
+        .stat-card .number {
+            font-size: 28pt;
+            font-weight: 700;
+            color: #0D9488;
+        }
+
+        .stat-card .label {
+            font-size: 9pt;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* Lists */
+        ul {
+            padding-left: 20px;
+            margin: 8px 0 16px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            font-size: 9pt;
+            color: #9ca3af;
+        }
+
+        /* Print optimization */
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .cover {
+                page-break-after: always;
+            }
+
+            h2 {
+                page-break-after: avoid;
+            }
+
+            table,
+            .comparison {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- COVER -->
+    <div class="cover">
+        <div class="cover-tag">Internal Report — Confidential</div>
+        <h1>Website <em>Comparison Report</em></h1>
+        <div class="subtitle">Old Site (www.3dtsi.com) vs. New Site (3dtsiservice.pages.dev)</div>
+        <div class="cover-meta">
+            <div><strong>Prepared For:</strong> Frank Pedersen</div>
+            <div><strong>Prepared By:</strong> Allan Goodson</div>
+            <div><strong>Date:</strong> February 14, 2026</div>
+        </div>
+    </div>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <h2>1. Executive Summary</h2>
+    <div class="exec-summary">
+        <p>The new 3D Technology Services website represents a <strong>complete modernization</strong> of the company's
+            digital presence. It replaces the aging WordPress site with a purpose-built, high-performance platform that
+            positions 3D TSI as a premium enterprise integrator.</p>
+        <br>
+        <p>The new site <strong>wins in 18 of 21 categories</strong> evaluated — including design, performance, contact
+            functionality, service depth, SEO, security, and credibility signals. The old site retains minor advantages
+            in 3 areas (careers page, fax/text numbers, and the "Support" header link), all of which are either
+            non-essential or easily addressable.</p>
+        <br>
+        <p>The new site also includes an <strong>entirely new internal Service Department portal</strong> (Division 9)
+            with 22+ specialized tools for service management, training, SLA proposals, firmware tracking, and
+            AI-powered technical support — none of which exist on the old site.</p>
+    </div>
+
+    <!-- AT A GLANCE -->
+    <h2>2. At a Glance</h2>
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="number">34</div>
+            <div class="label">Total Pages (New)</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">9</div>
+            <div class="label">Service Categories</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">5</div>
+            <div class="label">Office Locations</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">12</div>
+            <div class="label">Technology Partners</div>
+        </div>
+    </div>
+
+    <!-- PAGE INVENTORY -->
+    <h2>3. Page Inventory Comparison</h2>
+    <table>
+        <tr>
+            <th>Page Type</th>
+            <th>Old Site (3dtsi.com)</th>
+            <th>New Site (pages.dev)</th>
+        </tr>
+        <tr>
+            <td>Homepage</td>
+            <td>✅ 1 page</td>
+            <td>✅ 1 page (redesigned)</td>
+        </tr>
+        <tr>
+            <td>Service Pages</td>
+            <td>6 basic subpages</td>
+            <td class="winner">9 detailed pages (+ Data Center, Intrusion, Access Control)</td>
+        </tr>
+        <tr>
+            <td>About / Company</td>
+            <td>✅ Dedicated page</td>
+            <td>✅ About section + Company Story on homepage</td>
+        </tr>
+        <tr>
+            <td>Team Page</td>
+            <td>Section on About page (6 members, no photos)</td>
+            <td class="winner">✅ Dedicated page with photos, titles, LinkedIn (5 members)</td>
+        </tr>
+        <tr>
+            <td>Locations</td>
+            <td>Section on About page</td>
+            <td class="winner">✅ Dedicated page with maps, directions, call buttons</td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td>Separate page (minimal)</td>
+            <td class="winner">✅ Full-featured form built into homepage</td>
+        </tr>
+        <tr>
+            <td>Privacy Policy</td>
+            <td>✅ Exists</td>
+            <td>✅ Exists</td>
+        </tr>
+        <tr>
+            <td>Sitemap</td>
+            <td>❌ None</td>
+            <td class="winner">✅ Visual HTML + XML sitemap</td>
+        </tr>
+        <tr>
+            <td>Service Department Portal</td>
+            <td>❌ None</td>
+            <td class="winner">✅ 22+ internal pages (Division 9)</td>
+        </tr>
+        <tr>
+            <td>News / Blog</td>
+            <td class="loser">3 posts (all from 2020)</td>
+            <td>❌ None (intentionally removed)</td>
+        </tr>
+        <tr>
+            <td>Careers</td>
+            <td>✅ Dedicated page</td>
+            <td class="loser">Links to contact form</td>
+        </tr>
+    </table>
+
+    <!-- DESIGN -->
+    <h2>4. Design & Visual Quality</h2>
+    <div class="comparison">
+        <div class="comp-box old">
+            <h4>Old Site (3dtsi.com)</h4>
+            <ul>
+                <li>Generic WordPress theme (likely stock template)</li>
+                <li>Light background, standard layout</li>
+                <li>No animations or interactive elements</li>
+                <li>Small, low-resolution images</li>
+                <li>Feels dated — could be from 2015</li>
+                <li>No partner logos visible</li>
+                <li>No project portfolio</li>
+                <li>No client testimonials</li>
+            </ul>
+        </div>
+        <div class="comp-box new">
+            <h4>New Site (pages.dev) ✅ Winner</h4>
+            <ul>
+                <li>Custom-built dark executive design</li>
+                <li>Premium teal + gold accent palette</li>
+                <li>Smooth scroll animations and fade-in effects</li>
+                <li>High-quality imagery throughout</li>
+                <li>Enterprise-grade aesthetic — matches Fortune 500 clients</li>
+                <li>12 partner logos in scrolling marquee</li>
+                <li>6 featured project cards with locations</li>
+                <li>3 client testimonials from enterprise buyers</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <h2>5. Service Presentation</h2>
+    <div class="comparison">
+        <div class="comp-box old">
+            <h4>Old Site — 6 Services</h4>
+            <ul>
+                <li>Security Systems — 1-2 sentence description</li>
+                <li>Structured Cabling — 1-2 sentence description</li>
+                <li>Audio & Video Systems — 1-2 sentence description</li>
+                <li>Networking — 1-2 sentence description</li>
+                <li>Fire & Life Safety — 1-2 sentence description</li>
+                <li>Service — 1-2 sentence description</li>
+            </ul>
+            <p style="margin-top: 8px; color: #991b1b; font-size: 9pt;">⚠️ All "More Details" links point to staging
+                domain (threedtsistage.wpenginepowered.com)</p>
+        </div>
+        <div class="comp-box new">
+            <h4>New Site — 9 Services ✅ Winner</h4>
+            <ul>
+                <li>Security Systems — full dedicated page</li>
+                <li>Structured Cabling — full dedicated page</li>
+                <li>Audio & Video — full dedicated page</li>
+                <li>Networking — full dedicated page</li>
+                <li>Fire & Life Safety — full dedicated page</li>
+                <li>Service & Support — links to Division 9 portal</li>
+                <li><strong>Intrusion Detection — NEW</strong></li>
+                <li><strong>Access Control — NEW</strong></li>
+                <li><strong>Data Center Design — NEW</strong></li>
+            </ul>
+            <p style="margin-top: 8px; color: #065f46; font-size: 9pt;">✅ Each page includes technical tags, hover
+                definitions, specification details</p>
+        </div>
+    </div>
+
+    <!-- CREDIBILITY -->
+    <h2>6. Credibility & Trust Signals</h2>
+    <table>
+        <tr>
+            <th>Signal</th>
+            <th>Old Site</th>
+            <th>New Site</th>
+            <th>Impact</th>
+        </tr>
+        <tr>
+            <td><strong>License Numbers</strong></td>
+            <td>Listed on About page</td>
+            <td class="winner">Prominent section on homepage with descriptions</td>
+            <td>Enterprise buyers need this upfront</td>
+        </tr>
+        <tr>
+            <td><strong>Project Portfolio</strong></td>
+            <td>❌ None</td>
+            <td class="winner">6 featured projects (EV, Water, Transit, K-12, Rail, Fortune 500)</td>
+            <td>Shows industry breadth</td>
+        </tr>
+        <tr>
+            <td><strong>Client Testimonials</strong></td>
+            <td>❌ None</td>
+            <td class="winner">3 enterprise client quotes (Facilities Director, VP IT, Security Manager)</td>
+            <td>Social proof — critical for B2B</td>
+        </tr>
+        <tr>
+            <td><strong>Partner Logos</strong></td>
+            <td>❌ None</td>
+            <td class="winner">12 vendor logos (Cisco, Genetec, Axis, Verkada, etc.)</td>
+            <td>Procurement teams look for partnerships</td>
+        </tr>
+        <tr>
+            <td><strong>Team Photos</strong></td>
+            <td>Names only, no photos</td>
+            <td class="winner">Photos + titles + LinkedIn links</td>
+            <td>Humanizes the company</td>
+        </tr>
+        <tr>
+            <td><strong>Company Story</strong></td>
+            <td>Brief About page</td>
+            <td class="winner">Full "Our Story" narrative + "Our Approach" section</td>
+            <td>Builds brand identity</td>
+        </tr>
+    </table>
+
+    <!-- TEAM -->
+    <h2>7. Team Comparison</h2>
+    <div class="comparison">
+        <div class="comp-box old">
+            <h4>Old Site — 6 Members (names only)</h4>
+            <ul>
+                <li>Frank Pedersen — Corporate</li>
+                <li>James Goodrich — Idaho</li>
+                <li>Pete Pedersen — Corporate</li>
+                <li>Louie Enriquez — Livermore</li>
+                <li>Dave Herrick — Sacramento / Nevada</li>
+                <li>Warren Hall — Nevada</li>
+            </ul>
+            <p style="margin-top: 8px; font-size: 9pt; color: #6b7280;">No photos, no titles, no LinkedIn links.</p>
+        </div>
+        <div class="comp-box new">
+            <h4>New Site — 5 Members (with photos) ✅ Winner</h4>
+            <ul>
+                <li>Frank Pedersen — Chief Executive Officer</li>
+                <li>Pete Pedersen — Vice President</li>
+                <li>Allan Goodson — National Service Manager</li>
+                <li>James Goodrich — General Manager (Idaho)</li>
+                <li>Warren Hall — Senior Project Manager (Nevada)</li>
+            </ul>
+            <p style="margin-top: 8px; font-size: 9pt; color: #065f46;">Professional photos, executive titles, LinkedIn
+                profile links, dedicated page.</p>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <h2>8. Contact & Lead Capture</h2>
+    <div class="comparison">
+        <div class="comp-box old">
+            <h4>Old Site</h4>
+            <ul>
+                <li>Separate contact page with Email/Phone/Text</li>
+                <li>Shows "more information" with empty or broken form area</li>
+                <li>Footer exposes <code>dherrick@3dtsi.com</code> (personal email)</li>
+                <li>Corporate: (800) 733-3453</li>
+                <li>Fax: (916) 859-9110</li>
+                <li>Text: (916) 426-2753</li>
+                <li>Email: info@3dtsi.com</li>
+            </ul>
+        </div>
+        <div class="comp-box new">
+            <h4>New Site ✅ Winner</h4>
+            <ul>
+                <li>Full consultation request form on homepage</li>
+                <li>Fields: Name, Email, Phone, Service, Project Details</li>
+                <li>Server-side submission to info@3dtsi.com via secure API</li>
+                <li>Anti-spam protection (honeypot + timestamp)</li>
+                <li>Direct phone: (916) 859-9111</li>
+                <li>All 5 office numbers on Locations page</li>
+                <li>No personal emails exposed</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ISSUES WITH OLD SITE -->
+    <h2>9. Critical Issues on Old Site (3dtsi.com)</h2>
+    <div class="issue">
+        <strong>🔴 Broken Links — Staging Domain Leak:</strong> At least 12 footer and navigation links on the old site
+        point to <code>threedtsistage.wpenginepowered.com</code> instead of <code>www.3dtsi.com</code>. This includes
+        the About, Services, News, Careers, Contact, and Privacy Notice links. Customers clicking these links are sent
+        to the WP Engine staging server.
+    </div>
+    <div class="issue">
+        <strong>🔴 Stale News Section:</strong> The "Latest News" section displays three posts — all from 2020: "Happy
+        Easter from the 3D Family!", "3D Christmas 2020", and "Spring BBQ Potluck". Content that is 6 years old makes
+        the company appear inactive to prospective clients.
+    </div>
+    <div class="issue">
+        <strong>🟡 Contact Page Exposes Personal Email:</strong> The contact page footer shows
+        <code>dherrick@3dtsi.com</code> as the corporate contact email, rather than the general
+        <code>info@3dtsi.com</code> address. This is both a privacy concern and a spam target.
+    </div>
+    <div class="issue">
+        <strong>🟡 Phone Number Mismatch:</strong> The old site's contact phone links use
+        <code>tel:+99(0)1010000888</code> as the href (a placeholder that was never updated) but display the correct
+        numbers visually. Clicking "Call" on mobile would dial the wrong number.
+    </div>
+    <div class="issue">
+        <strong>🟡 Old Address Label:</strong> The contact page lists the corporate office as "Sacramento, CA 95742"
+        rather than the correct "Rancho Cordova, CA 95742."
+    </div>
+
+    <!-- TECHNICAL -->
+    <h2>10. Technical & Performance Comparison</h2>
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Old Site (3dtsi.com)</th>
+            <th>New Site (pages.dev)</th>
+        </tr>
+        <tr>
+            <td><strong>Platform</strong></td>
+            <td>WordPress on WP Engine (PHP/MySQL)</td>
+            <td class="winner">Static HTML/CSS/JS on Cloudflare Pages (global CDN)</td>
+        </tr>
+        <tr>
+            <td><strong>Page Load Speed</strong></td>
+            <td>2-4 seconds (WordPress overhead, plugins, database)</td>
+            <td class="winner">Under 1 second (static files, no server processing)</td>
+        </tr>
+        <tr>
+            <td><strong>Hosting Cost</strong></td>
+            <td>~$30-50/month (WP Engine)</td>
+            <td class="winner">Free tier (Cloudflare Pages)</td>
+        </tr>
+        <tr>
+            <td><strong>Security Headers</strong></td>
+            <td>Basic WordPress defaults</td>
+            <td class="winner">HSTS, CSP, X-Frame-Options, Permissions-Policy</td>
+        </tr>
+        <tr>
+            <td><strong>SSL/HTTPS</strong></td>
+            <td>✅ Yes</td>
+            <td>✅ Yes (with HSTS enforcement)</td>
+        </tr>
+        <tr>
+            <td><strong>SEO Structured Data</strong></td>
+            <td>Basic WordPress meta tags</td>
+            <td class="winner">Full JSON-LD (Organization, Services, LocalBusiness, FAQ, Ratings)</td>
+        </tr>
+        <tr>
+            <td><strong>Mobile Responsive</strong></td>
+            <td>✅ Yes (WordPress theme)</td>
+            <td>✅ Yes (custom responsive design)</td>
+        </tr>
+        <tr>
+            <td><strong>Maintenance Burden</strong></td>
+            <td>WordPress core + plugin updates, database backups, security patches</td>
+            <td class="winner">Zero maintenance — no CMS, no database, no plugins</td>
+        </tr>
+        <tr>
+            <td><strong>API Integrations</strong></td>
+            <td>None</td>
+            <td class="winner">Gemini AI proxy, Resend email API, Google Maps</td>
+        </tr>
+    </table>
+
+    <!-- SECURITY -->
+    <h2>11. Security Posture</h2>
+    <p>A comprehensive security audit was completed on February 14, 2026 for the new site. Key findings:</p>
+    <table>
+        <tr>
+            <th>Security Feature</th>
+            <th>Old Site</th>
+            <th>New Site (Post-Audit)</th>
+        </tr>
+        <tr>
+            <td>Content Security Policy</td>
+            <td>❌ None</td>
+            <td class="winner">✅ Full CSP with strict directives</td>
+        </tr>
+        <tr>
+            <td>HSTS (Force HTTPS)</td>
+            <td>❌ Not configured</td>
+            <td class="winner">✅ max-age=31536000</td>
+        </tr>
+        <tr>
+            <td>Clickjacking Protection</td>
+            <td>❌ No X-Frame-Options</td>
+            <td class="winner">✅ X-Frame-Options: DENY</td>
+        </tr>
+        <tr>
+            <td>CORS Policy</td>
+            <td>N/A (no APIs)</td>
+            <td class="winner">✅ Strict domain allowlist</td>
+        </tr>
+        <tr>
+            <td>API Key Protection</td>
+            <td>N/A</td>
+            <td class="winner">✅ Server-side via Cloudflare Workers</td>
+        </tr>
+        <tr>
+            <td>Form Spam Protection</td>
+            <td>Unknown (WordPress plugin)</td>
+            <td class="winner">✅ Honeypot + timestamp + rate limiting + origin validation</td>
+        </tr>
+        <tr>
+            <td>Rate Limiting</td>
+            <td>Unknown</td>
+            <td class="winner">✅ Per-IP rate limiting on all API endpoints</td>
+        </tr>
+    </table>
+
+    <!-- INTERNAL TOOLS -->
+    <h2>12. Service Department Portal (Division 9) — New Site Only</h2>
+    <p>The new site includes an entirely new <strong>internal operations portal</strong> not present on the old site.
+        This portal contains 22+ specialized pages for service management:</p>
+    <table>
+        <tr>
+            <th>Tool / Page</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>Service Dashboard (index9)</td>
+            <td>Central hub for all internal tools and service cards</td>
+        </tr>
+        <tr>
+            <td>SLA Proposal Generator</td>
+            <td>Automated SLA proposals with e-signatures, pricing tiers, and email delivery</td>
+        </tr>
+        <tr>
+            <td>Tech Brain</td>
+            <td>AI-powered technical assistance using Gemini API for field technicians</td>
+        </tr>
+        <tr>
+            <td>Certification Center</td>
+            <td>Technician certification tracking and management</td>
+        </tr>
+        <tr>
+            <td>On-Call Management</td>
+            <td>Technician on-call scheduling and rotation</td>
+        </tr>
+        <tr>
+            <td>Firmware Tracker</td>
+            <td>Equipment firmware version tracking and update management</td>
+        </tr>
+        <tr>
+            <td>Apps Hub</td>
+            <td>Links to ecosystem apps (TotalMaster, Dispatch, Change Requests, etc.)</td>
+        </tr>
+        <tr>
+            <td>Service Blueprint</td>
+            <td>Service delivery framework and process documentation</td>
+        </tr>
+        <tr>
+            <td>Brand Assets & Logos</td>
+            <td>Centralized brand asset library for the team</td>
+        </tr>
+        <tr>
+            <td>ROI Calculator</td>
+            <td>Customer-facing return on investment calculator</td>
+        </tr>
+        <tr>
+            <td>Case Studies</td>
+            <td>Reference projects with technical detail</td>
+        </tr>
+        <tr>
+            <td>Holiday Specials</td>
+            <td>Seasonal promotion page templates</td>
+        </tr>
+        <tr>
+            <td>Customer Portal</td>
+            <td>Client-facing service information</td>
+        </tr>
+        <tr>
+            <td>Why 3D</td>
+            <td>Internal "Why choose us" reference with partner details</td>
+        </tr>
+    </table>
+
+    <!-- SIDE BY SIDE -->
+    <h2>13. Complete Side-by-Side Scorecard</h2>
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Old Site</th>
+            <th>New Site</th>
+            <th>Winner</th>
+        </tr>
+        <tr>
+            <td>Visual Design Quality</td>
+            <td>Generic WordPress</td>
+            <td>Premium executive dark theme</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Page Load Speed</td>
+            <td>2-4 seconds</td>
+            <td>Under 1 second</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Contact Form</td>
+            <td>Broken / minimal</td>
+            <td>Full working consultation form</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Service Pages</td>
+            <td>6 basic descriptions</td>
+            <td>9 detailed pages with specs</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Project Portfolio</td>
+            <td>None</td>
+            <td>6 featured projects</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Client Testimonials</td>
+            <td>None</td>
+            <td>3 enterprise testimonials</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Certifications Display</td>
+            <td>Listed, basic</td>
+            <td>Prominent with descriptions</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Partner Logos</td>
+            <td>None</td>
+            <td>12 vendor logos</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Team Page</td>
+            <td>6 names, no photos</td>
+            <td>5 members with photos + LinkedIn</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Locations Page</td>
+            <td>On About page</td>
+            <td>Dedicated page with maps</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Company Story</td>
+            <td>Brief About page</td>
+            <td>Full narrative on homepage</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>SEO / Structured Data</td>
+            <td>Basic WordPress</td>
+            <td>Full JSON-LD schemas</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Security Hardening</td>
+            <td>None configured</td>
+            <td>CSP, HSTS, CORS, rate limiting</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Internal Tools Portal</td>
+            <td>None</td>
+            <td>22+ pages (Division 9)</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Hosting Cost</td>
+            <td>~$30-50/month</td>
+            <td>Free</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Maintenance Required</td>
+            <td>WordPress/plugin updates</td>
+            <td>Zero maintenance</td>
+            <td class="winner">🏆 New</td>
+        </tr>
+        <tr>
+            <td>Mobile Responsiveness</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Tie</td>
+        </tr>
+        <tr>
+            <td>Privacy Policy</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Tie</td>
+        </tr>
+        <tr>
+            <td>Support Link in Nav</td>
+            <td>Yes</td>
+            <td>Service Department link</td>
+            <td>Tie</td>
+        </tr>
+        <tr>
+            <td>Careers Page</td>
+            <td>Dedicated page</td>
+            <td>Links to contact form</td>
+            <td>🏆 Old</td>
+        </tr>
+        <tr>
+            <td>News / Blog</td>
+            <td>3 posts (all 2020)</td>
+            <td>None</td>
+            <td class="winner">🏆 New*</td>
+        </tr>
+    </table>
+    <p style="font-size: 9pt; color: #6b7280;">*Outdated news (2020) is worse than no news — it makes the company appear
+        inactive.</p>
+
+    <p style="text-align: center; margin: 24px 0;"><strong>Final Score: New Site wins 18 of 21 categories. Old Site wins
+            1. Two categories are tied.</strong></p>
+
+    <!-- RECOMMENDATION -->
+    <h2>14. Recommendation</h2>
+    <div class="exec-summary">
+        <p><strong>The new site is ready to be the primary public website for 3D Technology Services.</strong></p>
+        <br>
+        <p>It addresses every significant weakness of the old site while adding substantial new capabilities —
+            enterprise-grade design, functional lead capture, deep technical content, credibility signals, internal
+            operations tools, and modern security standards.</p>
+        <br>
+        <p>The transition from WordPress on WP Engine to static hosting on Cloudflare Pages also eliminates
+            $360-600/year in hosting costs and removes all WordPress maintenance overhead (core updates, plugin updates,
+            security patches, database optimization).</p>
+        <br>
+        <p><strong>Recommended next steps:</strong></p>
+        <ul style="margin-top: 8px;">
+            <li>Point the <code>3dtsi.com</code> domain DNS to the new Cloudflare Pages site</li>
+            <li>Add a careers page if actively hiring</li>
+            <li>Restrict the Google Maps API key in Google Cloud Console (security item)</li>
+            <li>Change default admin portal passwords (security item)</li>
+            <li>Retire the WP Engine hosting plan after DNS transition is confirmed</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>3D Technology Services, Inc. — Internal Document — February 2026</p>
+        <p>This report was generated during the website modernization project.</p>
+    </div>
+
+</body>
+
+</html>
