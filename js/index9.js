@@ -94,7 +94,14 @@ function renderServices() {
 
 function renderCategoryFilters() {
     const cats = ['all', ...new Set(services.map(s => s.category))];
-    categoryFilters.innerHTML = cats.map(c => `<button class="filter-btn ${activeFilter === c ? 'active' : ''}" data-category="${c}">${c === 'all' ? 'All Services' : c}</button>`).join('');
+    categoryFilters.innerHTML = cats.map(c => {
+        if (c === 'all') {
+            return `<button type="button" class="filter-btn ${activeFilter === c ? 'active' : ''}" data-category="${c}">All Services</button>`;
+        }
+        const svc = services.find(s => s.category === c);
+        const url = svc ? svc.url : '#';
+        return `<a href="${escapeHtml(url)}" class="filter-btn ${activeFilter === c ? 'active' : ''}" data-category="${c}">${escapeHtml(c)}</a>`;
+    }).join('');
 }
 
 function renderAdminList() {
@@ -217,7 +224,15 @@ function init() {
     setTimeout(() => loadingScreen.classList.add('hidden'), 800);
 
     searchInput.addEventListener('input', e => { searchQuery = e.target.value; renderServices(); });
-    categoryFilters.addEventListener('click', e => { if (e.target.classList.contains('filter-btn')) { activeFilter = e.target.dataset.category; renderCategoryFilters(); renderServices(); } });
+    categoryFilters.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        // <a class="filter-btn"> navigates naturally — don't interfere
+        if (btn.tagName === 'A') return;
+        activeFilter = btn.dataset.category;
+        renderCategoryFilters();
+        renderServices();
+    });
     adminToggle.addEventListener('click', () => isAuthenticated ? showAdminModal() : showLoginModal());
     document.getElementById('closeLogin').addEventListener('click', hideLoginModal);
     document.getElementById('closeAdmin').addEventListener('click', hideAdminModal);
