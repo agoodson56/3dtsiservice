@@ -88,18 +88,7 @@ let lockoutUntil = 0;
 function renderServices() {
     const filtered = services.filter(s => (activeFilter === 'all' || s.category === activeFilter) && (s.name.toLowerCase().includes(searchQuery.toLowerCase()) || s.description.toLowerCase().includes(searchQuery.toLowerCase())));
     if (!filtered.length) { servicesGrid.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><h3>No Services Found</h3><p>Try adjusting your search or filter.</p></div>'; return; }
-    servicesGrid.innerHTML = filtered.map((s, i) => `<a href="${escapeHtml(s.url)}" data-url="${escapeHtml(s.url)}" class="service-card" style="transition-delay:${i * 0.08}s;text-decoration:none;color:inherit;display:block;cursor:pointer"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${getIcon(s.icon)}</svg></div><span class="card-category">${escapeHtml(s.category)}</span><h3 class="card-title">${escapeHtml(s.name)}</h3><p class="card-description">${escapeHtml(s.description)}</p><span class="card-link">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>`).join('');
-    // Explicit JS-driven navigation as a fallback if the <a> default action is blocked by anything
-    document.querySelectorAll('.service-card').forEach(card => {
-        card.addEventListener('click', (e) => {
-            const url = card.dataset.url;
-            if (!url) return;
-            // Let modifier-clicks (open in new tab, etc.) work normally
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-            e.preventDefault();
-            window.location.href = url;
-        });
-    });
+    servicesGrid.innerHTML = filtered.map((s, i) => `<a href="${escapeHtml(s.url)}" class="service-card" style="transition-delay:${i * 0.08}s;text-decoration:none;color:inherit;display:block;cursor:pointer"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${getIcon(s.icon)}</svg></div><span class="card-category">${escapeHtml(s.category)}</span><h3 class="card-title">${escapeHtml(s.name)}</h3><p class="card-description">${escapeHtml(s.description)}</p><span class="card-link">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>`).join('');
     setTimeout(() => document.querySelectorAll('.service-card').forEach((c, i) => setTimeout(() => c.classList.add('visible'), i * 80)), 100);
 }
 
