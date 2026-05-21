@@ -33,7 +33,8 @@
     letter-spacing: 2px;
     text-transform: uppercase;
     padding: 3px 10px;
-    background: rgba(255, 255, 255, 0.2);
+    background: #D4AF37;
+    color: #1A1A2E;
     border-radius: 100px;
     flex-shrink: 0;
 }
