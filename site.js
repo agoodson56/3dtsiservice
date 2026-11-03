@@ -10,7 +10,18 @@ menuButton?.addEventListener('click', () => {
   navigation.classList.toggle('open', open);
 });
 navigation?.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeMenu(); } });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (menuButton?.getAttribute('aria-expanded') === 'true' && !event.target.closest('.header')) closeMenu();
+});
+const desktopMenuQuery = window.matchMedia('(min-width: 761px)');
+if (desktopMenuQuery.addEventListener) desktopMenuQuery.addEventListener('change', closeMenu);
+else desktopMenuQuery.addListener(closeMenu);
 document.querySelectorAll('.service-cta').forEach(link => link.addEventListener('click', () => {
   document.querySelector('#service-select').value = link.dataset.service;
 }));
@@ -28,6 +39,10 @@ document.querySelector('#inquiry-form')?.addEventListener('submit', event => {
   document.querySelector('#email-draft').href = `mailto:info@3dtsi.com?subject=${encodeURIComponent(requestTitle + ' — ' + data.get('institution'))}&body=${encodeURIComponent(body)}`;
   document.querySelector('#email-preview').hidden = false;
   document.querySelector('#copy-status').textContent = '';
+  const preview = document.querySelector('#email-preview');
+  preview.setAttribute('tabindex', '-1');
+  preview.focus({ preventScroll: true });
+  preview.scrollIntoView({ behavior: 'auto', block: 'start' });
 });
 document.querySelector('.copy-brief')?.addEventListener('click', async () => {
   try {
@@ -64,7 +79,7 @@ const sectorChoices = {
 };
 const sectorKey = new URLSearchParams(window.location.search).get('sector');
 const industrySelect = document.querySelector('#industry-select');
-if (industrySelect && Object.hasOwn(sectorChoices, sectorKey)) {
+if (industrySelect && Object.prototype.hasOwnProperty.call(sectorChoices, sectorKey)) {
   industrySelect.value = sectorChoices[sectorKey];
   document.querySelector('#service-select').value = 'Financial services location program';
 }
