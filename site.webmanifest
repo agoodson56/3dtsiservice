@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "3D Technology Services",
+  "short_name": "3D TSI",
+  "description": "Nationwide branch rollouts, technology infrastructure, communications, physical security, and support.",
+  "lang": "en-US",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101e30",
+  "theme_color": "#101e30",
+  "icons": [
+    {
+      "src": "/assets/3d-app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/3d-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
