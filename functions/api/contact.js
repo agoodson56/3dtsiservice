@@ -1,4 +1,4 @@
-const VERSION = 'direct-inquiry-v1';
+const VERSION = 'direct-inquiry-v2';
 const LIMIT = 20000;
 const traffic = new Map();
 const services = new Set(['National banking program', 'Financial services location program', 'Physical security', 'Technology infrastructure', 'Communications & VoIP', 'National deployment', 'Service & support']);
@@ -61,7 +61,8 @@ export async function onRequest({ request, env }) {
     return responseFor(request, { success: false, error: error.message === 'size' ? 'Please shorten your message.' : 'Please review your details and try again.' }, error.message === 'size' ? 413 : 400);
   }
   if (!data || typeof data !== 'object' || Array.isArray(data)) return json({ success: false, error: 'Please review your details.' }, 400);
-  if (data.company_website) return json({ success: false, error: 'This request cannot be accepted.' }, 400);
+  // Ignore legacy autofill metadata: hidden company fields can be populated by browsers.
+  // Request validation, origin checks, size limits, and bounded rate limits remain below.
   const limits = { name: 120, institution: 160, email: 254, phone: 60, industry: 100, service: 100, footprint: 80, priority: 100, regions: 200, timing: 120, message: 3000, requestId: 36 };
   const fields = {};
   for (const [key, max] of Object.entries(limits)) {
