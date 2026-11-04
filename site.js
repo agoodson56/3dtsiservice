@@ -45,7 +45,7 @@ function emailAlternative(data) {
   const title = subjects[priority] || 'Financial services location review';
   const body = `Hello 3D Technology Services,\n\nI would like to discuss: ${priority}.\n\nName: ${data.get('name')}\nOrganization: ${data.get('institution')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone') || 'Not provided'}\nOrganization type: ${data.get('industry')}\nArea of interest: ${data.get('service')}\nLocation range: ${data.get('footprint')}\nGeneral regions: ${data.get('regions') || 'Not specified'}\nTarget timing: ${data.get('timing') || 'Not specified'}\nRequested materials: ${data.getAll('documents').join('; ') || 'Not specified'}\n\n${data.get('message')}\n\nThank you,\n${data.get('name')}`;
   document.querySelector('#brief-text').textContent = body;
-  document.querySelector('#email-draft').href = `mailto:info@3dtsi.com?subject=${encodeURIComponent(title + ' — ' + data.get('institution'))}&body=${encodeURIComponent(body)}`;
+  document.querySelector('#email-draft').href = `mailto:agoodson@3dtsi.com?subject=${encodeURIComponent(title + ' — ' + data.get('institution'))}&body=${encodeURIComponent(body)}`;
   document.querySelector('#email-preview').hidden = false;
   document.querySelector('#copy-status').textContent = '';
 }
@@ -126,7 +126,7 @@ if (inquiryForm) {
 document.querySelector('.copy-brief')?.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(document.querySelector('#brief-text').textContent);
-    document.querySelector('#copy-status').textContent = 'Introduction copied. Paste it into an email to info@3dtsi.com.';
+    document.querySelector('#copy-status').textContent = 'Introduction copied. Paste it into an email to agoodson@3dtsi.com.';
   } catch {
     document.querySelector('#copy-status').textContent = 'Select and copy the introduction above, then paste it into your email.';
   }

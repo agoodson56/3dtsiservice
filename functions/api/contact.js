@@ -1,4 +1,4 @@
-const VERSION = 'direct-inquiry-v2';
+const VERSION = 'direct-inquiry-v3';
 const LIMIT = 20000;
 const traffic = new Map();
 const services = new Set(['National banking program', 'Financial services location program', 'Physical security', 'Technology infrastructure', 'Communications & VoIP', 'National deployment', 'Service & support']);
@@ -37,7 +37,7 @@ function responseFor(request, data, status) {
   if ((request.headers.get('content-type') || '').includes('application/json')) return json(data, status);
   const title = data.success ? 'Your request is on its way to 3D.' : 'Your request could not be sent.';
   const message = data.success ? 'The email service accepted your inquiry for delivery to our team. We will use the contact information you provided to follow up.' : 'Please return to the form and review your information, or contact us directly.';
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | 3D Technology Services</title><link rel="stylesheet" href="/styles.css"></head><body><main class="wrap section privacy"><a class="brand" href="/"><img src="/assets/3d-logo-640.webp" alt="3D Technology Services"></a><h1>${title}</h1><p>${message}</p><p><a href="tel:+19168599111">(916) 859-9111</a> · <a href="mailto:info@3dtsi.com">info@3dtsi.com</a></p><p><a class="text-link" href="/#contact">Return to 3D ↗</a></p></main></body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | 3D Technology Services</title><link rel="stylesheet" href="/styles.css"></head><body><main class="wrap section privacy"><a class="brand" href="/"><img src="/assets/3d-logo-640.webp" alt="3D Technology Services"></a><h1>${title}</h1><p>${message}</p><p><a href="tel:+19168599111">(916) 859-9111</a> · <a href="mailto:agoodson@3dtsi.com">agoodson@3dtsi.com</a></p><p><a class="text-link" href="/#contact">Return to 3D ↗</a></p></main></body></html>`;
   return new Response(html, { status, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } });
 }
 export async function onRequest({ request, env }) {
@@ -93,7 +93,7 @@ export async function onRequest({ request, env }) {
     const result = await fetch('https://api.resend.com/emails', {
       method: 'POST', signal: controller.signal,
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `website-inquiry/${requestId}` },
-      body: JSON.stringify({ from: '3D Technology Services <dispatch@3dtsispecials.com>', to: ['info@3dtsi.com'], reply_to: fields.email, subject, text })
+      body: JSON.stringify({ from: '3D Technology Services <dispatch@3dtsispecials.com>', to: ['agoodson@3dtsi.com'], reply_to: fields.email, subject, text })
     });
     let receipt;
     try { receipt = await result.json(); } catch { receipt = null; }
