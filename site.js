@@ -186,3 +186,51 @@ prioritySelect?.addEventListener('change', () => {
     inquiryContext.hidden = false;
   }
 });
+
+// A fictional branch model explains services; it contains no customer telemetry or layout.
+const branchExperience = document.querySelector('#connected-branch');
+if (branchExperience) {
+  const systems = {
+    computers: { index: '01 / COMPUTERS', title: 'Ready for the people who work here.', copy: 'Computer and workstation installation connects the equipment on the desk with the infrastructure behind it. Plan the placement, connections, and deployment requirements around your branch.', items: ['Equipment placement and connection requirements', 'Site readiness and approved work windows', 'Agreed checks and handover records'], action: 'Discuss computer deployment', service: 'Technology infrastructure' },
+    voice: { index: '02 / VOIP', title: 'Every conversation starts with a connection.', copy: 'Bring VoIP phones, voice and data connections, and business communications into the same location plan. Coordinate the installation and cutover around the people who use them.', items: ['Phone placement and connectivity requirements', 'Approved cutover windows and dependencies', 'Agreed call checks and service transition'], action: 'Discuss communications & VoIP', service: 'Communications & VoIP' },
+    access: { index: '03 / ACCESS CONTROL', title: 'Access belongs in the plan from day one.', copy: 'Door access is part of the wider branch environment. Coordinate installation requirements with your authorized contacts, operating restrictions, and approved handling of sensitive information.', items: ['Door and system requirements within scope', 'Authorized contacts and site access', 'Agreed system checks and handover'], action: 'Discuss access control', service: 'Physical security' },
+    video: { index: '04 / SURVEILLANCE', title: 'A clearer view of what matters.', copy: 'Video surveillance installation starts with the requirements of the location. Bring equipment, connectivity, operational priorities, and acceptance checks together in an agreed scope.', items: ['Site-specific coverage requirements', 'Equipment and infrastructure coordination', 'Agreed verification and completion records'], action: 'Discuss video surveillance', service: 'Physical security' },
+    network: { index: '05 / INFRASTRUCTURE', title: 'The connections behind every connection.', copy: 'Structured copper and fiber cabling and organized network infrastructure form the physical foundation for branch technology. Plan the pathways, equipment spaces, and records alongside the systems they support.', items: ['Cabling, pathways, and equipment spaces', 'Labeling and applicable test requirements', 'As-built and completion documentation'], action: 'Discuss your infrastructure', service: 'Technology infrastructure' }
+  };
+  let activeSystem = 'computers';
+  function selectSystem(key) {
+    const item = systems[key];
+    if (!item) return;
+    activeSystem = key;
+    branchExperience.dataset.activeSystem = key;
+    branchExperience.querySelectorAll('[data-branch-system]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.branchSystem === key)));
+    branchExperience.querySelectorAll('[data-device]').forEach(device => device.classList.toggle('active', key === 'network' || device.dataset.device === key));
+    branchExperience.querySelectorAll('[data-circuit]').forEach(circuit => circuit.classList.toggle('active', circuit.dataset.circuit === key));
+    document.querySelector('#branch-detail-index').textContent = item.index;
+    document.querySelector('#branch-detail-title').textContent = item.title;
+    document.querySelector('#branch-detail-copy').textContent = item.copy;
+    document.querySelector('#branch-detail-list').replaceChildren(...item.items.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
+    const action = document.querySelector('#branch-detail-cta');
+    action.replaceChildren(document.createTextNode(item.action + ' '));
+    const arrow = document.createElement('span'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '↗'; action.append(arrow);
+  }
+  branchExperience.querySelectorAll('[data-branch-system]').forEach(button => button.addEventListener('click', () => selectSystem(button.dataset.branchSystem)));
+  document.querySelector('#branch-detail-cta').addEventListener('click', () => {
+    document.querySelector('#service-select').value = systems[activeSystem].service;
+    document.querySelector('#inquiry-options').open = true;
+    const context = document.querySelector('#inquiry-context');
+    context.textContent = `Area of interest: ${systems[activeSystem].index.replace(/^\d+ \/ /, '')}`;
+    context.hidden = false;
+  });
+  const motionButton = document.querySelector('#branch-motion');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function setMotionPaused(paused) {
+    branchExperience.classList.toggle('motion-paused', paused);
+    motionButton.setAttribute('aria-pressed', String(paused));
+    motionButton.textContent = paused ? 'Play motion ▷' : 'Pause motion Ⅱ';
+  }
+  motionButton.addEventListener('click', () => setMotionPaused(!branchExperience.classList.contains('motion-paused')));
+  reducedMotion.addEventListener?.('change', event => setMotionPaused(event.matches));
+  setMotionPaused(reducedMotion.matches);
+  selectSystem(activeSystem);
+}
