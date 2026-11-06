@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 650" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="120" y1="140" x2="580" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#679fb9" stop-opacity=".28"/><stop offset="1" stop-color="#203e56" stop-opacity=".2"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="matrix(.76 .42 -.83 .38 368 90)"><path d="M40 0H0V40" stroke="#90b8ce" stroke-opacity=".23" stroke-width=".7"/></pattern>
+  </defs>
+  <g stroke="#789caf" stroke-opacity=".28"><ellipse cx="365" cy="320" rx="325" ry="185" transform="rotate(-25 365 320)"/><ellipse cx="365" cy="320" rx="245" ry="285" transform="rotate(22 365 320)" stroke-dasharray="3 5"/></g>
+  <g fill="url(#glass)" stroke-width=".8">
+    <path d="m140 185 250-115 225 125-250 120Z" stroke="#d7be86"/>
+    <path d="m140 255 250-115 225 125-250 120Z" stroke="#91c1d3"/>
+    <path d="m140 325 250-115 225 125-250 120Z" stroke="#8cabbf"/>
+    <path d="m140 395 250-115 225 125-250 120Z" fill="#183447" stroke="#d7be86"/>
+  </g>
+  <g fill="url(#grid)" stroke="#779caf" stroke-opacity=".38" stroke-width=".5">
+    <path d="m161 185 229-105 204 115-229 109Z"/>
+    <path d="m161 255 229-105 204 115-229 109Z"/>
+    <path d="m161 325 229-105 204 115-229 109Z"/>
+    <path d="m161 395 229-105 204 115-229 109Z"/>
+  </g>
+  <text x="365" y="583" text-anchor="middle" fill="#a3bdcd" font-family="Georgia,serif" font-size="9" letter-spacing="2">INFRASTRUCTURE / COMMUNICATIONS / SECURITY</text>
+</svg>
