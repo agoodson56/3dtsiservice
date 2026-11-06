@@ -4,6 +4,10 @@
 /meet-the-team/ /#team 301
 /locations.html /#national 301
 /locations/ /#national 301
+/services/access-control.html /technology-services.html#access-control 301
+/services/video-surveillance.html /technology-services.html#surveillance 301
+/services/structured-cabling.html /technology-services.html#infrastructure 301
+/services/networking.html /technology-services.html#infrastructure 301
 /services/* /#expertise 301
 /division9/* /#expertise 301
 /press-release.html /#company 301
