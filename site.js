@@ -24,6 +24,8 @@ if (desktopMenuQuery.addEventListener) desktopMenuQuery.addEventListener('change
 else desktopMenuQuery.addListener(closeMenu);
 document.querySelectorAll('.service-cta').forEach(link => link.addEventListener('click', () => {
   document.querySelector('#service-select').value = link.dataset.service;
+  const options = document.querySelector('#inquiry-options');
+  if (options) options.open = true;
 }));
 const inquiryForm = document.querySelector('#inquiry-form');
 const sendButton = document.querySelector('#send-inquiry');
@@ -146,6 +148,10 @@ if (prioritySelect && inquiryType === 'experience') prioritySelect.value = 'Disc
 if (prioritySelect && inquiryType === 'qualifications') prioritySelect.value = 'Review vendor qualifications';
 if (prioritySelect && inquiryType === 'confidentiality') prioritySelect.value = 'Discuss security & confidentiality';
 if (prioritySelect && inquiryType === 'pilot') prioritySelect.value = 'Evaluate one location';
+if (prioritySelect && inquiryType === 'service') {
+  prioritySelect.value = 'Improve ongoing support';
+  document.querySelector('#service-select').value = 'Service & support';
+}
 if (prioritySelect && inquiryType === 'rollout') {
   prioritySelect.value = 'Plan a branch rollout';
   document.querySelector('#service-select').value = 'National deployment';
@@ -165,3 +171,18 @@ if (industrySelect && Object.prototype.hasOwnProperty.call(sectorChoices, sector
 }
 
 updateQualificationFields();
+const inquiryContext = document.querySelector('#inquiry-context');
+if (inquiryContext && prioritySelect && ['experience', 'qualifications', 'confidentiality', 'pilot', 'rollout', 'service'].includes(inquiryType)) {
+  inquiryContext.textContent = `Your request: ${prioritySelect.value}`;
+  inquiryContext.hidden = false;
+}
+if (inquiryType === 'qualifications') {
+  const options = document.querySelector('#inquiry-options');
+  if (options) options.open = true;
+}
+prioritySelect?.addEventListener('change', () => {
+  if (inquiryContext) {
+    inquiryContext.textContent = `Your request: ${prioritySelect.value}`;
+    inquiryContext.hidden = false;
+  }
+});
