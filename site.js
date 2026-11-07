@@ -234,3 +234,28 @@ if (branchExperience) {
   setMotionPaused(reducedMotion.matches);
   selectSystem(activeSystem);
 }
+
+// Transfer a visitor's browser-local planning brief only when they choose to discuss it.
+if (inquiryForm && new URLSearchParams(location.search).get('plan') === '1') {
+  try {
+    const raw = sessionStorage.getItem('3d-program-brief-v1');
+    if (raw) {
+      const plan = JSON.parse(raw);
+      const age = Date.now() - plan.created;
+      const message = inquiryForm.querySelector('[name="message"]');
+      if (typeof plan.text === 'string' && plan.text.startsWith('3D PROGRAM PLANNING BRIEF\n') && plan.text.length <= 2800 && Number.isFinite(age) && age >= 0 && age <= 86400000 && !message.value) {
+        message.value = plan.text;
+        for (const [name, value] of [['service', plan.service], ['footprint', plan.footprint], ['priority', plan.priority]]) {
+          const select = inquiryForm.querySelector('[name="' + name + '"]');
+          if ([...select.options].some(option => option.value === value)) select.value = value;
+        }
+        if (typeof plan.timing === 'string') inquiryForm.querySelector('[name="timing"]').value = plan.timing.slice(0,120);
+        document.querySelector('#inquiry-options').open = true;
+        const context = document.querySelector('#inquiry-context');
+        context.textContent = 'Your planning brief is included below. Add your contact details and review it before sending.';
+        context.hidden = false;
+      }
+      sessionStorage.removeItem('3d-program-brief-v1');
+    }
+  } catch { /* Normal inquiries remain available when browser storage is unavailable. */ }
+}
