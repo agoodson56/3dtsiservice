@@ -1,4 +1,4 @@
-/* Service Worker Self-Destruct
+/* Maintenance release 2026-12-01: Service Worker Self-Destruct
    This replaces the old caching SW to clear all cached content
    and unregister itself, ensuring visitors always get fresh pages. */
 
